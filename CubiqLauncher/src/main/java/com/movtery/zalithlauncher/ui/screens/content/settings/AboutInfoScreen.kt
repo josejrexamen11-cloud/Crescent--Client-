@@ -185,7 +185,7 @@ fun AboutInfoScreen(
                             style = MaterialTheme.typography.bodySmall
                         )
                         Text(
-                            text = "• Official Cubiq GitHub news feed and automated release update dialog",
+                            text = "• Official Crescent Client GitHub news feed and automated release update dialog",
                             style = MaterialTheme.typography.bodySmall
                         )
                         Text(
