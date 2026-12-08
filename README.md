@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🟩 Crescent Launcher
+# 🌙 Crescent Client
 ### The Premier Minecraft: Java Edition Launcher for Android
 
 [![GitHub Release](https://img.shields.io/github/v/release/VivxKumar07/Crescent-Launcher?style=for-the-badge&color=55FF55&logo=github)](https://github.com/josejrexamen11-cloud/Crescent--Client-/releases/latest)
@@ -10,9 +10,9 @@
 
 <br/>
 
-**Official Website of Crescent Launcher :** https://github.com/josejrexamen11-cloud/Crescent--Client-
+**Crescent Client Repository:** https://github.com/josejrexamen11-cloud/Crescent--Client-
 
-**Crescent Launcher** is a modern, high-performance, open-source **Minecraft: Java Edition launcher for Android** designed from the ground up with an authentic, pixel-accurate PC Minecraft Launcher interface built natively in **Jetpack Compose**.
+**Crescent Client** is a modern, high-performance, open-source **Minecraft: Java Edition launcher for Android** designed from the ground up with an authentic, pixel-accurate PC Minecraft Launcher interface built natively in **Jetpack Compose**.
 
 Experience seamless desktop Minecraft Java on mobile with hardware-accelerated Vulkan & OpenGL ES renderers, customizable touch controls, physical gamepad support, peer-to-peer LAN multiplayer, and one-click modding.
 
@@ -89,13 +89,13 @@ Experience seamless desktop Minecraft Java on mobile with hardware-accelerated V
 ## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><b>1. Is Crescent Launcher free and safe to use?</b></summary>
-Yes. Crescent Launcher is completely free, 100% open-source under the GNU GPL-3.0 license, and contains no ads, telemetry trackers, or malware. You can verify the entire codebase and build it yourself from source.
+<summary><b>1. Is Crescent Client free and safe to use?</b></summary>
+Yes. Crescent Client is completely free, 100% open-source under the GNU GPL-3.0 license, and contains no ads, telemetry trackers, or malware. You can verify the entire codebase and build it yourself from source.
 </details>
 
 <details>
-<summary><b>2. How does Crescent Launcher compare to PojavLauncher?</b></summary>
-Crescent Launcher is built from the ground up with a native Jetpack Compose UI replicating the authentic Minecraft PC Launcher interface. It features modernized renderer switching (Krypton, Kopper Zink), integrated Modrinth/CurseForge downloaders, built-in Terracotta P2P LAN multiplayer, and customizable touch controls.
+<summary><b>2. How does Crescent Client compare to PojavLauncher?</b></summary>
+Crescent Client is built from the ground up with a native Jetpack Compose UI replicating the authentic Minecraft PC Launcher interface. It features modernized renderer switching (Krypton, Kopper Zink), integrated Modrinth/CurseForge downloaders, built-in Terracotta P2P LAN multiplayer, and customizable touch controls.
 </details>
 
 <details>
@@ -157,7 +157,7 @@ This project is licensed under the **[GNU General Public License v3.0 (GPL-3.0)]
 
 ### Acknowledgements & Upstream Projects
 Crescent Client builds on the work of upstream projects in the Android Minecraft Java emulation community:
-- **[Zalith Launcher 2](https://github.com/MovTery/ZalithLauncher2)**: Foundation architecture, core process isolation, and runtime bridges.
+- **[Cubiq Launcher](https://github.com/VivxKumar07/Cubiq-Launcher)**: Upstream launcher base and original project contributors.\n- **[Zalith Launcher 2](https://github.com/MovTery/ZalithLauncher2)**: Foundation architecture, core process isolation, and runtime bridges.
 - **[PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher)**: Trailblazing mobile Java runtime execution, SDL display integration, and input bridging.
 - **[LWJGL](https://www.lwjgl.org/)**: Lightweight Java Game Library bridging on Android.
 
