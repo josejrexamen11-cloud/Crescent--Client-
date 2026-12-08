@@ -144,130 +144,18 @@ fun LandscapeLauncherLayout(
         )
     }
 
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF0F1012))
     ) {
-        // 1. Left Vertical Navigation Sidebar
-        Column(
-            modifier = Modifier
-                .width(210.dp)
-                .fillMaxHeight()
-                .background(Color(0xFF141517))
-                .border(BorderStroke(1.dp, Color(0xFF232528)))
-                .padding(vertical = 10.dp, horizontal = 8.dp)
-        ) {
-            // User Header Profile Pill
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable { onSelectTab(3, -1) } // Go to profile
-                    .padding(horizontal = 8.dp, vertical = 7.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                val skinFile = account?.getSkinFile()
-                if (account != null && skinFile != null && skinFile.exists()) {
-                    PlayerFace(account = account, avatarSize = 34.dp)
-                } else {
-                    Image(
-                        painter = painterResource(R.drawable.ic_mc_pc_profile),
-                        contentDescription = "Player Face",
-                        modifier = Modifier
-                            .size(34.dp)
-                            .clip(RoundedCornerShape(4.dp)),
-                        contentScale = ContentScale.Fit
-                    )
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = account?.username ?: "Cubiq",
-                        color = Color.White,
-                        fontFamily = MinecraftFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.5.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = account?.let { "(${getAccountTypeName(it)})" } ?: "(Offline)",
-                        color = Color(0xFFAAAAAA),
-                        fontFamily = MinecraftFontFamily,
-                        fontSize = 10.sp
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Navigation Items List with Scroll Slider
-            val sidebarScrollState = rememberScrollState()
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScrollWithBar(sidebarScrollState),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                // Group 1: Game & Customization
-                LandscapeNavButton(
-                    label = "Play",
-                    iconRes = R.drawable.ic_mc_pc_versions,
-                    isActive = activeLandscapeIndex == 0,
-                    onClick = { onSelectTab(1, -1) }
-                )
-                LandscapeNavButton(
-                    label = "Installations",
-                    iconRes = R.drawable.block_crafting_table,
-                    isActive = activeLandscapeIndex == 1,
-                    onClick = { onSelectTab(1, 0) }
-                )
-                LandscapeNavButton(
-                    label = "Skins",
-                    iconRes = R.drawable.ic_mc_steve_head,
-                    isActive = activeLandscapeIndex == 2,
-                    onClick = { onSelectTab(1, 1) }
-                )
-                LandscapeNavButton(
-                    label = "Patch Notes",
-                    iconRes = R.drawable.ic_mc_book_and_quill,
-                    isActive = activeLandscapeIndex == 3,
-                    onClick = { onSelectTab(1, 2) }
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Group 2: Community & Launcher Settings
-                LandscapeNavButton(
-                    label = "News",
-                    iconRes = R.drawable.ic_mc_pc_news,
-                    isActive = activeLandscapeIndex == 4,
-                    onClick = { onSelectTab(0, -1) }
-                )
-                LandscapeNavButton(
-                    label = "Mods",
-                    iconRes = R.drawable.ic_mc_pc_mods,
-                    isActive = activeLandscapeIndex == 5,
-                    onClick = { onSelectTab(2, -1) }
-                )
-                LandscapeNavButton(
-                    label = "Profile",
-                    iconRes = R.drawable.ic_mc_pc_profile,
-                    isActive = activeLandscapeIndex == 6,
-                    onClick = { onSelectTab(3, -1) }
-                )
-            }
-        }
-
-        // 2. Main Content Area
+        // Main screen content now uses the full width above the bottom navigation.
         Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxHeight()
+                .fillMaxWidth()
         ) {
             when (activeLandscapeIndex) {
-                // 0: Play Screen (Full Hero banner + Centered Logo + Floating Bottom Dock)
                 0 -> {
                     LandscapePlayScreen(
                         currentVersion = currentVersion,
@@ -283,8 +171,6 @@ fun LandscapeLauncherLayout(
                         onSelectTab = onSelectTab
                     )
                 }
-
-                // 1: Installations
                 1 -> {
                     MinecraftInstallationsScreen(
                         currentVersion = currentVersion,
@@ -294,32 +180,24 @@ fun LandscapeLauncherLayout(
                         onBackClick = { onSelectTab(1, -1) }
                     )
                 }
-
-                // 2: Skins
                 2 -> {
                     MinecraftSkinsScreen(
                         account = account,
                         onBackClick = { onSelectTab(1, -1) }
                     )
                 }
-
-                // 3: Patch Notes
                 3 -> {
                     MinecraftPatchNotesScreen(
                         onOpenLink = onOpenLink,
                         onBackClick = { onSelectTab(1, -1) }
                     )
                 }
-
-                // 4: News
                 4 -> {
                     MinecraftNewsScreen(
                         onOpenLink = onOpenLink,
                         onBackClick = { onSelectTab(1, -1) }
                     )
                 }
-
-                // 5: Mods
                 5 -> {
                     MinecraftModsScreen(
                         currentVersion = currentVersion,
@@ -328,8 +206,6 @@ fun LandscapeLauncherLayout(
                         onBackClick = { onSelectTab(1, -1) }
                     )
                 }
-
-                // 6: Profile
                 6 -> {
                     MinecraftProfileScreen(
                         account = account,
@@ -353,6 +229,68 @@ fun LandscapeLauncherLayout(
                     )
                 }
             }
+        }
+
+        // Horizontal bottom navigation replaces the former left sidebar.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(64.dp)
+                .background(Color(0xFF141517))
+                .border(BorderStroke(1.dp, Color(0xFF232528)))
+                .padding(horizontal = 6.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            LandscapeBottomNavButton(
+                label = "Play",
+                iconRes = R.drawable.ic_mc_pc_versions,
+                isActive = activeLandscapeIndex == 0,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(1, -1) }
+            )
+            LandscapeBottomNavButton(
+                label = "Installations",
+                iconRes = R.drawable.block_crafting_table,
+                isActive = activeLandscapeIndex == 1,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(1, 0) }
+            )
+            LandscapeBottomNavButton(
+                label = "Skins",
+                iconRes = R.drawable.ic_mc_steve_head,
+                isActive = activeLandscapeIndex == 2,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(1, 1) }
+            )
+            LandscapeBottomNavButton(
+                label = "Patch Notes",
+                iconRes = R.drawable.ic_mc_book_and_quill,
+                isActive = activeLandscapeIndex == 3,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(1, 2) }
+            )
+            LandscapeBottomNavButton(
+                label = "News",
+                iconRes = R.drawable.ic_mc_pc_news,
+                isActive = activeLandscapeIndex == 4,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(0, -1) }
+            )
+            LandscapeBottomNavButton(
+                label = "Mods",
+                iconRes = R.drawable.ic_mc_pc_mods,
+                isActive = activeLandscapeIndex == 5,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(2, -1) }
+            )
+            LandscapeBottomNavButton(
+                label = "Profile",
+                iconRes = R.drawable.ic_mc_pc_profile,
+                isActive = activeLandscapeIndex == 6,
+                modifier = Modifier.weight(1f),
+                onClick = { onSelectTab(3, -1) }
+            )
         }
     }
 }
@@ -725,6 +663,55 @@ private fun LandscapeNavButton(
             fontFamily = MinecraftFontFamily,
             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
             fontSize = 13.sp
+        )
+    }
+}
+
+/**
+ * Compact horizontal navigation item used by the landscape bottom bar.
+ */
+@Composable
+private fun LandscapeBottomNavButton(
+    label: String,
+    iconRes: Int,
+    isActive: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val shape = RoundedCornerShape(6.dp)
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(shape)
+            .background(if (isActive) Color(0xFF1E3A19) else Color.Transparent)
+            .then(
+                if (isActive) Modifier.border(
+                    BorderStroke(1.dp, Color(0xFF55FF55)),
+                    shape
+                ) else Modifier
+            )
+            .clickable {
+                com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
+                onClick()
+            }
+            .padding(horizontal = 2.dp, vertical = 3.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Image(
+            painter = painterResource(iconRes),
+            contentDescription = label,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = label,
+            color = if (isActive) Color.White else Color(0xFFAAAAAA),
+            fontFamily = MinecraftFontFamily,
+            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+            fontSize = 9.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
