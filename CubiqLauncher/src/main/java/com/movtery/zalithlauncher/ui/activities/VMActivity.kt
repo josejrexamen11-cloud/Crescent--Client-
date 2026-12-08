@@ -371,7 +371,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
      * Reduces the live game render resolution and enables Android sustained
      * performance mode. Original user settings are restored when disabled.
      */
-    private fun setFpsBoost(enabled: Boolean) {
+    private fun setFpsBoost(enabled: Boolean, refreshSurface: Boolean = true) {
         if (enabled == fpsBoostEnabled) return
 
         if (enabled) {
@@ -401,7 +401,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
         fpsBoostEnabled = enabled
         val currentSize = vmViewModel.screenSize
-        if (currentSize != IntSize.Zero) {
+        if (refreshSurface && currentSize != IntSize.Zero) {
             runCatching { refreshWindowSize(currentSize) }
         }
     }
@@ -746,7 +746,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun onDestroy() {
-        if (fpsBoostEnabled) setFpsBoost(false)
+        if (fpsBoostEnabled) setFpsBoost(false, refreshSurface = false)
         stopAllService()
         withHandler { onDestroy() }
         SdlBridge.reset()
