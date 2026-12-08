@@ -39,6 +39,8 @@ internal fun CrescentModMenu(
     onCpsChanged: (Boolean) -> Unit,
     keysEnabled: Boolean,
     onKeysChanged: (Boolean) -> Unit,
+    boostEnabled: Boolean,
+    onBoostChanged: (Boolean) -> Unit,
     fps: Int,
     cps: Int,
     pressedKeys: Set<String>
@@ -109,6 +111,8 @@ internal fun CrescentModMenu(
                         ModuleToggle("FPS Counter", "Displays the frame rate", fpsEnabled, onFpsChanged)
                         ModuleToggle("CPS Counter", "Counts mouse clicks per second", cpsEnabled, onCpsChanged)
                         ModuleToggle("Keystrokes", "Shows movement and mouse inputs", keysEnabled, onKeysChanged)
+                        ModuleToggle("FPS Boost", "Lower render load + sustained performance mode", boostEnabled, onBoostChanged)
+                        Text("FPS Boost lowers render resolution to 75% while enabled", color = Color.Gray, fontSize = 10.sp)
                         Text("Press RIGHT SHIFT to close this menu", color = Color.Gray, fontSize = 10.sp)
                     }
                 }
