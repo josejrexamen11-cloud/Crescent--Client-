@@ -17,7 +17,7 @@ val zalithPackageName = "com.movtery.zalithlauncher"
 val launcherAPPName = "Crescent Client"
 val launcherName = "Crescent Client"
 val launcherShortName = "Crescent"
-val launcherUrl = project.findProperty("url_home") as? String ?: error("The \"url_home\" property is not set in gradle.properties.")
+val launcherUrl = "https://github.com/josejrexamen11-cloud/Crescent--Client-"
 
 val launcherVersionCode = (project.findProperty("launcher_version_code") as? String)?.toIntOrNull() ?: error("The \"launcher_version_code\" property is not set as an integer in gradle.properties.")
 val launcherVersionName = project.findProperty("launcher_version_name") as? String ?: error("The \"launcher_version_name\" property is not set in gradle.properties.")
