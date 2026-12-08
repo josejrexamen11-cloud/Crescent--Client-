@@ -362,6 +362,49 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     private var fpsModuleEnabled by mutableStateOf(false)
     private var cpsModuleEnabled by mutableStateOf(false)
     private var keystrokesModuleEnabled by mutableStateOf(false)
+    private var fpsBoostEnabled by mutableStateOf(false)
+    private var previousResolutionRule: ResolutionRule? = null
+    private var previousResolutionRatio: Int? = null
+    private var previousSustainedPerformance: Boolean? = null
+
+    /**
+     * Reduces the live game render resolution and enables Android sustained
+     * performance mode. Original user settings are restored when disabled.
+     */
+    private fun setFpsBoost(enabled: Boolean) {
+        if (enabled == fpsBoostEnabled) return
+
+        if (enabled) {
+            previousResolutionRule = AllSettings.resolutionRule.getValue()
+            previousResolutionRatio = AllSettings.resolutionRatio.getValue()
+            previousSustainedPerformance = AllSettings.sustainedPerformance.getValue()
+
+            AllSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
+            AllSettings.resolutionRatio.save(minOf(previousResolutionRatio ?: 100, 75))
+            AllSettings.sustainedPerformance.save(true)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                runCatching { window.setSustainedPerformanceMode(true) }
+            }
+        } else {
+            previousResolutionRule?.let { AllSettings.resolutionRule.save(it) }
+            previousResolutionRatio?.let { AllSettings.resolutionRatio.save(it) }
+            previousSustainedPerformance?.let { value ->
+                AllSettings.sustainedPerformance.save(value)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    runCatching { window.setSustainedPerformanceMode(value) }
+                }
+            }
+            previousResolutionRule = null
+            previousResolutionRatio = null
+            previousSustainedPerformance = null
+        }
+
+        fpsBoostEnabled = enabled
+        val currentSize = vmViewModel.screenSize
+        if (currentSize != IntSize.Zero) {
+            runCatching { refreshWindowSize(currentSize) }
+        }
+    }
     private var displayedFps by mutableStateOf(0)
     private var displayedCps by mutableStateOf(0)
     private var pressedHudKeys by mutableStateOf<Set<String>>(emptySet())
@@ -397,9 +440,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             window.setBackgroundDrawableResource(android.R.color.black)
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY)
             window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-                window.setSustainedPerformanceMode(true)
-            }
         }
 
         //启动前台服务，防止后台网络中断
@@ -580,6 +620,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                         onCpsChanged = { cpsModuleEnabled = it },
                         keysEnabled = keystrokesModuleEnabled,
                         onKeysChanged = { keystrokesModuleEnabled = it },
+                        boostEnabled = fpsBoostEnabled,
+                        onBoostChanged = { setFpsBoost(it) },
                         fps = displayedFps,
                         cps = displayedCps,
                         pressedKeys = pressedHudKeys
@@ -704,6 +746,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun onDestroy() {
+        if (fpsBoostEnabled) setFpsBoost(false)
         stopAllService()
         withHandler { onDestroy() }
         SdlBridge.reset()
