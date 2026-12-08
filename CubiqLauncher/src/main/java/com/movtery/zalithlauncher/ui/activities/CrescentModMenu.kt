@@ -47,7 +47,7 @@ internal fun CrescentModMenu(
 ) {
     val accent = Color(0xFF63E66B)
     Box(Modifier.fillMaxSize()) {
-        if (fpsEnabled || cpsEnabled || keysEnabled) {
+        if (fpsEnabled || cpsEnabled || keysEnabled || boostEnabled) {
             Column(
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -59,6 +59,7 @@ internal fun CrescentModMenu(
             ) {
                 if (fpsEnabled) Text("FPS  $fps", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 if (cpsEnabled) Text("CPS  $cps", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                if (boostEnabled) Text("FPS BOOST  ON", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 if (keysEnabled) {
                     Text("KEYSTROKES", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
