@@ -24,7 +24,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CubiqLauncher"
+rootProject.name = "CrescentClient"
 include(":CubiqLauncher")
 include(":LWJGL")
 include(":LWJGL:patches")
