@@ -254,16 +254,7 @@ class MainActivity : BaseAppCompatActivity() {
         com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.init(this)
 
         //初始化通知管理（创建渠道）
-        NotificationManager.initManager(this)
-
-        //检查更新
-        if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
-            lifecycleScope.launch {
-                launcherUpgradeViewModel.checkOnAppStart()
-            }
-        }
-
-        //错误信息展示
+        NotificationManager.initManager(this)//错误信息展示
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 errorViewModel.errorEvents.collect { tm ->
@@ -519,33 +510,7 @@ class MainActivity : BaseAppCompatActivity() {
                         }
                     }
                 )
-
-                //检查更新操作流程
-                LauncherUpgradeOperation(
-                    operation = launcherUpgradeViewModel.operation,
-                    onChanged = { launcherUpgradeViewModel.operation = it },
-                    onIgnoredClick = { ver ->
-                        AllSettings.lastIgnoredVersion.save(ver)
-                    },
-                    onLinkClick = { eventViewModel.sendEvent(EventViewModel.Event.OpenLink(it)) }
-                )
-
-                // Cubiq Launcher GitHub Update Dialog
-                val cubiqUpdate by com.movtery.zalithlauncher.game.versioninfo.CubiqGitHubManager.newUpdate.collectAsStateWithLifecycle()
-                cubiqUpdate?.let { release ->
-                    com.movtery.zalithlauncher.ui.screens.content.elements.CubiqUpdateDialog(
-                        release = release,
-                        onDownloadNow = { url ->
-                            openLink(url)
-                            com.movtery.zalithlauncher.game.versioninfo.CubiqGitHubManager.dismissUpdate(ignoreForVersion = true)
-                        },
-                        onNotNow = {
-                            com.movtery.zalithlauncher.game.versioninfo.CubiqGitHubManager.dismissUpdate(ignoreForVersion = true)
-                        }
-                    )
-                }
-
-                val vcOperation by vulkanCheckerViewModel.vcOperation.collectAsStateWithLifecycle()
+val vcOperation by vulkanCheckerViewModel.vcOperation.collectAsStateWithLifecycle()
                 VulkanChecker(
                     operation = vcOperation,
                     onChange = {
