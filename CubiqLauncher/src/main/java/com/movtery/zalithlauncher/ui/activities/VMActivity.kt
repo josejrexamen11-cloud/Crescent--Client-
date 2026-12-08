@@ -785,8 +785,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         if (hudKey != null) {
             pressedHudKeys = if (isPressed) pressedHudKeys + hudKey else pressedHudKeys - hudKey
         }
-        if (isPressed && (event.keyCode == KeyEvent.KEYCODE_BUTTON_PRIMARY ||
-                event.keyCode == KeyEvent.KEYCODE_BUTTON_SECONDARY)) clickCount++
+        if (isPressed && (event.keyCode == KeyEvent.KEYCODE_BUTTON_1 ||
+                event.keyCode == KeyEvent.KEYCODE_BUTTON_2)) clickCount++
 
         val code = AllSettings.physicalKeyImeCode.state
         if (isPressed && code != null && event.keyCode == code) {
