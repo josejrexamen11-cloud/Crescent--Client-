@@ -30,6 +30,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.Surface
 import android.view.SurfaceHolder
 import android.view.SurfaceView
@@ -130,6 +131,7 @@ import org.libsdl.app.SDLSurface
 import org.lwjgl.glfw.CallbackBridge
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.milliseconds
 import android.graphics.Color as NativeColor
 
@@ -355,6 +357,17 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     private val vmViewModel: VMViewModel by viewModels()
 
+    // Crescent in-game HUD module state.
+    private var crescentMenuOpen by mutableStateOf(false)
+    private var fpsModuleEnabled by mutableStateOf(false)
+    private var cpsModuleEnabled by mutableStateOf(false)
+    private var keystrokesModuleEnabled by mutableStateOf(false)
+    private var displayedFps by mutableStateOf(0)
+    private var displayedCps by mutableStateOf(0)
+    private var pressedHudKeys by mutableStateOf<Set<String>>(emptySet())
+    private val renderedFrameCount = AtomicInteger(0)
+    private var clickCount = 0
+
     /** View used to locate the layout hosting SDL's text input bridge. */
     private var gameSurfaceView: View? = null
 
@@ -430,7 +443,18 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
         //设置画面渲染输出回调
         CallbackBridge.setGraphicOutputListener {
+            renderedFrameCount.incrementAndGet()
             withHandler { onGraphicOutput() }
+        }
+
+        // Sample frame and click counts once per second for the HUD.
+        lifecycleScope.launch {
+            while (true) {
+                delay(1000)
+                displayedFps = renderedFrameCount.getAndSet(0)
+                displayedCps = clickCount
+                clickCount = 0
+            }
         }
 
         window?.apply {
@@ -545,6 +569,20 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                             vmViewModel.clearFolder()
                         },
                         lifecycleScope = lifecycleScope
+                    )
+
+                    CrescentModMenu(
+                        menuOpen = crescentMenuOpen,
+                        onClose = { crescentMenuOpen = false },
+                        fpsEnabled = fpsModuleEnabled,
+                        onFpsChanged = { fpsModuleEnabled = it },
+                        cpsEnabled = cpsModuleEnabled,
+                        onCpsChanged = { cpsModuleEnabled = it },
+                        keysEnabled = keystrokesModuleEnabled,
+                        onKeysChanged = { keystrokesModuleEnabled = it },
+                        fps = displayedFps,
+                        cps = displayedCps,
+                        pressedKeys = pressedHudKeys
                     )
                 }
             }
@@ -687,6 +725,26 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
         val isPressed = event.action == KeyEvent.ACTION_DOWN
 
+        // Right Shift is reserved for opening/closing the Crescent module menu.
+        if (event.keyCode == KeyEvent.KEYCODE_SHIFT_RIGHT) {
+            if (isPressed && event.repeatCount == 0) crescentMenuOpen = !crescentMenuOpen
+            return true
+        }
+
+        val hudKey = when (event.keyCode) {
+            KeyEvent.KEYCODE_W -> "W"
+            KeyEvent.KEYCODE_A -> "A"
+            KeyEvent.KEYCODE_S -> "S"
+            KeyEvent.KEYCODE_D -> "D"
+            KeyEvent.KEYCODE_SPACE -> "SPACE"
+            else -> null
+        }
+        if (hudKey != null) {
+            pressedHudKeys = if (isPressed) pressedHudKeys + hudKey else pressedHudKeys - hudKey
+        }
+        if (isPressed && (event.keyCode == KeyEvent.KEYCODE_BUTTON_PRIMARY ||
+                event.keyCode == KeyEvent.KEYCODE_BUTTON_SECONDARY)) clickCount++
+
         val code = AllSettings.physicalKeyImeCode.state
         if (isPressed && code != null && event.keyCode == code) {
             //用户按下了绑定呼出输入法的按键
@@ -730,6 +788,25 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             }
         }
         return true
+    }
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        if (event.action == MotionEvent.ACTION_BUTTON_PRESS) {
+            val buttons = event.buttonState
+            if ((buttons and MotionEvent.BUTTON_PRIMARY) != 0) {
+                clickCount++
+                pressedHudKeys = pressedHudKeys + "LMB"
+            }
+            if ((buttons and MotionEvent.BUTTON_SECONDARY) != 0) {
+                clickCount++
+                pressedHudKeys = pressedHudKeys + "RMB"
+            }
+        } else if (event.action == MotionEvent.ACTION_BUTTON_RELEASE) {
+            val buttons = event.buttonState
+            if ((buttons and MotionEvent.BUTTON_PRIMARY) != 0) pressedHudKeys = pressedHudKeys - "LMB"
+            if ((buttons and MotionEvent.BUTTON_SECONDARY) != 0) pressedHudKeys = pressedHudKeys - "RMB"
+        }
+        return super.dispatchGenericMotionEvent(event)
     }
 
     @Keep
