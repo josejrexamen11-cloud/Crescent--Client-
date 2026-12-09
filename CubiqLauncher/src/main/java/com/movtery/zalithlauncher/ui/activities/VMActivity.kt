@@ -380,7 +380,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             previousSustainedPerformance = AllSettings.sustainedPerformance.getValue()
 
             AllSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
-            AllSettings.resolutionRatio.save(minOf(previousResolutionRatio ?: 100, 60))
+            AllSettings.resolutionRatio.save(minOf(previousResolutionRatio ?: 100, 50))
             AllSettings.sustainedPerformance.save(true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 runCatching { window.setSustainedPerformanceMode(true) }
@@ -885,12 +885,17 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
      */
     private fun voteMaxDisplayRefreshRate(surface: Surface) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        val maxRefreshRate = maxOf(120f, *display.mode.alternativeRefreshRates)
-        surface.setFrameRate(
-            maxRefreshRate,
-            Surface.FRAME_RATE_COMPATIBILITY_DEFAULT,
-            Surface.CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS
-        )
+        // Request the highest refresh rate the device actually advertises.
+        // This is a display preference, not a guarantee that Minecraft renders at that FPS.
+        val supportedRates = display.mode.alternativeRefreshRates + display.mode.refreshRate
+        val maxRefreshRate = supportedRates.maxOrNull() ?: display.mode.refreshRate
+        if (maxRefreshRate > 0f) {
+            surface.setFrameRate(
+                maxRefreshRate,
+                Surface.FRAME_RATE_COMPATIBILITY_DEFAULT,
+                Surface.CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS
+            )
+        }
     }
 
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
