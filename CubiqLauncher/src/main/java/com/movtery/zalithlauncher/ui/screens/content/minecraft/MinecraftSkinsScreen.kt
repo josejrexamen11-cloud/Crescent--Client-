@@ -491,7 +491,7 @@ fun MinecraftSkinsScreen(
                                 .width(84.dp)
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    if (isSelected) Color(0xFF2A3A2A)
+                                    if (isSelected) Color(0xFF302700)
                                     else Color(0xFF1E1E20)
                                 )
                                 .border(
@@ -621,7 +621,7 @@ fun MinecraftSkinsScreen(
                                 .width(88.dp)
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    if (isSelected) Color(0xFF2A3A2A)
+                                    if (isSelected) Color(0xFF302700)
                                     else Color(0xFF1E1E20)
                                 )
                                 .border(
