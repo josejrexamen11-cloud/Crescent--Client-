@@ -33,7 +33,7 @@ private val muted = Color(0xFFBDB7A0)
 
 @Composable
 internal fun CrescentModMenu(
-    menuOpen: Boolean, onClose: () -> Unit,
+    menuOpen: Boolean, onClose: () -> Unit, onOpenMods: () -> Unit, editHud: Boolean,
     fpsEnabled: Boolean, onFpsChanged: (Boolean) -> Unit,
     cpsEnabled: Boolean, onCpsChanged: (Boolean) -> Unit,
     keysEnabled: Boolean, onKeysChanged: (Boolean) -> Unit,
@@ -42,9 +42,23 @@ internal fun CrescentModMenu(
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
     var filter by remember { mutableStateOf("ALL") }
-    var editHud by remember { mutableStateOf(false) }
     var hudOffset by remember { mutableStateOf(Offset.Zero) }
     Box(Modifier.fillMaxSize()) {
+        if (editHud && !menuOpen) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(
+                    "MODS",
+                    color = Color.Black,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Black,
+                    modifier = Modifier
+                        .background(accent, RoundedCornerShape(9.dp))
+                        .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(9.dp))
+                        .clickable { onOpenMods() }
+                        .padding(horizontal = 34.dp, vertical = 17.dp)
+                )
+            }
+        }
         if (fpsEnabled || cpsEnabled || keysEnabled || boostEnabled) {
             Column(
                 Modifier.align(Alignment.TopStart)
@@ -106,11 +120,10 @@ internal fun CrescentModMenu(
                             Text("CRESCENT", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
                             Text(" CLIENT", color = muted, fontSize = 18.sp)
                             Spacer(Modifier.weight(1f))
-                            Text(if (editHud) "DONE EDITING" else "EDIT HUD", color = if (editHud) Color.Black else accent,
-                                fontSize = 10.sp, fontWeight = FontWeight.Black,
-                                modifier = Modifier.background(if (editHud) accent else Color(0xFF302B18), RoundedCornerShape(6.dp))
-                                    .clickable { editHud = !editHud }.padding(horizontal = 10.dp, vertical = 9.dp))
-                            Spacer(Modifier.width(8.dp))
+                            if (editHud) {
+                                Text("HUD EDIT MODE", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Black)
+                                Spacer(Modifier.width(8.dp))
+                            }
                             Text("✕", color = Color.White, fontSize = 20.sp,
                                 modifier = Modifier.background(Color(0xFF414844), RoundedCornerShape(6.dp))
                                     .clickable { onClose() }.padding(horizontal = 11.dp, vertical = 5.dp))
