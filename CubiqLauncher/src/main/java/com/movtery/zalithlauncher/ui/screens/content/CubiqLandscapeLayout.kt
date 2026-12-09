@@ -7,6 +7,8 @@
 package com.movtery.zalithlauncher.ui.screens.content
 
 import android.content.Context
+import android.graphics.Typeface
+import android.util.Base64
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -56,6 +58,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,6 +84,7 @@ import com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.game.versioninfo.MinecraftOfficialContentManager
 import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
+import java.io.File
 
 /**
  * Landscape Mode Layout strictly matching Image 2 collage:
@@ -286,62 +290,47 @@ private fun LandscapePlayScreen(
     onOpenMultiplayer: () -> Unit,
     onSelectTab: (bottomNav: Int, tab: Int) -> Unit
 ) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        // High-res portrait artwork centered in landscape
-        Image(
-            painter = painterResource(R.drawable.img_hero_wilderness),
-            contentDescription = "Minecraft Java Edition",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-            alignment = Alignment.Center
-        )
+    val context = LocalContext.current
+    val crescentTitleFont = remember(context) {
+        runCatching {
+            val fontFile = File(context.cacheDir, "crescent_minecraftten.ttf")
+            if (!fontFile.exists()) {
+                val encoded = context.assets.open("font/crescent_minecraftten.ttf.b64")
+                    .bufferedReader().use { it.readText() }
+                val fontBytes = Base64.decode(encoded, Base64.DEFAULT)
+                fontFile.writeBytes(fontBytes)
+            }
+            FontFamily(Typeface.createFromFile(fontFile))
+        }.getOrDefault(MinecraftFontFamily)
+    }
 
-        // Gradient overlay for contrast
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF080808))
+    ) {
+        // Minimal Crescent identity screen: no Minecraft hero art or avatar overlay.
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0.0f to Color.Transparent,
-                        0.55f to Color.Transparent,
-                        0.80f to Color(0x99000000),
-                        1.0f to Color(0xEE0B0C0E)
+                        0f to Color(0xFF080808),
+                        0.55f to Color(0xFF111111),
+                        1f to Color(0xFF080808)
                     )
                 )
         )
-
-        // Show the currently selected Minecraft account skin on the Play screen.
-        if (account != null) {
-            Column(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                PlayerFace(
-                    account = account,
-                    avatarSize = 76.dp,
-                    refreshKey = account.uniqueUUID
-                )
-                Text(
-                    text = "YOUR SKIN",
-                    color = Color.White,
-                    fontFamily = MinecraftFontFamily,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        } else {
-            Image(
-                painter = painterResource(R.drawable.ic_mc_steve_head),
-                contentDescription = "Default Minecraft skin",
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 30.dp)
-                    .size(76.dp)
-            )
-        }
+        Text(
+            text = "Crescent Client",
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(bottom = 84.dp),
+            color = Color(0xFFFFD600),
+            fontFamily = crescentTitleFont,
+            fontSize = 38.sp,
+            fontWeight = FontWeight.Bold
+        )
 
         // Floating Bottom Dock
         Box(
