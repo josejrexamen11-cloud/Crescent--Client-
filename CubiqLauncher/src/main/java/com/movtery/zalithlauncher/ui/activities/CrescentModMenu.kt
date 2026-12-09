@@ -10,7 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.ui.graphics.Offset
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -115,59 +115,72 @@ internal fun CrescentModMenu(
                                 modifier = Modifier.background(Color(0xFF414844), RoundedCornerShape(6.dp))
                                     .clickable { onClose() }.padding(horizontal = 11.dp, vertical = 5.dp))
                         }
-                        Row(Modifier.fillMaxSize().padding(10.dp)) {
-                            Column(Modifier.width(205.dp).fillMaxHeight()
-                                .background(Color(0xAA0D0D0D), RoundedCornerShape(8.dp)).padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                                Text("CRESCENT MENU", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Black)
-                                Text("CATEGORIES", color = muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Column(
+                            Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 14.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 MenuCategory("Mods", "▦", selectedSection == "MODS") { selectedSection = "MODS" }
+                                Spacer(Modifier.width(10.dp))
                                 MenuCategory("Settings", "⚙", selectedSection == "SETTINGS") { selectedSection = "SETTINGS" }
+                                Spacer(Modifier.width(10.dp))
                                 MenuCategory("Cosmetics", "✧", selectedSection == "COSMETICS") { selectedSection = "COSMETICS" }
-                                Spacer(Modifier.weight(1f))
-                                Text("RIGHT SHIFT  •  OPEN / CLOSE", color = muted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                             }
-                            Spacer(Modifier.width(10.dp))
-                            Column(Modifier.weight(1f).fillMaxHeight()) {
-                                when (selectedSection) {
-                                    "MODS" -> {
-                                        Text("MODS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black,
-                                            modifier = Modifier.padding(bottom = 8.dp))
-                                        Row(Modifier.fillMaxWidth().padding(bottom = 9.dp),
-                                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                                            listOf("ALL","HUD","MECHANIC").forEach { tab ->
-                                                Text(tab, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                                                    modifier = Modifier.background(if (filter == tab) Color(0xFF806A00) else Color(0xFF302B18), RoundedCornerShape(5.dp))
-                                                        .clickable { filter = tab }.padding(horizontal = 12.dp, vertical = 9.dp))
-                                            }
-                                        }
-                                        val modules = listOf(
-                                            ModuleCardData("FPS","◔","HUD",fpsEnabled,"Live frame rate",onFpsChanged),
-                                            ModuleCardData("CPS","◉","HUD",cpsEnabled,"Mouse clicks per second",onCpsChanged),
-                                            ModuleCardData("Keystrokes","⌨","HUD",keysEnabled,"WASD and mouse inputs",onKeysChanged),
-                                            ModuleCardData("FPS Boost","⚡","MECHANIC",boostEnabled,"Lower render load + sustained mode",onBoostChanged)
-                                        ).filter { filter == "ALL" || it.group == filter }
-                                        LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = Modifier.fillMaxSize(),
-                                            horizontalArrangement = Arrangement.spacedBy(9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                                            items(modules, key = { it.name }) { module -> ModuleTile(module) }
+                            when (selectedSection) {
+                                "MODS" -> {
+                                    Text("MODS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
+                                    Text("Manage your in-game modules", color = muted, fontSize = 11.sp,
+                                        modifier = Modifier.padding(top = 3.dp, bottom = 13.dp))
+                                    Row(
+                                        Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                                        horizontalArrangement = Arrangement.Center,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        listOf("ALL", "HUD", "MECHANIC").forEachIndexed { index, tab ->
+                                            if (index > 0) Spacer(Modifier.width(8.dp))
+                                            Text(tab, color = if (filter == tab) Color.Black else Color.White,
+                                                fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.background(
+                                                    if (filter == tab) accent else Color(0xFF302B18),
+                                                    RoundedCornerShape(5.dp)
+                                                ).clickable { filter = tab }.padding(horizontal = 16.dp, vertical = 9.dp))
                                         }
                                     }
-                                    "SETTINGS" -> {
-                                        Text("SETTINGS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
-                                        Text("Configure Crescent Client's in-game interface.", color = muted, fontSize = 11.sp,
-                                            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
-                                        SettingInfoCard("HUD", "Choose which on-screen indicators appear while playing.")
-                                        SettingInfoCard("Performance", "Manage FPS counter and FPS Boost from the Mods section.")
-                                        SettingInfoCard("Controls", "Right Shift opens or closes this menu.")
+                                    val modules = listOf(
+                                        ModuleCardData("FPS", "◔", "HUD", fpsEnabled, "Live frame rate", onFpsChanged),
+                                        ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Mouse clicks per second", onCpsChanged),
+                                        ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse inputs", onKeysChanged),
+                                        ModuleCardData("FPS Boost", "⚡", "MECHANIC", boostEnabled, "Lower render load + sustained mode", onBoostChanged)
+                                    ).filter { filter == "ALL" || it.group == filter }
+                                    LazyVerticalGrid(
+                                        columns = GridCells.Fixed(3),
+                                        modifier = Modifier.fillMaxWidth().weight(1f),
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                    ) {
+                                        items(modules, key = { it.name }) { module -> ModuleTile(module) }
                                     }
-                                    "COSMETICS" -> {
-                                        Text("COSMETICS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
-                                        Text("Customize the look of your Crescent Client overlay.", color = muted, fontSize = 11.sp,
-                                            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
-                                        SettingInfoCard("Crescent Gold", "Black panels with yellow highlights — current theme.")
-                                        SettingInfoCard("HUD Style", "Lunar-inspired keystrokes and compact HUD indicators.")
-                                        SettingInfoCard("Player Cosmetics", "Cosmetic integrations can be added here.")
-                                    }
+                                }
+                                "SETTINGS" -> {
+                                    Text("SETTINGS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
+                                    Text("Configure Crescent Client's in-game interface.", color = muted, fontSize = 11.sp,
+                                        modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
+                                    SettingInfoCard("HUD", "Choose which on-screen indicators appear while playing.")
+                                    SettingInfoCard("Performance", "Manage FPS counter and FPS Boost from the Mods section.")
+                                    SettingInfoCard("Controls", "Right Shift opens or closes this menu.")
+                                }
+                                "COSMETICS" -> {
+                                    Text("COSMETICS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
+                                    Text("Customize the look of your Crescent Client overlay.", color = muted, fontSize = 11.sp,
+                                        modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
+                                    SettingInfoCard("Crescent Gold", "Black panels with yellow highlights — current theme.")
+                                    SettingInfoCard("HUD Style", "Lunar-inspired keystrokes and compact HUD indicators.")
+                                    SettingInfoCard("Player Cosmetics", "Cosmetic integrations can be added here.")
                                 }
                             }
                         }
