@@ -194,7 +194,7 @@ internal fun CrescentModMenu(
 private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String,val toggle:(Boolean)->Unit)
 
 @Composable private fun MenuCategory(label: String, icon: String, selected: Boolean, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().background(if (selected) Color(0xFF3D3200) else Color(0xFF242424), RoundedCornerShape(6.dp))
+    Row(Modifier.background(if (selected) Color(0xFF3D3200) else Color(0xFF242424), RoundedCornerShape(6.dp))
         .border(1.dp, if (selected) accent else Color(0xFF514A32), RoundedCornerShape(6.dp))
         .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically) {
