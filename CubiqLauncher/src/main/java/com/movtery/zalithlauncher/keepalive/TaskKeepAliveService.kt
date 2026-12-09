@@ -32,7 +32,7 @@ private const val TAG = "TaskKeepAliveService"
  */
 class TaskKeepAliveService : Service() {
     companion object {
-        const val ACTION_TERMINATE = "com.cubiq.app.action.TERMINATE_TASKS"
+        const val ACTION_TERMINATE = "com.crescent.client.action.TERMINATE_TASKS"
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -83,8 +83,8 @@ class TaskKeepAliveService : Service() {
         )
 
         val notification: Notification = NotificationCompat.Builder(this, data.channelId)
-            .setContentTitle("Cubiq Download Service")
-            .setContentText("Game Files Are Being Downloaded")
+            .setContentTitle("Crescent Download Service")
+            .setContentText("Crescent Client is downloading game files")
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setSmallIcon(R.mipmap.ic_launcher)
