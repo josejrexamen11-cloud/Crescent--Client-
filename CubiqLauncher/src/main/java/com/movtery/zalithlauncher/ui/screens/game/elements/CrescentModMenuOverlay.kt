@@ -6,13 +6,16 @@ package com.movtery.zalithlauncher.ui.screens.game.elements
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -22,7 +25,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+
+private val CrescentYellow = Color(0xFFFFD600)
+private val HudBackground = Color(0xD9161719)
+private val KeyIdle = Color(0xD92B2D31)
+private val KeyPressed = Color(0xFFFFD600)
 
 @Composable
 fun CrescentModMenuOverlay(
@@ -38,83 +47,57 @@ fun CrescentModMenuOverlay(
     onCpsChanged: (Boolean) -> Unit,
     onKeystrokesChanged: (Boolean) -> Unit
 ) {
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
         if (fpsEnabled) {
-            HudChip(
-                text = "FPS  $fps",
-                modifier = Modifier.align(Alignment.TopStart).padding(12.dp)
-            )
+            HudChip("FPS", fps.toString(), Modifier.align(Alignment.TopStart).padding(12.dp))
         }
-
         if (cpsEnabled) {
-            HudChip(
-                text = "CPS  $cps",
-                modifier = Modifier.align(Alignment.TopEnd).padding(12.dp)
-            )
+            HudChip("CPS", cps.toString(), Modifier.align(Alignment.TopEnd).padding(12.dp))
         }
-
         if (keystrokesEnabled) {
-            Row(
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 22.dp),
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                listOf("W", "A", "S", "D", "SPACE").forEach { key ->
-                    val active = key in pressedKeys
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (active) Color(0xFF3D9B55) else Color(0xCC17191D),
-                                RoundedCornerShape(7.dp)
-                            )
-                            .border(1.dp, Color(0xFF777777), RoundedCornerShape(7.dp))
-                            .padding(horizontal = if (key == "SPACE") 15.dp else 12.dp, vertical = 9.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = key,
-                            color = Color.White,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
-                }
-            }
+            LunarKeystrokes(
+                pressedKeys = pressedKeys,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp)
+            )
         }
 
         if (menuOpen) {
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .widthIn(min = 270.dp, max = 340.dp)
-                    .border(1.dp, Color(0xFF65D58A), RoundedCornerShape(14.dp)),
-                shape = RoundedCornerShape(14.dp),
-                color = Color(0xF0181B20),
-                shadowElevation = 16.dp
+            Box(
+                Modifier.fillMaxSize().background(Color(0x88000000)),
+                contentAlignment = Alignment.Center
             ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                Surface(
+                    modifier = Modifier.fillMaxSize(0.88f)
+                        .border(1.dp, CrescentYellow, RoundedCornerShape(10.dp)),
+                    shape = RoundedCornerShape(10.dp),
+                    color = Color(0xF0141517),
+                    shadowElevation = 20.dp
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("CRESCENT", color = Color(0xFF80E69C), style = MaterialTheme.typography.titleMedium)
-                            Text("MOD MENU  •  RIGHT SHIFT", color = Color.LightGray, style = MaterialTheme.typography.labelSmall)
+                    Column(
+                        Modifier.fillMaxSize().padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("CRESCENT", color = Color.White, fontWeight = FontWeight.Black,
+                                style = MaterialTheme.typography.headlineSmall)
+                            Text(" CLIENT", color = CrescentYellow, fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.titleLarge)
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                "✕", color = Color.White, fontWeight = FontWeight.Bold,
+                                modifier = Modifier.background(KeyIdle, RoundedCornerShape(5.dp))
+                                    .clickable { onMenuClose() }.padding(horizontal = 14.dp, vertical = 7.dp)
+                            )
                         }
-                        Text(
-                            text = "CLOSE",
-                            color = Color(0xFF80E69C),
-                            modifier = Modifier
-                                .background(Color(0xFF26372C), RoundedCornerShape(7.dp))
-                                .padding(horizontal = 10.dp, vertical = 7.dp)
-                        )
+                        Text("MODS  /  HUD", color = CrescentYellow, fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.labelLarge)
+                        ModuleSwitch("FPS Counter", "Live Minecraft frame rate", fpsEnabled, onFpsChanged)
+                        ModuleSwitch("CPS Counter", "Left and right clicks per second", cpsEnabled, onCpsChanged)
+                        ModuleSwitch("Keystrokes", "WASD, mouse buttons, Space and Shift", keystrokesEnabled, onKeystrokesChanged)
+                        Spacer(Modifier.weight(1f))
+                        Text("RIGHT SHIFT  •  TOGGLE MENU", color = Color.LightGray,
+                            style = MaterialTheme.typography.labelSmall)
                     }
-                    ModuleSwitch("FPS Counter", "Shows the live game render rate", fpsEnabled, onFpsChanged)
-                    ModuleSwitch("CPS Counter", "Counts screen and mouse clicks per second", cpsEnabled, onCpsChanged)
-                    ModuleSwitch("Keystrokes", "Displays WASD and Space key presses", keystrokesEnabled, onKeystrokesChanged)
-                    Text(
-                        "Press RIGHT SHIFT to close this menu",
-                        color = Color(0xFFB7B7B7),
-                        style = MaterialTheme.typography.labelSmall
-                    )
                 }
             }
         }
@@ -122,16 +105,57 @@ fun CrescentModMenuOverlay(
 }
 
 @Composable
-private fun HudChip(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        modifier = modifier
-            .background(Color(0xCC101216), RoundedCornerShape(7.dp))
-            .border(1.dp, Color(0xFF65D58A), RoundedCornerShape(7.dp))
-            .padding(horizontal = 11.dp, vertical = 7.dp),
-        color = Color.White,
-        style = MaterialTheme.typography.labelLarge
-    )
+private fun LunarKeystrokes(pressedKeys: Set<String>, modifier: Modifier = Modifier) {
+    Column(
+        modifier.background(Color(0x99101318), RoundedCornerShape(9.dp))
+            .border(1.dp, Color(0x667A7D83), RoundedCornerShape(9.dp)).padding(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        KeyRow(listOf("W"), pressedKeys)
+        KeyRow(listOf("A", "S", "D"), pressedKeys)
+        KeyRow(listOf("LMB", "RMB"), pressedKeys)
+        KeyRow(listOf("SPACE", "LSHIFT"), pressedKeys)
+    }
+}
+
+@Composable
+private fun KeyRow(keys: List<String>, pressedKeys: Set<String>) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        keys.forEach { key ->
+            val active = key in pressedKeys || when (key) {
+                "LMB" -> "MOUSE1" in pressedKeys
+                "RMB" -> "MOUSE2" in pressedKeys
+                "LSHIFT" -> "SHIFT" in pressedKeys
+                else -> false
+            }
+            Box(
+                Modifier.size(width = if (key == "SPACE") 82.dp else if (key == "LSHIFT") 58.dp else if (key.length > 1) 48.dp else 38.dp, height = 34.dp)
+                    .background(if (active) KeyPressed else KeyIdle, RoundedCornerShape(5.dp))
+                    .border(1.dp, if (active) CrescentYellow else Color(0xFF555960), RoundedCornerShape(5.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(key, color = if (active) Color.Black else Color.White,
+                    fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+            }
+        }
+    }
+}
+
+@Composable
+private fun HudChip(label: String, value: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.background(HudBackground, RoundedCornerShape(6.dp))
+            .border(1.dp, CrescentYellow, RoundedCornerShape(6.dp))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp)
+    ) {
+        Text(label, color = CrescentYellow, fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.labelMedium)
+        Text(value, color = Color.White, fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.labelLarge)
+    }
 }
 
 @Composable
