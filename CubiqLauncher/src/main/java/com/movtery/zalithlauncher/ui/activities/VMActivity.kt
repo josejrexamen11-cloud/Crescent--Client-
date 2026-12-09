@@ -439,7 +439,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                     LwjglGlfwKeycode.GLFW_KEY_A.toInt() -> "A"
                     LwjglGlfwKeycode.GLFW_KEY_S.toInt() -> "S"
                     LwjglGlfwKeycode.GLFW_KEY_D.toInt() -> "D"
-                    LwjglGlfwKeycode.GLFW_KEY_S.toInt()PACE -> "SPACE"
+                    LwjglGlfwKeycode.GLFW_KEY_SPACE.toInt() -> "SPACE"
                     LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT.toInt(),
                     LwjglGlfwKeycode.GLFW_KEY_RIGHT_SHIFT.toInt() -> "SHIFT"
                     else -> null
