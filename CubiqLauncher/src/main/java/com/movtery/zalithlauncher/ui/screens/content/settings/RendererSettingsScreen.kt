@@ -354,6 +354,36 @@ fun RendererSettingsScreen(
                 ) {
                     val context = LocalContext.current
 
+                    SettingsCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 4.dp),
+                        position = CardPosition.Top,
+                        onClick = {
+                            AllSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
+                            AllSettings.resolutionRatio.save(60)
+                            AllSettings.sustainedPerformance.save(true)
+                        }
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "Crescent Low-End Mode",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = "Apply a lighter 60% render resolution and enable Android sustained performance mode. Best for devices that struggle with high graphics settings.",
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.alpha(0.75f)
+                            )
+                        }
+                    }
+
                     Column(
                         modifier = Modifier.fillMaxWidth()
                     ) {
