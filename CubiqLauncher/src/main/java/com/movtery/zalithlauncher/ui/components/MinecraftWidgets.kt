@@ -482,32 +482,32 @@ private fun MinecraftPCNavItem(
 
     // Selected = Sleek Minecraft Green Accent Tab with dark background so icons stay natural
     val outerBorder = if (isSelected) {
-        if (isPressed) Color(0xFF1B5E20) else Color(0xFF22C55E)
+        if (isPressed) Color(0xFF806B00) else Color(0xFFFFD600)
     } else {
         if (isPressed) Color(0xFF18181B) else Color(0xFF24242A)
     }
 
     val topHighlight = if (isSelected) {
-        if (isPressed) Color(0xFF2E7D32) else Color(0xFF4CAF50)
+        if (isPressed) Color(0xFF5A4A00) else Color(0xFFFFE45C)
     } else {
         if (isPressed) Color(0xFF1E1E22) else Color(0xFF383842)
     }
 
     val bottomShadow = if (isSelected) {
-        if (isPressed) Color(0xFF1B5E20) else Color(0xFF143015)
+        if (isPressed) Color(0xFF806B00) else Color(0xFF403600)
     } else {
         if (isPressed) Color(0xFF383842) else Color(0xFF121215)
     }
 
     val bgGradient = if (isSelected) {
-        if (isPressed) listOf(Color(0xFF1C241D), Color(0xFF161C17))
-        else listOf(Color(0xFF222B23), Color(0xFF1A221B))
+        if (isPressed) listOf(Color(0xFF302700), Color(0xFF211B00))
+        else listOf(Color(0xFF3D3200), Color(0xFF241D00))
     } else {
         if (isPressed) listOf(Color(0xFF222226), Color(0xFF1B1B1F))
         else listOf(Color(0xFF2C2C34), Color(0xFF222228))
     }
 
-    val textColor = if (isSelected) Color(0xFF55FF55) else Color(0xFFCCCCCC)
+    val textColor = if (isSelected) Color(0xFFFFD600) else Color(0xFFCCCCCC)
     val textShadow = if (isSelected) Color(0xFF0F2B0A) else Color(0xFF101012)
 
     Column(
@@ -599,7 +599,7 @@ private data class Tuple6<A, B, C, D, E, F>(
 fun MinecraftLinearProgressBar(
     modifier: Modifier = Modifier,
     progress: Float? = null,
-    color: Color = Color(0xFF55FF55),
+    color: Color = Color(0xFFFFD600),
     trackColor: Color = Color(0xFF141416),
     borderColor: Color = Color(0xFF383838),
     height: Dp = 8.dp
