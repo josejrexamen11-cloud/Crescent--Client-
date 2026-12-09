@@ -91,8 +91,8 @@ fun UnpackScreen(
                 }
 
                 Text(
-                    text = "CUBIQ SETUP",
-                    color = Color(0xFF55FF55),
+                    text = "CRESCENT SETUP",
+                    color = Color(0xFFFFD600),
                     fontFamily = MinecraftFontFamily,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
@@ -113,7 +113,7 @@ fun UnpackScreen(
                         text = if (installing) {
                             "Extracting Minecraft Java runtimes, LWJGL libraries, and native assets..."
                         } else {
-                            "Cubiq requires unpacking internal Java runtimes (Java 8, 17, 21), LWJGL libraries, and native assets to run Java Edition."
+                            "Crescent Client requires unpacking internal Java runtimes (Java 8, 17, 21), LWJGL libraries, and native assets to run Java Edition."
                         },
                         color = Color(0xFFC0C0C0),
                         fontFamily = MinecraftFontFamily,
@@ -164,7 +164,7 @@ private fun MinecraftTaskItem(
     val message by item.task.taskMessage.collectAsStateWithLifecycle()
 
     val borderColor = when (state) {
-        InstallableItem.State.FINISHED -> Color(0xFF3C8527)
+        InstallableItem.State.FINISHED -> Color(0xFF806B00)
         InstallableItem.State.RUNNING -> Color(0xFF2EB5D6)
         else -> Color(0xFF333333)
     }
@@ -186,7 +186,7 @@ private fun MinecraftTaskItem(
 
     MinecraftBlockCard(
         modifier = modifier.fillMaxWidth(),
-        backgroundColor = Color(0xFF1F1F21),
+        backgroundColor = Color(0xFF141414),
         borderColor = borderColor
     ) {
         Row(
@@ -228,7 +228,7 @@ private fun MinecraftTaskItem(
                     message?.let { taskMsg ->
                         Text(
                             text = taskMsg,
-                            color = Color(0xFF55FF55),
+                            color = Color(0xFFFFD600),
                             fontFamily = MinecraftFontFamily,
                             fontSize = 10.5.sp,
                             maxLines = 1
@@ -239,8 +239,8 @@ private fun MinecraftTaskItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(3.dp),
-                        color = Color(0xFF55FF55),
-                        trackColor = Color(0xFF1E381A)
+                        color = Color(0xFFFFD600),
+                        trackColor = Color(0xFF3D3200)
                     )
                 }
             }
@@ -267,14 +267,14 @@ private fun MinecraftTaskItem(
                 InstallableItem.State.RUNNING -> {
                     MinecraftPixelDonutSpinner(
                         size = 20.dp,
-                        baseColor = Color(0xFF55FF55)
+                        baseColor = Color(0xFFFFD600)
                     )
                 }
                 InstallableItem.State.FINISHED -> {
                     Icon(
                         painter = painterResource(R.drawable.ic_check),
                         contentDescription = null,
-                        tint = Color(0xFF55FF55),
+                        tint = Color(0xFFFFD600),
                         modifier = Modifier.size(22.dp)
                     )
                 }
