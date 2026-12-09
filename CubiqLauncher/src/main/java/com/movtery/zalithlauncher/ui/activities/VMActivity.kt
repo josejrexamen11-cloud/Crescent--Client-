@@ -380,7 +380,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             previousSustainedPerformance = AllSettings.sustainedPerformance.getValue()
 
             AllSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
-            AllSettings.resolutionRatio.save(minOf(previousResolutionRatio ?: 100, 50))
+            AllSettings.resolutionRatio.save(minOf(previousResolutionRatio ?: 100, 60))
             AllSettings.sustainedPerformance.save(true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 runCatching { window.setSustainedPerformanceMode(true) }
