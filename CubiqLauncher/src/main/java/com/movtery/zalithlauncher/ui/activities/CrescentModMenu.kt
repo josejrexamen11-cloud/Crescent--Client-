@@ -23,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -145,6 +146,11 @@ internal fun CrescentModMenu(
                             }
                             when (selectedSection) {
                                 "MODS" -> {
+                                    Image(
+                                        painter = painterResource(id = com.movtery.zalithlauncher.R.drawable.ic_crescent_client),
+                                        contentDescription = "Crescent Client icon",
+                                        modifier = Modifier.size(54.dp)
+                                    )
                                     Text("MODS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
                                     Text("Manage your in-game modules", color = muted, fontSize = 11.sp,
                                         modifier = Modifier.padding(top = 3.dp, bottom = 13.dp))
