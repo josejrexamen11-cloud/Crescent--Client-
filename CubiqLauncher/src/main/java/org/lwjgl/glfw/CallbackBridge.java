@@ -40,6 +40,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
 import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 
 import dalvik.annotation.optimization.CriticalNative;
 
@@ -58,6 +59,13 @@ public class CallbackBridge {
     private static volatile boolean isGrabbing = false;
     // Receives the virtual Right Shift control from the touch controller.
     private static volatile Runnable crescentMenuToggleListener;
+    private static volatile BiConsumer<Integer, Boolean> crescentKeyListener;
+    private static volatile BiConsumer<Integer, Boolean> crescentMouseListener;
+
+    public static void setCrescentHudInputListeners(@Nullable BiConsumer<Integer, Boolean> keyListener, @Nullable BiConsumer<Integer, Boolean> mouseListener) {
+        crescentKeyListener = keyListener;
+        crescentMouseListener = mouseListener;
+    }
 
     public static void setCrescentMenuToggleListener(@Nullable Runnable listener) {
         crescentMenuToggleListener = listener;
@@ -201,6 +209,8 @@ public class CallbackBridge {
     public static void sendKeycode(int keycode, char keychar, int scancode, int modifiers, boolean isDown) {
         // The on-screen controller sends virtual keys directly through this bridge,
         // bypassing VMActivity.dispatchKeyEvent. Consume Right Shift here as well.
+        BiConsumer<Integer, Boolean> hudKeyListener = crescentKeyListener;
+        if (hudKeyListener != null) hudKeyListener.accept(keycode, isDown);
         if (keycode == LwjglGlfwKeycode.GLFW_KEY_RIGHT_SHIFT) {
             Runnable listener = crescentMenuToggleListener;
             if (isDown && listener != null) MAIN_HANDLER.post(listener);
@@ -286,6 +296,8 @@ public class CallbackBridge {
     }
 
     public static void sendMouseKeycode(int button, int modifiers, boolean isDown) {
+        BiConsumer<Integer, Boolean> hudMouseListener = crescentMouseListener;
+        if (hudMouseListener != null) hudMouseListener.accept(button, isDown);
         // if (isGrabbing()) DEBUG_STRING.append("MouseGrabStrace: " + android.util.Log.getStackTraceString(new Throwable()) + "\n");
         nativeSendMouseButton(button, isDown ? 1 : 0, modifiers);
         // SDL 输入双路（按键状态累积后一次性上报，SDL 需要 MotionEvent.getButtonState()）
