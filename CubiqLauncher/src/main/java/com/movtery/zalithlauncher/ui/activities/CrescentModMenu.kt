@@ -35,7 +35,8 @@ internal fun CrescentModMenu(
     boostEnabled: Boolean, onBoostChanged: (Boolean) -> Unit,
     fps: Int, cps: Int, pressedKeys: Set<String>
 ) {
-    var category by remember { mutableStateOf("ALL") }
+    var selectedSection by remember { mutableStateOf("MODS") }
+    var filter by remember { mutableStateOf("ALL") }
     Box(Modifier.fillMaxSize()) {
         if (fpsEnabled || cpsEnabled || keysEnabled || boostEnabled) {
             Column(
@@ -88,10 +89,6 @@ internal fun CrescentModMenu(
                             Spacer(Modifier.width(8.dp))
                             Text("CRESCENT", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
                             Text(" CLIENT", color = muted, fontSize = 18.sp)
-                            Spacer(Modifier.width(24.dp))
-                            TopTab("MODS", true); Spacer(Modifier.width(8.dp))
-                            TopTab("SETTINGS", false); Spacer(Modifier.width(8.dp))
-                            TopTab("WAYPOINTS", false)
                             Spacer(Modifier.weight(1f))
                             Text("✕", color = Color.White, fontSize = 20.sp,
                                 modifier = Modifier.background(Color(0xFF414844), RoundedCornerShape(6.dp))
@@ -100,38 +97,56 @@ internal fun CrescentModMenu(
                         Row(Modifier.fillMaxSize().padding(10.dp)) {
                             Column(Modifier.width(205.dp).fillMaxHeight()
                                 .background(Color(0xAA0D0D0D), RoundedCornerShape(8.dp)).padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Text("OPTIONS", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Black)
-                                Text("HUD MODULES", color = muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                SideModuleOption("FPS Counter", fpsEnabled, onFpsChanged)
-                                SideModuleOption("CPS Counter", cpsEnabled, onCpsChanged)
-                                SideModuleOption("Keystrokes", keysEnabled, onKeysChanged)
-                                SideModuleOption("FPS Boost", boostEnabled, onBoostChanged)
+                                verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                                Text("CRESCENT MENU", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Black)
+                                Text("CATEGORIES", color = muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                MenuCategory("Mods", "▦", selectedSection == "MODS") { selectedSection = "MODS" }
+                                MenuCategory("Settings", "⚙", selectedSection == "SETTINGS") { selectedSection = "SETTINGS" }
+                                MenuCategory("Cosmetics", "✧", selectedSection == "COSMETICS") { selectedSection = "COSMETICS" }
                                 Spacer(Modifier.weight(1f))
-                                Text("RIGHT SHIFT  •  MENU", color = muted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                Text("RIGHT SHIFT  •  OPEN / CLOSE", color = muted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                             }
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f).fillMaxHeight()) {
-                                Row(Modifier.fillMaxWidth().padding(bottom = 9.dp),
-                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                                    listOf("ALL","NEW","HUD","SERVER","MECHANIC").forEach { tab ->
-                                        Text(tab, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.background(if (category == tab) Color(0xFF806A00) else Color(0xFF302B18), RoundedCornerShape(5.dp))
-                                                .clickable { category = tab }.padding(horizontal = 10.dp, vertical = 9.dp))
+                                when (selectedSection) {
+                                    "MODS" -> {
+                                        Text("MODS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black,
+                                            modifier = Modifier.padding(bottom = 8.dp))
+                                        Row(Modifier.fillMaxWidth().padding(bottom = 9.dp),
+                                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                            listOf("ALL","HUD","MECHANIC").forEach { tab ->
+                                                Text(tab, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                                    modifier = Modifier.background(if (filter == tab) Color(0xFF806A00) else Color(0xFF302B18), RoundedCornerShape(5.dp))
+                                                        .clickable { filter = tab }.padding(horizontal = 12.dp, vertical = 9.dp))
+                                            }
+                                        }
+                                        val modules = listOf(
+                                            ModuleCardData("FPS","◔","HUD",fpsEnabled,"Live frame rate",onFpsChanged),
+                                            ModuleCardData("CPS","◉","HUD",cpsEnabled,"Mouse clicks per second",onCpsChanged),
+                                            ModuleCardData("Keystrokes","⌨","HUD",keysEnabled,"WASD and mouse inputs",onKeysChanged),
+                                            ModuleCardData("FPS Boost","⚡","MECHANIC",boostEnabled,"Lower render load + sustained mode",onBoostChanged)
+                                        ).filter { filter == "ALL" || it.group == filter }
+                                        LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = Modifier.fillMaxSize(),
+                                            horizontalArrangement = Arrangement.spacedBy(9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                                            items(modules, key = { it.name }) { module -> ModuleTile(module) }
+                                        }
                                     }
-                                    Spacer(Modifier.weight(1f))
-                                    Text("⌕  search", color = muted, fontSize = 11.sp,
-                                        modifier = Modifier.background(Color(0x553D4540), RoundedCornerShape(6.dp)).border(1.dp, Color.DarkGray, RoundedCornerShape(6.dp)).padding(9.dp))
-                                }
-                                val modules = listOf(
-                                    ModuleCardData("FPS","◔","HUD",fpsEnabled,"Live frame rate"),
-                                    ModuleCardData("CPS","◉","HUD",cpsEnabled,"Mouse clicks per second"),
-                                    ModuleCardData("Keystrokes","⌨","HUD",keysEnabled,"WASD and mouse inputs"),
-                                    ModuleCardData("FPS Boost","⚡","MECHANIC",boostEnabled,"Lower render load + sustained mode")
-                                ).filter { category == "ALL" || category == "NEW" || it.group == category }
-                                LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = Modifier.fillMaxSize(),
-                                    horizontalArrangement = Arrangement.spacedBy(9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                                    items(modules, key = { it.name }) { module -> ModuleTile(module) }
+                                    "SETTINGS" -> {
+                                        Text("SETTINGS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
+                                        Text("Configure Crescent Client's in-game interface.", color = muted, fontSize = 11.sp,
+                                            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
+                                        SettingInfoCard("HUD", "Choose which on-screen indicators appear while playing.")
+                                        SettingInfoCard("Performance", "Manage FPS counter and FPS Boost from the Mods section.")
+                                        SettingInfoCard("Controls", "Right Shift opens or closes this menu.")
+                                    }
+                                    "COSMETICS" -> {
+                                        Text("COSMETICS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
+                                        Text("Customize the look of your Crescent Client overlay.", color = muted, fontSize = 11.sp,
+                                            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
+                                        SettingInfoCard("Crescent Gold", "Black panels with yellow highlights — current theme.")
+                                        SettingInfoCard("HUD Style", "Lunar-inspired keystrokes and compact HUD indicators.")
+                                        SettingInfoCard("Player Cosmetics", "Cosmetic integrations can be added here.")
+                                    }
                                 }
                             }
                         }
@@ -142,20 +157,25 @@ internal fun CrescentModMenu(
     }
 }
 
-private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String)
+private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String,val toggle:(Boolean)->Unit)
 
-@Composable private fun TopTab(label:String,selected:Boolean) {
-    Text(label,color=if(selected) Color.White else muted,fontSize=11.sp,fontWeight=FontWeight.Bold,
-        modifier=Modifier.background(if(selected) Color(0xFF4A3D00) else Color.Transparent,RoundedCornerShape(6.dp))
-            .border(1.dp,Color(0xFF625318),RoundedCornerShape(6.dp)).padding(horizontal=13.dp,vertical=10.dp))
+@Composable private fun MenuCategory(label: String, icon: String, selected: Boolean, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().background(if (selected) Color(0xFF3D3200) else Color(0xFF242424), RoundedCornerShape(6.dp))
+        .border(1.dp, if (selected) accent else Color(0xFF514A32), RoundedCornerShape(6.dp))
+        .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 13.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(icon, color = accent, fontSize = 16.sp)
+        Spacer(Modifier.width(10.dp))
+        Text(label, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    }
 }
-@Composable private fun SideModuleOption(label: String, enabled: Boolean, onChanged: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().background(Color(0xFF242424), RoundedCornerShape(6.dp))
-        .border(1.dp, Color(0xFF554A1A), RoundedCornerShape(6.dp)).clickable { onChanged(!enabled) }
-        .padding(horizontal = 9.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = Color.White, fontSize = 11.sp, modifier = Modifier.weight(1f))
-        Text(if (enabled) "ON" else "OFF", color = if (enabled) accent else muted,
-            fontSize = 10.sp, fontWeight = FontWeight.Black)
+
+@Composable private fun SettingInfoCard(title: String, description: String) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 9.dp)
+        .background(Color(0xFF242424), RoundedCornerShape(7.dp))
+        .border(1.dp, Color(0xFF514A32), RoundedCornerShape(7.dp)).padding(13.dp)) {
+        Text(title, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(description, color = muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
@@ -169,8 +189,8 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
             Text(m.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Text(m.details, color = muted, fontSize = 9.sp)
         }
-        Box(Modifier.fillMaxWidth().height(42.dp).background(if (m.enabled) accent else Color(0xFF514A32)),
-            contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().height(42.dp).background(if (m.enabled) accent else Color(0xFF514A32))
+            .clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
             Text(if (m.enabled) "ENABLED" else "DISABLED",
                 color = if (m.enabled) Color.Black else Color.White, fontSize = 11.sp, fontWeight = FontWeight.Black)
         }
