@@ -75,17 +75,17 @@ fun CrescentModMenuOverlay(
                 ) {
                     Row(Modifier.fillMaxSize()) {
                         Column(
-                            Modifier.width(176.dp).fillMaxSize()
+                            Modifier.width(236.dp).fillMaxSize()
                                 .background(Color(0xFF202124)).padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text("CRESCENT", color = Color.White, fontWeight = FontWeight.Black,
                                 style = MaterialTheme.typography.titleLarge)
                             Text("CLIENT", color = CrescentYellow, fontWeight = FontWeight.Bold)
                             Text("OPTIONS", color = CrescentYellow, fontWeight = FontWeight.Bold)
-                            Text("HUD MODULES", color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("FPS • CPS • KEYS", color = Color.LightGray,
-                                style = MaterialTheme.typography.labelSmall)
+                            ModuleSwitch("FPS Counter", "Live frame rate", fpsEnabled, onFpsChanged)
+                            ModuleSwitch("CPS Counter", "Clicks per second", cpsEnabled, onCpsChanged)
+                            ModuleSwitch("Keystrokes", "WASD + mouse buttons", keystrokesEnabled, onKeystrokesChanged)
                             Spacer(Modifier.weight(1f))
                             Text("RIGHT SHIFT TOGGLE", color = Color.LightGray,
                                 style = MaterialTheme.typography.labelSmall)
@@ -108,9 +108,6 @@ fun CrescentModMenuOverlay(
                         }
                         Text("MODS  /  HUD", color = CrescentYellow, fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.labelLarge)
-                        ModuleSwitch("FPS Counter", "Live Minecraft frame rate", fpsEnabled, onFpsChanged)
-                        ModuleSwitch("CPS Counter", "Left and right clicks per second", cpsEnabled, onCpsChanged)
-                        ModuleSwitch("Keystrokes", "WASD, mouse buttons, Space and Shift", keystrokesEnabled, onKeystrokesChanged)
                         }
                     }
                 }
