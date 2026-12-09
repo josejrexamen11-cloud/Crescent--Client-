@@ -426,6 +426,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Connect the touch-layout virtual Right Shift key to the Compose menu.
+        CallbackBridge.setCrescentMenuToggleListener {
+            runOnUiThread { crescentMenuOpen = !crescentMenuOpen }
+        }
         //加载渲染器
         Renderers.init()
         //加载插件
@@ -746,6 +750,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun onDestroy() {
+        CallbackBridge.setCrescentMenuToggleListener(null)
         if (fpsBoostEnabled) setFpsBoost(false, refreshSurface = false)
         stopAllService()
         withHandler { onDestroy() }
