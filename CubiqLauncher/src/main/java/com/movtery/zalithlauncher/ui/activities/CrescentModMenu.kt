@@ -49,11 +49,29 @@ internal fun CrescentModMenu(
                 if (fpsEnabled) Text("FPS  $fps", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 if (cpsEnabled) Text("CPS  $cps", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 if (boostEnabled) Text("FPS BOOST  ON", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                if (keysEnabled) Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                    listOf("W","A","S","D","LMB","RMB","SPACE").forEach { key ->
-                        Text(key, color = if (key in pressedKeys) Color.Black else Color.White,
-                            fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                            modifier = Modifier.background(if (key in pressedKeys) accent else Color(0xFF353B37), RoundedCornerShape(4.dp)).padding(5.dp))
+                if (keysEnabled) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        HudKeyCap("W", pressedKeys)
+                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            HudKeyCap("A", pressedKeys); HudKeyCap("S", pressedKeys); HudKeyCap("D", pressedKeys)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                HudKeyCap("LMB", pressedKeys)
+                                Text("CPS $cps", color = muted, fontSize = 9.sp)
+                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                HudKeyCap("RMB", pressedKeys)
+                                Text("CPS $cps", color = muted, fontSize = 9.sp)
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            HudKeyCap("SPACE", pressedKeys)
+                            HudKeyCap("LSHIFT", pressedKeys)
+                        }
                     }
                 }
             }
@@ -162,5 +180,20 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
             Text(if (m.enabled) "ENABLED" else "DISABLED",
                 color = if (m.enabled) Color.Black else Color.White, fontSize = 11.sp, fontWeight = FontWeight.Black)
         }
+    }
+}
+
+@Composable private fun HudKeyCap(key: String, pressedKeys: Set<String>) {
+    val active = key in pressedKeys ||
+        (key == "LSHIFT" && "SHIFT" in pressedKeys)
+    Box(
+        Modifier.width(if (key == "SPACE") 82.dp else if (key == "LSHIFT") 58.dp else if (key.length > 1) 48.dp else 34.dp)
+            .height(30.dp)
+            .background(if (active) accent else Color(0xFF292929), RoundedCornerShape(4.dp))
+            .border(1.dp, if (active) accent else Color(0xFF5A5545), RoundedCornerShape(4.dp)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(key, color = if (active) Color.Black else Color.White,
+            fontSize = 10.sp, fontWeight = FontWeight.Bold)
     }
 }
