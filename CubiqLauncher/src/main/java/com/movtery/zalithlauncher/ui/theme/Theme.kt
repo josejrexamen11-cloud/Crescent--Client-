@@ -708,7 +708,7 @@ fun ZalithLauncherTheme(
             )
         } else {
             currentDarkTheme = darkTheme
-            currentDisplayScheme = targetColorScheme
+            currentDisplayScheme = crescentColorScheme
         }
     }
 
