@@ -608,7 +608,7 @@ private fun LandscapeNavButton(
     val bgModifier = if (isActive) {
         Modifier
             .background(Color(0xFF3D3200), RoundedCornerShape(6.dp))
-            .border(BorderStroke(1.5.dp, Color(0xFF55FF55)), RoundedCornerShape(6.dp))
+            .border(BorderStroke(1.5.dp, Color(0xFFFFD600)), RoundedCornerShape(6.dp))
     } else {
         Modifier.background(Color.Transparent)
     }
@@ -658,10 +658,10 @@ private fun LandscapeBottomNavButton(
         modifier = modifier
             .fillMaxHeight()
             .clip(shape)
-            .background(if (isActive) Color(0xFF1E3A19) else Color.Transparent)
+            .background(if (isActive) Color(0xFF3D3200) else Color.Transparent)
             .then(
                 if (isActive) Modifier.border(
-                    BorderStroke(1.dp, Color(0xFF55FF55)),
+                    BorderStroke(1.dp, Color(0xFFFFD600)),
                     shape
                 ) else Modifier
             )
