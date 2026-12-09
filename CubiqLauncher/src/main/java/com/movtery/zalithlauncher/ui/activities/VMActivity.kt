@@ -131,7 +131,6 @@ import org.libsdl.app.SDLSurface
 import org.lwjgl.glfw.CallbackBridge
 import java.io.File
 import java.io.IOException
-import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.milliseconds
 import android.graphics.Color as NativeColor
 
@@ -408,7 +407,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     private var displayedFps by mutableStateOf(0)
     private var displayedCps by mutableStateOf(0)
     private var pressedHudKeys by mutableStateOf<Set<String>>(emptySet())
-    private val renderedFrameCount = AtomicInteger(0)
     private var clickCount = 0
 
     /** View used to locate the layout hosting SDL's text input bridge. */
@@ -515,17 +513,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             }
         )
 
-        //设置画面渲染输出回调
-        CallbackBridge.setGraphicOutputListener {
-            renderedFrameCount.incrementAndGet()
-            withHandler { onGraphicOutput() }
-        }
-
-        // Sample frame and click counts once per second for the HUD.
+        // Read the live FPS counter from the native GLFW renderer.
+        // The old Java graphic-output callback is not fired by every renderer,
+        // which left the HUD permanently displaying zero.
         lifecycleScope.launch {
             while (true) {
                 delay(1000)
-                displayedFps = renderedFrameCount.getAndSet(0)
+                displayedFps = runCatching { CallbackBridge.getCurrentFps().coerceAtLeast(0) }.getOrDefault(0)
                 displayedCps = clickCount
                 clickCount = 0
             }
