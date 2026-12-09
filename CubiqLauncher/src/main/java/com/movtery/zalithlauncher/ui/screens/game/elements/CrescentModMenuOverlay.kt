@@ -73,10 +73,27 @@ fun CrescentModMenuOverlay(
                     color = Color(0xF0141517),
                     shadowElevation = 20.dp
                 ) {
-                    Column(
-                        Modifier.fillMaxSize().padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
+                    Row(Modifier.fillMaxSize()) {
+                        Column(
+                            Modifier.width(176.dp).fillMaxSize()
+                                .background(Color(0xFF202124)).padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text("CRESCENT", color = Color.White, fontWeight = FontWeight.Black,
+                                style = MaterialTheme.typography.titleLarge)
+                            Text("CLIENT", color = CrescentYellow, fontWeight = FontWeight.Bold)
+                            Text("OPTIONS", color = CrescentYellow, fontWeight = FontWeight.Bold)
+                            Text("HUD MODULES", color = Color.White, fontWeight = FontWeight.Bold)
+                            Text("FPS • CPS • KEYS", color = Color.LightGray,
+                                style = MaterialTheme.typography.labelSmall)
+                            Spacer(Modifier.weight(1f))
+                            Text("RIGHT SHIFT TOGGLE", color = Color.LightGray,
+                                style = MaterialTheme.typography.labelSmall)
+                        }
+                        Column(
+                            Modifier.weight(1f).fillMaxSize().padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("CRESCENT", color = Color.White, fontWeight = FontWeight.Black,
                                 style = MaterialTheme.typography.headlineSmall)
@@ -94,9 +111,7 @@ fun CrescentModMenuOverlay(
                         ModuleSwitch("FPS Counter", "Live Minecraft frame rate", fpsEnabled, onFpsChanged)
                         ModuleSwitch("CPS Counter", "Left and right clicks per second", cpsEnabled, onCpsChanged)
                         ModuleSwitch("Keystrokes", "WASD, mouse buttons, Space and Shift", keystrokesEnabled, onKeystrokesChanged)
-                        Spacer(Modifier.weight(1f))
-                        Text("RIGHT SHIFT  •  TOGGLE MENU", color = Color.LightGray,
-                            style = MaterialTheme.typography.labelSmall)
+                        }
                     }
                 }
             }
