@@ -9,14 +9,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -131,7 +130,7 @@ internal fun CrescentModMenu(
                                     .clickable { onClose() }.padding(horizontal = 11.dp, vertical = 5.dp))
                         }
                         Column(
-                            Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 14.dp),
+                            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(
@@ -176,14 +175,11 @@ internal fun CrescentModMenu(
                                         ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse inputs", onKeysChanged),
                                         ModuleCardData("FPS Boost", "⚡", "MECHANIC", boostEnabled, "Lower render load + sustained mode", onBoostChanged)
                                     ).filter { filter == "ALL" || it.group == filter }
-                                    LazyVerticalGrid(
-                                        columns = GridCells.Fixed(3),
-                                        modifier = Modifier.fillMaxWidth().weight(1f),
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                    Column(
+                                        Modifier.fillMaxWidth(),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
-                                        items(modules, key = { it.name }) { module -> ModuleTile(module) }
+                                        modules.forEach { module -> ModuleTile(module) }
                                     }
                                 }
                                 "SETTINGS" -> {
@@ -234,7 +230,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
 }
 
 @Composable private fun ModuleTile(m: ModuleCardData) {
-    Column(Modifier.fillMaxWidth().height(205.dp).background(Color(0xCC252525), RoundedCornerShape(10.dp))
+    Column(Modifier.fillMaxWidth().height(132.dp).background(Color(0xCC252525), RoundedCornerShape(10.dp))
         .border(1.dp, Color(0xFF555044), RoundedCornerShape(10.dp))) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(7.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center) {
