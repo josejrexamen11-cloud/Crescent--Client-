@@ -261,20 +261,20 @@ private fun HorizontalTabMenu(
             val interactionSource = remember { MutableInteractionSource() }
             val isPressed by interactionSource.collectIsPressedAsState()
 
-            val outerBorder = if (isSelected) Color(0xFF1B4E12) else Color(0xFF38383C)
+            val outerBorder = if (isSelected) Color(0xFF806B00) else Color(0xFF38383C)
             val topHighlight = if (isSelected) {
-                if (isPressed) Color(0xFF194411) else Color(0xFF5AC636)
+                if (isPressed) Color(0xFF5C4B00) else Color(0xFFFFD600)
             } else {
                 if (isPressed) Color(0xFF1E1E22) else Color(0xFF3E3E44)
             }
             val bottomShadow = if (isSelected) {
-                if (isPressed) Color(0xFF5AC636) else Color(0xFF194411)
+                if (isPressed) Color(0xFFFFD600) else Color(0xFF5C4B00)
             } else {
                 if (isPressed) Color(0xFF3E3E44) else Color(0xFF141416)
             }
             val bgGradient = if (isSelected) {
-                if (isPressed) listOf(Color(0xFF286D19), Color(0xFF205814))
-                else listOf(Color(0xFF388E23), Color(0xFF2C741B))
+                if (isPressed) listOf(Color(0xFF806B00), Color(0xFF665500))
+                else listOf(Color(0xFFE6B800), Color(0xFFB38F00))
             } else {
                 if (isPressed) listOf(Color(0xFF1A1A1E), Color(0xFF161618))
                 else listOf(Color(0xFF2A2A2E), Color(0xFF202024))
@@ -325,7 +325,7 @@ private fun HorizontalTabMenu(
                     fontSize = 12.sp,
                     style = TextStyle(
                         shadow = Shadow(
-                            color = if (isSelected) Color(0xFF0F2B0A) else Color.Black,
+                            color = if (isSelected) Color(0xFF332900) else Color.Black,
                             offset = Offset(1.5f, 1.5f),
                             blurRadius = 0f
                         )
