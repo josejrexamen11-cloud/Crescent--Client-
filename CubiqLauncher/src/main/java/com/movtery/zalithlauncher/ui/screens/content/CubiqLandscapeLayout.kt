@@ -347,26 +347,38 @@ private fun LandscapePlayScreen(
                 )
         )
 
-        // Top-Right Actions: FILES, MULTIPLAYER, Rotation
-        LandscapeTopRightActions(
-            onOpenFiles = onOpenFiles,
-            onOpenMultiplayer = onOpenMultiplayer,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 10.dp, end = 12.dp)
-        )
-
-        // Centered Minecraft Java Edition Logo
-        Image(
-            painter = painterResource(R.drawable.img_mc_java_logo),
-            contentDescription = "Minecraft Java Edition",
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 52.dp)
-                .height(76.dp)
-                .widthIn(max = 340.dp),
-            contentScale = ContentScale.Fit
-        )
+        // Show the currently selected Minecraft account skin on the Play screen.
+        if (account != null) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                PlayerFace(
+                    account = account,
+                    avatarSize = 76.dp,
+                    refreshKey = account.uniqueUUID
+                )
+                Text(
+                    text = "YOUR SKIN",
+                    color = Color.White,
+                    fontFamily = MinecraftFontFamily,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        } else {
+            Image(
+                painter = painterResource(R.drawable.ic_mc_steve_head),
+                contentDescription = "Default Minecraft skin",
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 30.dp)
+                    .size(76.dp)
+            )
+        }
 
         // Floating Bottom Dock
         Box(
