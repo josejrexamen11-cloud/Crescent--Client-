@@ -58,6 +58,7 @@ import com.movtery.zalithlauncher.game.plugin.renderer_v2.RendererV2Data
 import com.movtery.zalithlauncher.game.renderer.RendererInterface
 import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesRenderer
+import com.movtery.zalithlauncher.game.renderer.renderers.KopperZinkRenderer
 import com.movtery.zalithlauncher.game.version.installed.GraphicsApi
 import com.movtery.zalithlauncher.path.URL_CLOUD_DRIVE_DRIVER_PLUGINS
 import com.movtery.zalithlauncher.path.URL_CLOUD_RENDERER_PLUGINS
@@ -182,6 +183,46 @@ fun RendererSettingsScreen(
                                 contentDescription = "Download Custom Renderers",
                                 tint = MaterialTheme.colorScheme.primary
                             )
+                        }
+                    }
+
+                    if (checkVulkanSupport(LocalContext.current.packageManager)) {
+                        SettingsCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 4.dp),
+                            position = CardPosition.Middle,
+                            onClick = {
+                                val zinkId = KopperZinkRenderer.getUniqueIdentifier()
+                                AllSettings.renderer.save(zinkId)
+                                Renderers.setCurrentRenderer(zinkId)
+                                com.movtery.zalithlauncher.game.version.installed.VersionsManager.currentVersion.value?.let { currentVersion ->
+                                    runCatching {
+                                        currentVersion.getVersionConfig().apply {
+                                            renderer = zinkId
+                                            saveWithThrowable()
+                                        }
+                                    }
+                                }
+                            }
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "Use Vulkan (Kopper Zink)",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = "Selects OpenGL over Vulkan through Zink for this Minecraft installation. Requires working Vulkan drivers; performance varies by device.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.alpha(0.75f)
+                                )
+                            }
                         }
                     }
 
