@@ -75,10 +75,8 @@ import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.InstallationDownloadManager
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftInstallationsScreen
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftModsScreen
-import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftProfileScreen
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftSkinsScreen
-import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftPatchNotesScreen
 import com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.game.versioninfo.MinecraftOfficialContentManager
@@ -110,21 +108,12 @@ fun LandscapeLauncherLayout(
     val context = LocalContext.current
     var showVersionMenu by remember { mutableStateOf(false) }
 
-    // Map the active view:
-    // 0: Play
-    // 1: Installations
-    // 2: Skins
-    // 3: Patch Notes
-    // 4: News
-    // 5: Mods
-    // 6: Profile
+    // Landscape destinations: Play, Installations, Skins, Mods, Profile.
     val activeLandscapeIndex = when {
-        selectedBottomNav == 0 -> 4 // News
-        selectedBottomNav == 2 -> 5 // Mods
-        selectedBottomNav == 3 -> 6 // Profile
+        selectedBottomNav == 2 -> 3 // Mods
+        selectedBottomNav == 3 -> 4 // Profile
         selectedBottomNav == 1 && activeTab == 0 -> 1 // Installations
         selectedBottomNav == 1 && activeTab == 1 -> 2 // Skins
-        selectedBottomNav == 1 && activeTab == 2 -> 3 // Patch Notes
         else -> 0 // Play
     }
 
@@ -187,18 +176,6 @@ fun LandscapeLauncherLayout(
                     )
                 }
                 3 -> {
-                    MinecraftPatchNotesScreen(
-                        onOpenLink = onOpenLink,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
-                }
-                4 -> {
-                    MinecraftNewsScreen(
-                        onOpenLink = onOpenLink,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
-                }
-                5 -> {
                     MinecraftModsScreen(
                         currentVersion = currentVersion,
                         backStackViewModel = backStackViewModel,
@@ -264,30 +241,16 @@ fun LandscapeLauncherLayout(
                 onClick = { onSelectTab(1, 1) }
             )
             LandscapeBottomNavButton(
-                label = "Patch Notes",
-                iconRes = R.drawable.ic_mc_book_and_quill,
-                isActive = activeLandscapeIndex == 3,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(1, 2) }
-            )
-            LandscapeBottomNavButton(
-                label = "News",
-                iconRes = R.drawable.ic_mc_pc_news,
-                isActive = activeLandscapeIndex == 4,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(0, -1) }
-            )
-            LandscapeBottomNavButton(
                 label = "Mods",
                 iconRes = R.drawable.ic_mc_pc_mods,
-                isActive = activeLandscapeIndex == 5,
+                isActive = activeLandscapeIndex == 3,
                 modifier = Modifier.weight(1f),
                 onClick = { onSelectTab(2, -1) }
             )
             LandscapeBottomNavButton(
                 label = "Profile",
                 iconRes = R.drawable.ic_mc_pc_profile,
-                isActive = activeLandscapeIndex == 6,
+                isActive = activeLandscapeIndex == 4,
                 modifier = Modifier.weight(1f),
                 onClick = { onSelectTab(3, -1) }
             )
@@ -526,7 +489,7 @@ private fun LandscapePlayScreen(
                                 text = {
                                     Text(
                                         text = "+ Manage Installations",
-                                        color = Color(0xFF55FF55),
+                                        color = Color(0xFFFFD600),
                                         fontFamily = MinecraftFontFamily,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -644,7 +607,7 @@ private fun LandscapeNavButton(
 ) {
     val bgModifier = if (isActive) {
         Modifier
-            .background(Color(0xFF1E3A19), RoundedCornerShape(6.dp))
+            .background(Color(0xFF3D3200), RoundedCornerShape(6.dp))
             .border(BorderStroke(1.5.dp, Color(0xFF55FF55)), RoundedCornerShape(6.dp))
     } else {
         Modifier.background(Color.Transparent)
