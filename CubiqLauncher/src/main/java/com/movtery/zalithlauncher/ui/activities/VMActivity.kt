@@ -434,7 +434,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         // covers physical devices and touch controls that bypass Activity events.
         CallbackBridge.setCrescentHudInputListeners(
             { key, down ->
-                val hudKey = when (key) {
+                val hudKey = when (key.toInt()) {
                     LwjglGlfwKeycode.GLFW_KEY_W -> "W"
                     LwjglGlfwKeycode.GLFW_KEY_A -> "A"
                     LwjglGlfwKeycode.GLFW_KEY_S -> "S"
@@ -449,7 +449,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                 }
             },
             { button, down ->
-                val hudButton = when (button) {
+                val hudButton = when (button.toInt()) {
                     LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "LMB"
                     LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "RMB"
                     else -> null
