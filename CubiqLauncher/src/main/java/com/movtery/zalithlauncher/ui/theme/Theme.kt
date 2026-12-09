@@ -662,15 +662,45 @@ fun ZalithLauncherTheme(
         }
     }
 
-    var currentDarkTheme by remember { mutableStateOf(darkTheme) }
-    var currentDisplayScheme by remember { mutableStateOf(targetColorScheme) }
+    // Crescent Client brand palette: matte black surfaces with a clear yellow accent.
+    val crescentColorScheme = targetColorScheme.copy(
+        primary = Color(0xFFFFD600),
+        onPrimary = Color(0xFF111111),
+        primaryContainer = Color(0xFF4A3B00),
+        onPrimaryContainer = Color(0xFFFFE878),
+        secondary = Color(0xFFFFD600),
+        onSecondary = Color(0xFF111111),
+        secondaryContainer = Color(0xFF302700),
+        onSecondaryContainer = Color(0xFFFFE878),
+        tertiary = Color(0xFFFFC400),
+        onTertiary = Color(0xFF111111),
+        background = Color(0xFF080808),
+        onBackground = Color(0xFFF5F5F5),
+        surface = Color(0xFF101010),
+        onSurface = Color(0xFFF5F5F5),
+        surfaceVariant = Color(0xFF1C1C1C),
+        onSurfaceVariant = Color(0xFFE0E0E0),
+        outline = Color(0xFF806B00),
+        outlineVariant = Color(0xFF403600),
+        inversePrimary = Color(0xFF6B5900),
+        surfaceDim = Color(0xFF080808),
+        surfaceBright = Color(0xFF242424),
+        surfaceContainerLowest = Color(0xFF050505),
+        surfaceContainerLow = Color(0xFF101010),
+        surfaceContainer = Color(0xFF151515),
+        surfaceContainerHigh = Color(0xFF1C1C1C),
+        surfaceContainerHighest = Color(0xFF242424)
+    )
 
-    LaunchedEffect(darkTheme, targetColorScheme) {
+    var currentDarkTheme by remember { mutableStateOf(darkTheme) }
+    var currentDisplayScheme by remember { mutableStateOf(crescentColorScheme) }
+
+    LaunchedEffect(darkTheme, crescentColorScheme) {
         if (darkTheme != currentDarkTheme) {
             context.activeMaskView(
                 maskComplete = {
                     currentDarkTheme = darkTheme
-                    currentDisplayScheme = targetColorScheme
+                    currentDisplayScheme = crescentColorScheme
                 },
                 maskAnimFinish = {
 
