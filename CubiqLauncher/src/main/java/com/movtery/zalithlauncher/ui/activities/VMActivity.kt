@@ -435,13 +435,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         CallbackBridge.setCrescentHudInputListeners(
             { key, down ->
                 val hudKey = when (key.toInt()) {
-                    LwjglGlfwKeycode.GLFW_KEY_W -> "W"
-                    LwjglGlfwKeycode.GLFW_KEY_A -> "A"
-                    LwjglGlfwKeycode.GLFW_KEY_S -> "S"
-                    LwjglGlfwKeycode.GLFW_KEY_D -> "D"
-                    LwjglGlfwKeycode.GLFW_KEY_SPACE -> "SPACE"
-                    LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT,
-                    LwjglGlfwKeycode.GLFW_KEY_RIGHT_SHIFT -> "SHIFT"
+                    LwjglGlfwKeycode.GLFW_KEY_W.toInt() -> "W"
+                    LwjglGlfwKeycode.GLFW_KEY_A.toInt() -> "A"
+                    LwjglGlfwKeycode.GLFW_KEY_S.toInt() -> "S"
+                    LwjglGlfwKeycode.GLFW_KEY_D.toInt() -> "D"
+                    LwjglGlfwKeycode.GLFW_KEY_S.toInt()PACE -> "SPACE"
+                    LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT.toInt(),
+                    LwjglGlfwKeycode.GLFW_KEY_RIGHT_SHIFT.toInt() -> "SHIFT"
                     else -> null
                 }
                 if (hudKey != null) runOnUiThread {
@@ -450,8 +450,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             },
             { button, down ->
                 val hudButton = when (button.toInt()) {
-                    LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "LMB"
-                    LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "RMB"
+                    LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT.toInt() -> "LMB"
+                    LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT.toInt() -> "RMB"
                     else -> null
                 }
                 if (hudButton != null) runOnUiThread {
