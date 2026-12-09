@@ -36,7 +36,6 @@ internal fun CrescentModMenu(
     fps: Int, cps: Int, pressedKeys: Set<String>
 ) {
     var category by remember { mutableStateOf("ALL") }
-    var expandedOptions by remember { mutableStateOf<String?>(null) }
     Box(Modifier.fillMaxSize()) {
         if (fpsEnabled || cpsEnabled || keysEnabled || boostEnabled) {
             Column(
@@ -117,7 +116,7 @@ internal fun CrescentModMenu(
                                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                                     listOf("ALL","NEW","HUD","SERVER","MECHANIC").forEach { tab ->
                                         Text(tab, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.background(if (category == tab) Color(0xFF397BC2) else Color(0xFF302B18), RoundedCornerShape(5.dp))
+                                            modifier = Modifier.background(if (category == tab) Color(0xFF806A00) else Color(0xFF302B18), RoundedCornerShape(5.dp))
                                                 .clickable { category = tab }.padding(horizontal = 10.dp, vertical = 9.dp))
                                     }
                                     Spacer(Modifier.weight(1f))
@@ -149,11 +148,6 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
     Text(label,color=if(selected) Color.White else muted,fontSize=11.sp,fontWeight=FontWeight.Bold,
         modifier=Modifier.background(if(selected) Color(0xFF4A3D00) else Color.Transparent,RoundedCornerShape(6.dp))
             .border(1.dp,Color(0xFF625318),RoundedCornerShape(6.dp)).padding(horizontal=13.dp,vertical=10.dp))
-}
-@Composable private fun ProfileRow(label:String,selected:Boolean) {
-    Text(label,color=if(selected) Color.White else muted,fontSize=11.sp,
-        modifier=Modifier.fillMaxWidth().background(if(selected) Color(0xFF333B36) else Color(0x44252A27),RoundedCornerShape(5.dp))
-            .border(1.dp,Color(0xFF454D48),RoundedCornerShape(5.dp)).padding(9.dp))
 }
 @Composable private fun SideModuleOption(label: String, enabled: Boolean, onChanged: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().background(Color(0xFF242424), RoundedCornerShape(6.dp))
