@@ -8,6 +8,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.graphics.Offset
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -37,15 +42,26 @@ internal fun CrescentModMenu(
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
     var filter by remember { mutableStateOf("ALL") }
+    var editHud by remember { mutableStateOf(false) }
+    var hudOffset by remember { mutableStateOf(Offset.Zero) }
     Box(Modifier.fillMaxSize()) {
         if (fpsEnabled || cpsEnabled || keysEnabled || boostEnabled) {
             Column(
-                Modifier.align(Alignment.TopStart).padding(12.dp)
+                Modifier.align(Alignment.TopStart)
+                    .offset { IntOffset(hudOffset.x.roundToInt(), hudOffset.y.roundToInt()) }
+                    .then(if (editHud) Modifier.pointerInput(editHud) {
+                        detectDragGestures { change, dragAmount ->
+                            change.consume()
+                            hudOffset += dragAmount
+                        }
+                    } else Modifier)
+                    .padding(12.dp)
                     .background(Color(0xD9101411), RoundedCornerShape(8.dp))
-                    .border(1.dp, accent, RoundedCornerShape(8.dp))
+                    .border(1.dp, if (editHud) accent else Color(0xFF514A32), RoundedCornerShape(8.dp))
                     .padding(9.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
+                if (editHud) Text("EDIT HUD • DRAG TO MOVE", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Black)
                 if (fpsEnabled) Text("FPS  $fps", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 if (cpsEnabled) Text("CPS  $cps", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 if (boostEnabled) Text("FPS BOOST  ON", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -90,6 +106,11 @@ internal fun CrescentModMenu(
                             Text("CRESCENT", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
                             Text(" CLIENT", color = muted, fontSize = 18.sp)
                             Spacer(Modifier.weight(1f))
+                            Text(if (editHud) "DONE EDITING" else "EDIT HUD", color = if (editHud) Color.Black else accent,
+                                fontSize = 10.sp, fontWeight = FontWeight.Black,
+                                modifier = Modifier.background(if (editHud) accent else Color(0xFF302B18), RoundedCornerShape(6.dp))
+                                    .clickable { editHud = !editHud }.padding(horizontal = 10.dp, vertical = 9.dp))
+                            Spacer(Modifier.width(8.dp))
                             Text("✕", color = Color.White, fontSize = 20.sp,
                                 modifier = Modifier.background(Color(0xFF414844), RoundedCornerShape(6.dp))
                                     .clickable { onClose() }.padding(horizontal = 11.dp, vertical = 5.dp))
