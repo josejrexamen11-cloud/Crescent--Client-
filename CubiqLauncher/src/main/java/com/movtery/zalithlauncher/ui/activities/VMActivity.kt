@@ -777,6 +777,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         val isRightShift = event.keyCode == KeyEvent.KEYCODE_SHIFT_RIGHT ||
             (event.keyCode == KeyEvent.KEYCODE_SHIFT_LEFT && event.scanCode == 54)
         if (isRightShift) {
+            pressedHudKeys = if (isPressed) pressedHudKeys + "SHIFT" else pressedHudKeys - "SHIFT"
             if (isPressed && event.repeatCount == 0) {
                 crescentMenuOpen = !crescentMenuOpen
             }
@@ -791,6 +792,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             KeyEvent.KEYCODE_S -> "S"
             KeyEvent.KEYCODE_D -> "D"
             KeyEvent.KEYCODE_SPACE -> "SPACE"
+            KeyEvent.KEYCODE_SHIFT_LEFT -> "SHIFT"
             else -> null
         }
         if (hudKey != null) {
