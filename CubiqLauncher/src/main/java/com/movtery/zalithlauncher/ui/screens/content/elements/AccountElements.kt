@@ -33,6 +33,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -69,6 +70,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -300,9 +302,10 @@ fun AccountItem(
     }
     Surface(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
-        color = color,
+        color = if (selected) Color(0xFF302700) else color,
         contentColor = contentColor,
         shape = MaterialTheme.shapes.large,
+        border = if (selected) BorderStroke(2.dp, Color(0xFFFFD600)) else null,
         onClick = {
             if (selected || !enabled) return@Surface
             onSelected(account)
@@ -321,7 +324,13 @@ fun AccountItem(
                     if (selected || !enabled) return@RadioButton
                     onSelected(account)
                 },
-                enabled = enabled
+                enabled = enabled,
+                colors = RadioButtonDefaults.colors(
+                    selectedColor = Color(0xFFFFD600),
+                    unselectedColor = Color(0xFFB0A36A),
+                    disabledSelectedColor = Color(0xFFFFD600),
+                    disabledUnselectedColor = Color(0xFF6A6655)
+                )
             )
             PlayerFace(
                 modifier = Modifier.align(Alignment.CenterVertically),
@@ -338,7 +347,8 @@ fun AccountItem(
                 Text(text = account.username)
                 Text(
                     text = getAccountTypeName(account),
-                    style = MaterialTheme.typography.labelMedium
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selected) Color(0xFFFFD600) else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Row {
