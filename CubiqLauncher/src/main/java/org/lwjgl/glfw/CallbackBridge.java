@@ -56,6 +56,12 @@ public class CallbackBridge {
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static volatile boolean isGrabbing = false;
+    // Receives the virtual Right Shift control from the touch controller.
+    private static volatile Runnable crescentMenuToggleListener;
+
+    public static void setCrescentMenuToggleListener(@Nullable Runnable listener) {
+        crescentMenuToggleListener = listener;
+    }
     private static final Consumer<Boolean> grabListener = isGrabbing ->
             ZLBridgeStates.changeCursorMode(isGrabbing ? CURSOR_DISABLED : CURSOR_ENABLED);
 
@@ -193,6 +199,13 @@ public class CallbackBridge {
     }
 
     public static void sendKeycode(int keycode, char keychar, int scancode, int modifiers, boolean isDown) {
+        // The on-screen controller sends virtual keys directly through this bridge,
+        // bypassing VMActivity.dispatchKeyEvent. Consume Right Shift here as well.
+        if (keycode == LwjglGlfwKeycode.GLFW_KEY_RIGHT_SHIFT) {
+            Runnable listener = crescentMenuToggleListener;
+            if (isDown && listener != null) MAIN_HANDLER.post(listener);
+            return;
+        }
         if (keycode > LwjglGlfwKeycode.GLFW_KEY_UNKNOWN && keycode <= LwjglGlfwKeycode.GLFW_KEY_LAST) {
             nativeSendKey(keycode, scancode, isDown ? 1 : 0, modifiers);
         }
