@@ -216,7 +216,7 @@ internal fun CrescentModMenu(
 }
 
 @Composable
-private fun HudDraggable(
+private fun BoxScope.HudDraggable(
     id: String,
     alignment: Alignment,
     offset: Offset,
