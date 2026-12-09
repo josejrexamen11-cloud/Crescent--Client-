@@ -87,11 +87,11 @@ fun ScalingActionButton(
     enabled: Boolean = true,
     shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
     colors: ButtonColors = ButtonDefaults.buttonColors(
-        containerColor = Color(0xFF2E8540),
-        contentColor = Color.White
+        containerColor = Color(0xFFFFD600),
+        contentColor = Color(0xFF111111)
     ),
     elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
-    border: BorderStroke? = BorderStroke(1.dp, Color(0xFF388E3C)),
+    border: BorderStroke? = BorderStroke(1.dp, Color(0xFF806B00)),
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
