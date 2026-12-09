@@ -165,7 +165,7 @@ private fun MinecraftTaskItem(
 
     val borderColor = when (state) {
         InstallableItem.State.FINISHED -> Color(0xFF806B00)
-        InstallableItem.State.RUNNING -> Color(0xFF2EB5D6)
+        InstallableItem.State.RUNNING -> Color(0xFFFFD600)
         else -> Color(0xFF333333)
     }
 
