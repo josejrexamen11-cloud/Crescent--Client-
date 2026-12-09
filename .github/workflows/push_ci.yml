@@ -1,4 +1,5 @@
 name: Build CI
+# Rebuild all APK architectures, including arm64, on every push.
 
 on:
   push:
