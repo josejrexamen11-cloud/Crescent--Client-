@@ -394,7 +394,7 @@ fun MinecraftSkinsScreen(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(3.dp))
-                            .background(if (!isSlimModel) Color(0xFF3C8527) else Color(0xFF222224))
+                            .background(if (!isSlimModel) Color(0xFF806B00) else Color(0xFF222224))
                             .border(
                                 BorderStroke(
                                     1.5.dp,
@@ -427,7 +427,7 @@ fun MinecraftSkinsScreen(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(3.dp))
-                            .background(if (isSlimModel) Color(0xFF3C8527) else Color(0xFF222224))
+                            .background(if (isSlimModel) Color(0xFF806B00) else Color(0xFF222224))
                             .border(
                                 BorderStroke(
                                     1.5.dp,
