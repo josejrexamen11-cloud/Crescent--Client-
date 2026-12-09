@@ -358,6 +358,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     // Crescent in-game HUD module state.
     private var crescentMenuOpen by mutableStateOf(false)
+    private var crescentEditHud by mutableStateOf(false)
     private var fpsModuleEnabled by mutableStateOf(false)
     private var cpsModuleEnabled by mutableStateOf(false)
     private var keystrokesModuleEnabled by mutableStateOf(false)
@@ -424,9 +425,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Connect the touch-layout virtual Right Shift key to the Compose menu.
+        // Right Shift enters/exits HUD editing, like Lunar Client.
         CallbackBridge.setCrescentMenuToggleListener {
-            runOnUiThread { crescentMenuOpen = !crescentMenuOpen }
+            runOnUiThread { crescentEditHud = !crescentEditHud }
         }
         // Observe the same LWJGL input stream that Minecraft receives. This
         // covers physical devices and touch controls that bypass Activity events.
@@ -642,6 +643,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                     CrescentModMenu(
                         menuOpen = crescentMenuOpen,
                         onClose = { crescentMenuOpen = false },
+                        onOpenMods = { crescentMenuOpen = true },
+                        editHud = crescentEditHud,
                         fpsEnabled = fpsModuleEnabled,
                         onFpsChanged = { fpsModuleEnabled = it },
                         cpsEnabled = cpsModuleEnabled,
@@ -805,7 +808,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         if (isRightShift) {
             pressedHudKeys = if (isPressed) pressedHudKeys + "SHIFT" else pressedHudKeys - "SHIFT"
             if (isPressed && event.repeatCount == 0) {
-                crescentMenuOpen = !crescentMenuOpen
+                crescentEditHud = !crescentEditHud
             }
             return true
         }
