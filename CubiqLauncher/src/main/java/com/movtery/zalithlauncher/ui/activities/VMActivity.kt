@@ -430,6 +430,36 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         CallbackBridge.setCrescentMenuToggleListener {
             runOnUiThread { crescentMenuOpen = !crescentMenuOpen }
         }
+        // Observe the same LWJGL input stream that Minecraft receives. This
+        // covers physical devices and touch controls that bypass Activity events.
+        CallbackBridge.setCrescentHudInputListeners(
+            { key, down ->
+                val hudKey = when (key) {
+                    LwjglGlfwKeycode.GLFW_KEY_W -> "W"
+                    LwjglGlfwKeycode.GLFW_KEY_A -> "A"
+                    LwjglGlfwKeycode.GLFW_KEY_S -> "S"
+                    LwjglGlfwKeycode.GLFW_KEY_D -> "D"
+                    LwjglGlfwKeycode.GLFW_KEY_SPACE -> "SPACE"
+                    LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT,
+                    LwjglGlfwKeycode.GLFW_KEY_RIGHT_SHIFT -> "SHIFT"
+                    else -> null
+                }
+                if (hudKey != null) runOnUiThread {
+                    pressedHudKeys = if (down) pressedHudKeys + hudKey else pressedHudKeys - hudKey
+                }
+            },
+            { button, down ->
+                val hudButton = when (button) {
+                    LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "LMB"
+                    LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "RMB"
+                    else -> null
+                }
+                if (hudButton != null) runOnUiThread {
+                    pressedHudKeys = if (down) pressedHudKeys + hudButton else pressedHudKeys - hudButton
+                    if (down) clickCount++
+                }
+            }
+        )
         //加载渲染器
         Renderers.init()
         //加载插件
@@ -751,6 +781,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     override fun onDestroy() {
         CallbackBridge.setCrescentMenuToggleListener(null)
+        CallbackBridge.setCrescentHudInputListeners(null, null)
+        pressedHudKeys = emptySet()
         if (fpsBoostEnabled) setFpsBoost(false, refreshSurface = false)
         stopAllService()
         withHandler { onDestroy() }
@@ -798,8 +830,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         if (hudKey != null) {
             pressedHudKeys = if (isPressed) pressedHudKeys + hudKey else pressedHudKeys - hudKey
         }
-        if (isPressed && (event.keyCode == KeyEvent.KEYCODE_BUTTON_1 ||
-                event.keyCode == KeyEvent.KEYCODE_BUTTON_2)) clickCount++
 
         val code = AllSettings.physicalKeyImeCode.state
         if (isPressed && code != null && event.keyCode == code) {
@@ -850,11 +880,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         if (event.action == MotionEvent.ACTION_BUTTON_PRESS) {
             val buttons = event.buttonState
             if ((buttons and MotionEvent.BUTTON_PRIMARY) != 0) {
-                clickCount++
                 pressedHudKeys = pressedHudKeys + "LMB"
             }
             if ((buttons and MotionEvent.BUTTON_SECONDARY) != 0) {
-                clickCount++
                 pressedHudKeys = pressedHudKeys + "RMB"
             }
         } else if (event.action == MotionEvent.ACTION_BUTTON_RELEASE) {
