@@ -183,7 +183,7 @@ fun LandscapeLauncherLayout(
                         onBackClick = { onSelectTab(1, -1) }
                     )
                 }
-                6 -> {
+                4 -> {
                     MinecraftProfileScreen(
                         account = account,
                         backStackViewModel = backStackViewModel,
