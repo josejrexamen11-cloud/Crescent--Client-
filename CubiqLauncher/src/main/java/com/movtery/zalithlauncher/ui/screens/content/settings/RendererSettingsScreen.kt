@@ -319,7 +319,7 @@ fun RendererSettingsScreen(
                                     Text(
                                         text = if (isInstalled) "MobileGlues Companion App: Installed" else "Download MobileGlues Companion App",
                                         style = MaterialTheme.typography.titleSmall,
-                                        color = if (isInstalled) androidx.compose.ui.graphics.Color(0xFF4CAF50) else MaterialTheme.colorScheme.primary
+                                        color = if (isInstalled) androidx.compose.ui.graphics.Color(0xFFFFD600) else MaterialTheme.colorScheme.primary
                                     )
                                     Text(
                                         text = if (isInstalled) "Tap to open MobileGlues configuration and companion app." else "Official MobileGlues APK release on GitHub. Required to enable MobileGlues rendering engine.",
@@ -330,7 +330,7 @@ fun RendererSettingsScreen(
                                 Icon(
                                     painter = painterResource(if (isInstalled) R.drawable.ic_settings_filled else R.drawable.ic_download_2_filled),
                                     contentDescription = if (isInstalled) "Settings" else "Download MobileGlues",
-                                    tint = if (isInstalled) androidx.compose.ui.graphics.Color(0xFF4CAF50) else MaterialTheme.colorScheme.primary
+                                    tint = if (isInstalled) androidx.compose.ui.graphics.Color(0xFFFFD600) else MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
