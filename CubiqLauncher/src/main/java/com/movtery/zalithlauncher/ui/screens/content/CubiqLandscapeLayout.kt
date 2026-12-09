@@ -72,6 +72,8 @@ import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.ui.components.MinecraftButton
 import com.movtery.zalithlauncher.ui.components.MinecraftButtonStyle
+import com.movtery.zalithlauncher.ui.components.SkinPreview3D
+import com.movtery.zalithlauncher.game.account.wardrobe.SkinModelType
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.content.elements.CommonVersionInfoLayout
 import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
@@ -291,6 +293,14 @@ private fun LandscapePlayScreen(
     onSelectTab: (bottomNav: Int, tab: Int) -> Unit
 ) {
     val context = LocalContext.current
+    val wardrobeRefresh by AccountsManager.refreshWardrobe.collectAsStateWithLifecycle()
+    val currentSkinFile = remember(account, wardrobeRefresh) {
+        account?.getSkinFile()?.takeIf { it.exists() }
+    }
+    val currentCapeFile = remember(account, wardrobeRefresh) {
+        account?.getCapeFile()?.takeIf { it.exists() }
+    }
+    val skinModel = account?.skinModelType ?: SkinModelType.NONE
     val crescentTitleFont = remember(context) {
         runCatching {
             val fontFile = File(context.cacheDir, "crescent_minecraftten.ttf")
@@ -491,20 +501,41 @@ private fun LandscapePlayScreen(
                         }
                     }
 
-                    // Right: Textured Minecraft Green PLAY Button
-                    MinecraftButton(
-                        onClick = {
-                            com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                            onPlayClick()
-                        },
-                        style = MinecraftButtonStyle.GREEN,
-                        isLoading = isRefreshingVersions,
-                        text = "PLAY",
-                        fontSize = 18.sp,
-                        modifier = Modifier
-                            .width(220.dp)
-                            .height(48.dp)
-                    )
+                    // Right: live 3D player skin preview directly above PLAY
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.width(220.dp)
+                    ) {
+                        SkinPreview3D(
+                            skinFile = currentSkinFile,
+                            capeFile = currentCapeFile,
+                            skinUrl = if (currentSkinFile == null && account != null) {
+                                "https://minotar.net/skin/${account.username}"
+                            } else null,
+                            modelType = skinModel,
+                            azimuth = -20,
+                            pitch = 8,
+                            interactionEnabled = false,
+                            refreshKey = wardrobeRefresh,
+                            modifier = Modifier
+                                .width(112.dp)
+                                .height(132.dp)
+                        )
+                        MinecraftButton(
+                            onClick = {
+                                com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
+                                onPlayClick()
+                            },
+                            style = MinecraftButtonStyle.GREEN,
+                            isLoading = isRefreshingVersions,
+                            text = "PLAY",
+                            fontSize = 18.sp,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                        )
+                    }
                 }
             }
         }
