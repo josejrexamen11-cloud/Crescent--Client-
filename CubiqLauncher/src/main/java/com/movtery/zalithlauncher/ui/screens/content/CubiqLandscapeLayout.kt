@@ -514,13 +514,13 @@ private fun LandscapePlayScreen(
                                 "https://minotar.net/skin/${account.username}"
                             } else null,
                             modelType = skinModel,
-                            azimuth = -20,
-                            pitch = 8,
-                            interactionEnabled = false,
+                            azimuth = -25,
+                            pitch = 5,
+                            interactionEnabled = true,
                             refreshKey = wardrobeRefresh,
                             modifier = Modifier
-                                .width(112.dp)
-                                .height(132.dp)
+                                .width(156.dp)
+                                .height(184.dp)
                         )
                         MinecraftButton(
                             onClick = {
