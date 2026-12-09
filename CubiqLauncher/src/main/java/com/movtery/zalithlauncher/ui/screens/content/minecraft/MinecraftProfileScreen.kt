@@ -789,7 +789,7 @@ fun MinecraftProfileScreen(
 
             Text(
 
-                text = "CUBIQ LAUNCHER SETTINGS",
+                text = "CRESCENT CLIENT SETTINGS",
 
                 color = Color(0xFFAAAAAA),
 
