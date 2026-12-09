@@ -120,6 +120,7 @@ import com.movtery.zalithlauncher.ui.control.hotbarPercentage
 import com.movtery.zalithlauncher.ui.control.input.TextInputMode
 import com.movtery.zalithlauncher.ui.control.mouse.SwitchableMouseLayout
 import com.movtery.zalithlauncher.ui.screens.game.elements.DraggableGameBall
+import com.movtery.zalithlauncher.ui.screens.game.elements.CrescentModMenuOverlay
 import com.movtery.zalithlauncher.ui.screens.game.elements.ForceCloseOperation
 import com.movtery.zalithlauncher.ui.screens.game.elements.GameMenuSubscreen
 import com.movtery.zalithlauncher.ui.screens.game.elements.GamepadModePromptDialog
@@ -177,7 +178,54 @@ private class GameViewModel(
     /** 游戏内帧率状态 */
     var gameFps by mutableIntStateOf(0)
         private set
+    var crescentMenuOpen by mutableStateOf(false)
+    var fpsModuleEnabled by mutableStateOf(true)
+    var cpsModuleEnabled by mutableStateOf(true)
+    var keystrokesModuleEnabled by mutableStateOf(true)
+    var cpsCount by mutableIntStateOf(0)
+        private set
+    var pressedKeys by mutableStateOf<Set<String>>(emptySet())
+        private set
+    private val clickTimestamps = mutableStateListOf<Long>()
+    private var cpsJob: Job? = null
     private var fpsJob: Job? = null
+
+    private fun updateCps() {
+        val now = System.currentTimeMillis()
+        clickTimestamps.add(now)
+        while (clickTimestamps.isNotEmpty() && now - clickTimestamps.first() > 1000L) {
+            clickTimestamps.removeAt(0)
+        }
+        cpsCount = clickTimestamps.size
+        if (cpsJob?.isActive != true) {
+            cpsJob = viewModelScope.launch(Dispatchers.Default) {
+                while (clickTimestamps.isNotEmpty()) {
+                    val current = System.currentTimeMillis()
+                    while (clickTimestamps.isNotEmpty() && current - clickTimestamps.first() > 1000L) {
+                        clickTimestamps.removeAt(0)
+                    }
+                    cpsCount = clickTimestamps.size
+                    delay(100L)
+                }
+                cpsCount = 0
+            }
+        }
+    }
+
+    private fun updatePressedKey(key: String, pressed: Boolean) {
+        val normalized = when {
+            key.endsWith("GLFW_KEY_W") -> "W"
+            key.endsWith("GLFW_KEY_A") -> "A"
+            key.endsWith("GLFW_KEY_S") -> "S"
+            key.endsWith("GLFW_KEY_D") -> "D"
+            key.endsWith("GLFW_KEY_SPACE") -> "SPACE"
+            key.endsWith("GLFW_KEY_LEFT_SHIFT") || key.endsWith("GLFW_KEY_RIGHT_SHIFT") -> "SHIFT"
+            key.endsWith("GLFW_MOUSE_BUTTON_LEFT") -> "MOUSE1"
+            key.endsWith("GLFW_MOUSE_BUTTON_RIGHT") -> "MOUSE2"
+            else -> null
+        } ?: return
+        pressedKeys = if (pressed) pressedKeys + normalized else pressedKeys - normalized
+    }
     /** 开始帧率捕获 */
     fun startFpsCapture() {
         //开启一个新的协程，每秒更新一次帧率数据
@@ -234,6 +282,16 @@ private class GameViewModel(
     /** 处理控制布局类点击事件 */
     fun onKeyEvent(event: ClickEvent, pressed: Boolean) {
         val key = event.key
+        if (event.type == ClickEvent.Type.Key) {
+            if (key.endsWith("GLFW_KEY_RIGHT_SHIFT") && pressed) {
+                crescentMenuOpen = !crescentMenuOpen
+                return
+            }
+            updatePressedKey(key, pressed)
+            if (pressed && (key.endsWith("GLFW_MOUSE_BUTTON_LEFT") || key.endsWith("GLFW_MOUSE_BUTTON_RIGHT"))) {
+                updateCps()
+            }
+        }
         when (event.type) {
             ClickEvent.Type.Key -> {
                 lwjglEvent(
@@ -778,22 +836,28 @@ fun GameScreen(
                 )
             }
         } else {
+            val showFps = AllSettings.showFPS.state || viewModel.fpsModuleEnabled
+            DisposableEffect(showFps) {
+                if (showFps) viewModel.startFpsCapture()
+                onDispose { viewModel.stopFpsCapture() }
+            }
+            val gameFps: Int? = if (showFps) viewModel.gameFps else null
+
+            CrescentModMenuOverlay(
+                menuOpen = viewModel.crescentMenuOpen,
+                fpsEnabled = viewModel.fpsModuleEnabled,
+                cpsEnabled = viewModel.cpsModuleEnabled,
+                keystrokesEnabled = viewModel.keystrokesModuleEnabled,
+                fps = viewModel.gameFps,
+                cps = viewModel.cpsCount,
+                pressedKeys = viewModel.pressedKeys,
+                onMenuClose = { viewModel.crescentMenuOpen = false },
+                onFpsChanged = { viewModel.fpsModuleEnabled = it },
+                onCpsChanged = { viewModel.cpsModuleEnabled = it },
+                onKeystrokesChanged = { viewModel.keystrokesModuleEnabled = it }
+            )
+
             if (AllSettings.showMenuBall.state) {
-                //在这里根据设置决定是否启用帧率捕获协程
-                val showFps = AllSettings.showFPS.state
-                DisposableEffect(showFps) {
-                    if (showFps) viewModel.startFpsCapture()
-                    onDispose {
-                        viewModel.stopFpsCapture()
-                    }
-                }
-
-                val gameFps: Int? = if (showFps) {
-                    viewModel.gameFps
-                } else {
-                    null
-                }
-
                 val isPocket = AllSettings.controlLayout.state.contains("pocket", ignoreCase = true) ||
                         viewModel.currentControlFile?.name?.contains("pocket", ignoreCase = true) == true
                 val ballPosSetting = if (isPocket) AllSettings.menuBallPosPocket else AllSettings.menuBallPos
