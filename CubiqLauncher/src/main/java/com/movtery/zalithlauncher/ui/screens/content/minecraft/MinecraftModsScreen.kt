@@ -164,8 +164,8 @@ fun MinecraftModsScreen(
                         onClick = {
                             backStackViewModel.navigateToDownload(backStackViewModel.downloadModScreen)
                         },
-                        style = MinecraftButtonStyle.GREEN,
-                        text = "FULL BROWSER",
+                        style = MinecraftButtonStyle.STONE,
+                        text = "DOWNLOAD MODS",
                         fontSize = 10.sp,
                         modifier = Modifier
                             .width(110.dp)
@@ -214,7 +214,7 @@ fun MinecraftModsScreen(
                             onClick = {
                                 navigateToVersions(currentVersion)
                             },
-                            style = MinecraftButtonStyle.GREEN,
+                            style = MinecraftButtonStyle.STONE,
                             text = "MANAGE",
                             fontSize = 10.5.sp,
                             modifier = Modifier
