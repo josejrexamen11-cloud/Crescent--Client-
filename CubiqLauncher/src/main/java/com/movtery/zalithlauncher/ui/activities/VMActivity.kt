@@ -764,15 +764,21 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (!vmViewModel.keyHandle) return super.dispatchKeyEvent(event)
-
         val isPressed = event.action == KeyEvent.ACTION_DOWN
 
-        // Right Shift is reserved for opening/closing the Crescent module menu.
-        if (event.keyCode == KeyEvent.KEYCODE_SHIFT_RIGHT) {
-            if (isPressed && event.repeatCount == 0) crescentMenuOpen = !crescentMenuOpen
+        // Intercept Right Shift before the optional keyboard-forwarding gate.
+        // Some Android keyboards report physical Right Shift as SHIFT_LEFT with
+        // the standard right-Shift scan code (54).
+        val isRightShift = event.keyCode == KeyEvent.KEYCODE_SHIFT_RIGHT ||
+            (event.keyCode == KeyEvent.KEYCODE_SHIFT_LEFT && event.scanCode == 54)
+        if (isRightShift) {
+            if (isPressed && event.repeatCount == 0) {
+                crescentMenuOpen = !crescentMenuOpen
+            }
             return true
         }
+
+        if (!vmViewModel.keyHandle) return super.dispatchKeyEvent(event)
 
         val hudKey = when (event.keyCode) {
             KeyEvent.KEYCODE_W -> "W"
