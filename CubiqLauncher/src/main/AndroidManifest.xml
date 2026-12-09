@@ -33,7 +33,7 @@
         android:icon="@drawable/ic_crescent_client"
         android:label="Crescent Client"
         android:roundIcon="@drawable/ic_crescent_client"
-        android:theme="@style/AppTheme.CubiqLauncher"
+        android:theme="@style/AppTheme.CrescentClient"
         android:appCategory="game"
         android:supportsRtl="true"
         android:isGame="true"
