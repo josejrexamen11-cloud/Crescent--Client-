@@ -9,6 +9,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.pointer.pointerInput
@@ -116,95 +119,110 @@ internal fun CrescentModMenu(
             }
         }
         if (menuOpen) {
-            Box(Modifier.fillMaxSize().background(Color(0x77000000)), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxSize().background(Color(0x99000000)), contentAlignment = Alignment.Center) {
                 Surface(
-                    Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.91f).border(1.dp, Color(0xFF68716B), RoundedCornerShape(12.dp)),
-                    color = panel, shape = RoundedCornerShape(12.dp), shadowElevation = 22.dp
+                    Modifier.fillMaxWidth(0.985f).fillMaxHeight(0.97f)
+                        .border(1.dp, Color(0xFF625B50), RoundedCornerShape(12.dp)),
+                    color = Color(0xEE171515), shape = RoundedCornerShape(12.dp), shadowElevation = 24.dp
                 ) {
-                    Column(Modifier.fillMaxSize()) {
-                        Row(Modifier.fillMaxWidth().height(60.dp).background(Color(0xF20D100E)).padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            Text("◔", color = accent, fontSize = 30.sp, fontWeight = FontWeight.Black)
-                            Spacer(Modifier.width(8.dp))
-                            Text("CRESCENT", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
-                            Text(" CLIENT", color = muted, fontSize = 18.sp)
-                            Spacer(Modifier.weight(1f))
-                            if (editHud) {
-                                Text("HUD EDIT MODE", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Black)
-                                Spacer(Modifier.width(8.dp))
-                            }
-                            Text("✕", color = Color.White, fontSize = 20.sp,
-                                modifier = Modifier.background(Color(0xFF414844), RoundedCornerShape(6.dp))
-                                    .clickable { onClose() }.padding(horizontal = 11.dp, vertical = 5.dp))
-                        }
+                    Row(Modifier.fillMaxSize()) {
+                        // Left navigation rail — intentionally no Edit HUD item.
                         Column(
-                            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                            Modifier.width(190.dp).fillMaxHeight()
+                                .background(Color(0xDD211C1C))
+                                .padding(horizontal = 12.dp, vertical = 16.dp)
                         ) {
+                            Text("CRESCENT", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Black)
+                            Text("CLIENT", color = accent, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.height(24.dp))
+                            Text("MENU", color = muted, fontSize = 11.sp, fontWeight = FontWeight.Black,
+                                modifier = Modifier.padding(start = 8.dp, bottom = 10.dp))
+                            listOf("Mods" to "⇄", "Settings" to "⚙", "Cosmetics" to "✦", "Emotes" to "♧").forEach { (name, icon) ->
+                                Row(
+                                    Modifier.fillMaxWidth()
+                                        .background(if (selectedSection == name.uppercase()) Color(0xFF49413B) else Color.Transparent, RoundedCornerShape(8.dp))
+                                        .clickable { selectedSection = name.uppercase() }
+                                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(icon, color = accent, fontSize = 19.sp)
+                                    Spacer(Modifier.width(12.dp))
+                                    Text(name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                                }
+                                Spacer(Modifier.height(5.dp))
+                            }
+                            Spacer(Modifier.weight(1f))
+                            Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF514A45)))
+                            Text("CRESCENT CLIENT", color = muted, fontSize = 10.sp,
+                                modifier = Modifier.padding(start = 8.dp, top = 12.dp))
+                        }
+                        Column(Modifier.weight(1f).fillMaxHeight()) {
+                            var searchText by remember { mutableStateOf("") }
                             Row(
-                                Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                                horizontalArrangement = Arrangement.Center,
+                                Modifier.fillMaxWidth().height(64.dp)
+                                    .background(Color(0xEE1D1919))
+                                    .padding(horizontal = 16.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                MenuCategory("Mods", "▦", selectedSection == "MODS") { selectedSection = "MODS" }
-                                Spacer(Modifier.width(10.dp))
-                                MenuCategory("Settings", "⚙", selectedSection == "SETTINGS") { selectedSection = "SETTINGS" }
-                                Spacer(Modifier.width(10.dp))
-                                MenuCategory("Cosmetics", "✧", selectedSection == "COSMETICS") { selectedSection = "COSMETICS" }
+                                Text(
+                                    when (selectedSection) {
+                                        "MODS" -> "Mods"
+                                        "SETTINGS" -> "Settings"
+                                        "COSMETICS" -> "Cosmetics"
+                                        else -> "Emotes"
+                                    },
+                                    color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold
+                                )
+                                Spacer(Modifier.weight(1f))
+                                if (selectedSection == "MODS") {
+                                    Box(
+                                        Modifier.width(220.dp).height(40.dp)
+                                            .background(Color(0xFF292525), RoundedCornerShape(8.dp))
+                                            .border(1.dp, Color(0xFF625A55), RoundedCornerShape(8.dp))
+                                            .padding(horizontal = 12.dp),
+                                        contentAlignment = Alignment.CenterStart
+                                    ) {
+                                        if (searchText.isEmpty()) Text("⌕  Search...", color = muted, fontSize = 14.sp)
+                                        androidx.compose.foundation.text.BasicTextField(
+                                            value = searchText, onValueChange = { searchText = it },
+                                            singleLine = true, textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 14.sp),
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+                                Spacer(Modifier.width(14.dp))
+                                Text("✕", color = Color.White, fontSize = 24.sp,
+                                    modifier = Modifier.clickable { onClose() }.padding(4.dp))
                             }
                             when (selectedSection) {
                                 "MODS" -> {
-                                    Image(
-                                        painter = painterResource(id = com.movtery.zalithlauncher.R.drawable.ic_crescent_client),
-                                        contentDescription = "Crescent Client icon",
-                                        modifier = Modifier.size(54.dp)
-                                    )
-                                    Text("MODS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
-                                    Text("Manage your in-game modules", color = muted, fontSize = 11.sp,
-                                        modifier = Modifier.padding(top = 3.dp, bottom = 13.dp))
-                                    Row(
-                                        Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                                        horizontalArrangement = Arrangement.Center,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        listOf("ALL", "HUD", "MECHANIC").forEachIndexed { index, tab ->
-                                            if (index > 0) Spacer(Modifier.width(8.dp))
-                                            Text(tab, color = if (filter == tab) Color.Black else Color.White,
-                                                fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.background(
-                                                    if (filter == tab) accent else Color(0xFF302B18),
-                                                    RoundedCornerShape(5.dp)
-                                                ).clickable { filter = tab }.padding(horizontal = 16.dp, vertical = 9.dp))
-                                        }
-                                    }
                                     val modules = listOf(
                                         ModuleCardData("FPS", "◔", "HUD", fpsEnabled, "Live frame rate", onFpsChanged),
                                         ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Mouse clicks per second", onCpsChanged),
                                         ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse inputs", onKeysChanged),
                                         ModuleCardData("FPS Boost", "⚡", "MECHANIC", boostEnabled, "Lower render load + sustained mode", onBoostChanged)
-                                    ).filter { filter == "ALL" || it.group == filter }
-                                    Column(
-                                        Modifier.fillMaxWidth(),
+                                    ).filter { it.name.contains(searchText, ignoreCase = true) }
+                                    androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                                        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(3),
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentPadding = PaddingValues(12.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
-                                        modules.forEach { module -> ModuleTile(module) }
+                                        items(modules.size) { index -> ModuleTile(modules[index]) }
                                     }
                                 }
-                                "SETTINGS" -> {
-                                    Text("SETTINGS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
-                                    Text("Configure Crescent Client's in-game interface.", color = muted, fontSize = 11.sp,
-                                        modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
-                                    SettingInfoCard("HUD", "Choose which on-screen indicators appear while playing.")
-                                    SettingInfoCard("Performance", "Manage FPS counter and FPS Boost from the Mods section.")
-                                    SettingInfoCard("Controls", "Right Shift opens or closes this menu.")
+                                "SETTINGS" -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                                    SettingInfoCard("HUD", "Toggle the on-screen indicators from Mods.")
+                                    SettingInfoCard("Performance", "Manage FPS Boost from the Mods section.")
+                                    SettingInfoCard("Controls", "Right Shift opens or closes the Crescent menu.")
                                 }
-                                "COSMETICS" -> {
-                                    Text("COSMETICS", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
-                                    Text("Customize the look of your Crescent Client overlay.", color = muted, fontSize = 11.sp,
-                                        modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
+                                "COSMETICS" -> Column(Modifier.fillMaxSize().padding(16.dp)) {
                                     SettingInfoCard("Crescent Gold", "Black panels with yellow highlights — current theme.")
-                                    SettingInfoCard("HUD Style", "Lunar-inspired keystrokes and compact HUD indicators.")
-                                    SettingInfoCard("Player Cosmetics", "Cosmetic integrations can be added here.")
+                                    SettingInfoCard("HUD Style", "Lunar-inspired compact HUD indicators.")
+                                }
+                                else -> Column(Modifier.fillMaxSize().padding(16.dp)) {
+                                    SettingInfoCard("Emotes", "Emote support can be added here.")
                                 }
                             }
                         }
@@ -268,8 +286,8 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
 }
 
 @Composable private fun ModuleTile(m: ModuleCardData) {
-    Column(Modifier.fillMaxWidth().height(132.dp).background(Color(0xCC252525), RoundedCornerShape(10.dp))
-        .border(1.dp, Color(0xFF555044), RoundedCornerShape(10.dp))) {
+    Column(Modifier.fillMaxWidth().height(190.dp).background(Color(0x88231F1F), RoundedCornerShape(10.dp))
+        .border(1.dp, Color(0xFF625A55), RoundedCornerShape(10.dp))) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(7.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center) {
             Text(m.icon, color = accent, fontSize = 34.sp, fontWeight = FontWeight.Bold)
@@ -277,10 +295,10 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
             Text(m.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Text(m.details, color = muted, fontSize = 9.sp)
         }
-        Box(Modifier.fillMaxWidth().height(42.dp).background(if (m.enabled) accent else Color(0xFF514A32))
+        Box(Modifier.fillMaxWidth().height(38.dp).background(if (m.enabled) Color(0xFF27834B) else Color(0xFF9B3547))
             .clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
             Text(if (m.enabled) "ENABLED" else "DISABLED",
-                color = if (m.enabled) Color.Black else Color.White, fontSize = 11.sp, fontWeight = FontWeight.Black)
+                color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Black)
         }
     }
 }
