@@ -25,7 +25,8 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "CrescentClient"
-include(":CubiqLauncher")
+include(":CrescentLauncher")
+project(":CrescentLauncher").projectDir = file("CubiqLauncher")
 include(":LWJGL")
 include(":LWJGL:patches")
 project(":LWJGL:patches").projectDir = file("LWJGL/patches")
