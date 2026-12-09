@@ -43,67 +43,75 @@ internal fun CrescentModMenu(
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
     var filter by remember { mutableStateOf("ALL") }
-    var hudOffset by remember { mutableStateOf(Offset.Zero) }
+    val hudOffsets = remember { mutableStateMapOf<String, Offset>() }
+    fun moveHud(id: String, delta: Offset) {
+        hudOffsets[id] = (hudOffsets[id] ?: Offset.Zero) + delta
+    }
     Box(Modifier.fillMaxSize()) {
         if (editHud && !menuOpen) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(
-                    "MODS",
-                    color = Color.Black,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Black,
-                    modifier = Modifier
-                        .background(accent, RoundedCornerShape(9.dp))
-                        .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(9.dp))
-                        .clickable { onOpenMods() }
-                        .padding(horizontal = 34.dp, vertical = 17.dp)
-                )
+            HudDraggable(
+                id = "center", alignment = Alignment.Center,
+                offset = hudOffsets["center"] ?: Offset.Zero,
+                editHud = true, onDrag = { moveHud("center", it) }
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Image(
+                        painter = painterResource(id = com.movtery.zalithlauncher.R.drawable.ic_crescent_client),
+                        contentDescription = "Crescent Client",
+                        modifier = Modifier.size(76.dp)
+                    )
+                    Text("CRESCENT CLIENT", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "MODS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier
+                            .width(150.dp)
+                            .background(Color(0xB8202020), RoundedCornerShape(7.dp))
+                            .border(1.dp, accent, RoundedCornerShape(7.dp))
+                            .clickable { onOpenMods() }
+                            .padding(horizontal = 28.dp, vertical = 12.dp)
+                    )
+                }
             }
         }
-        if (fpsEnabled || cpsEnabled || keysEnabled || boostEnabled) {
-            Column(
-                Modifier.align(Alignment.TopStart)
-                    .offset { IntOffset(hudOffset.x.roundToInt(), hudOffset.y.roundToInt()) }
-                    .then(if (editHud) Modifier.pointerInput(editHud) {
-                        detectDragGestures { change, dragAmount ->
-                            change.consume()
-                            hudOffset += dragAmount
-                        }
-                    } else Modifier)
-                    .padding(12.dp)
-                    .background(Color(0xD9101411), RoundedCornerShape(8.dp))
-                    .border(1.dp, if (editHud) accent else Color(0xFF514A32), RoundedCornerShape(8.dp))
-                    .padding(9.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
+        if (keysEnabled) {
+            HudDraggable(
+                id = "keystrokes", alignment = Alignment.TopStart,
+                offset = hudOffsets["keystrokes"] ?: Offset.Zero,
+                editHud = editHud, onDrag = { moveHud("keystrokes", it) }
             ) {
-                if (editHud) Text("EDIT HUD • DRAG TO MOVE", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Black)
-                if (fpsEnabled) Text("FPS  $fps", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                if (cpsEnabled) Text("CPS  $cps", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                if (boostEnabled) Text("FPS BOOST  ON", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                if (keysEnabled) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(3.dp)
-                    ) {
-                        HudKeyCap("W", pressedKeys)
-                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            HudKeyCap("A", pressedKeys); HudKeyCap("S", pressedKeys); HudKeyCap("D", pressedKeys)
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                HudKeyCap("LMB", pressedKeys)
-                                Text("CPS $cps", color = muted, fontSize = 9.sp)
-                            }
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                HudKeyCap("RMB", pressedKeys)
-                                Text("CPS $cps", color = muted, fontSize = 9.sp)
-                            }
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            HudKeyCap("SPACE", pressedKeys)
-                            HudKeyCap("LSHIFT", pressedKeys)
-                        }
+                Column(
+                    Modifier.background(Color(0xB8202020), RoundedCornerShape(5.dp))
+                        .border(1.dp, if (editHud) accent else Color(0x66555555), RoundedCornerShape(5.dp))
+                        .padding(5.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    HudKeyCap("W", pressedKeys)
+                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        HudKeyCap("A", pressedKeys); HudKeyCap("S", pressedKeys); HudKeyCap("D", pressedKeys)
                     }
+                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        HudKeyCap("LMB", pressedKeys); HudKeyCap("RMB", pressedKeys)
+                    }
+                }
+            }
+        }
+        if (fpsEnabled || cpsEnabled || boostEnabled) {
+            HudDraggable(
+                id = "stats", alignment = Alignment.BottomEnd,
+                offset = hudOffsets["stats"] ?: Offset.Zero,
+                editHud = editHud, onDrag = { moveHud("stats", it) }
+            ) {
+                Column(
+                    Modifier.background(Color(0xB8202020), RoundedCornerShape(5.dp))
+                        .border(1.dp, if (editHud) accent else Color(0x66555555), RoundedCornerShape(5.dp))
+                        .padding(horizontal = 9.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    if (fpsEnabled) Text("$fps FPS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    if (cpsEnabled) Text("$cps CPS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    if (boostEnabled) Text("FPS BOOST ON", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -204,6 +212,36 @@ internal fun CrescentModMenu(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HudDraggable(
+    id: String,
+    alignment: Alignment,
+    offset: Offset,
+    editHud: Boolean,
+    onDrag: (Offset) -> Unit,
+    content: @Composable () -> Unit
+) {
+    Box(
+        Modifier
+            .align(alignment)
+            .offset { IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) }
+            .then(
+                if (editHud) Modifier
+                    .pointerInput(id, editHud) {
+                        detectDragGestures { change, dragAmount ->
+                            change.consume()
+                            onDrag(dragAmount)
+                        }
+                    }
+                    .border(1.dp, accent, RoundedCornerShape(5.dp))
+                else Modifier
+            )
+            .padding(12.dp)
+    ) {
+        content()
     }
 }
 
