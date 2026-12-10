@@ -180,7 +180,7 @@ private fun LandscapePlayScreen(currentVersion: Version?, allVersions: List<Vers
     val versionName = if (activeVer != null) { if (mcVer != null) "${activeVer.getVersionName()} ($mcVer)" else activeVer.getVersionName() } else latestReleaseVersion
     Box(Modifier.fillMaxSize().background(Color(0xFF0A1425))) {
         Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.weight(0.18f)); Text(account?.username?.uppercase() ?: "CRESCENT CLIENT", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Black); Spacer(Modifier.height(3.dp))
+            Spacer(Modifier.weight(0.08f))
             SkinPreview3D(skinFile = currentSkinFile, capeFile = currentCapeFile, skinUrl = if (currentSkinFile == null && account != null) "https://minotar.net/skin/${account.username}" else null, modelType = skinModel, azimuth = -25, pitch = 5, interactionEnabled = true, refreshKey = wardrobeRefresh, modifier = Modifier.weight(1f).fillMaxWidth(0.72f))
             Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(0.82f).height(58.dp).clip(RoundedCornerShape(5.dp)).background(Color(0xFF172B49)).border(1.5.dp, Color(0xFF456B9E), RoundedCornerShape(5.dp)), verticalAlignment = Alignment.CenterVertically) {
@@ -192,7 +192,25 @@ private fun LandscapePlayScreen(currentVersion: Version?, allVersions: List<Vers
                 else allVersions.forEach { ver -> DropdownMenuItem(text = { CommonVersionInfoLayout(ver, Modifier.fillMaxWidth(), iconSize = 22.dp) }, onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }) }
                 DropdownMenuItem(text = { Text("+ Manage Installations") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
             }
-            Spacer(Modifier.height(7.dp)); MinecraftButton(onClick = onPlayClick, style = MinecraftButtonStyle.STONE, isLoading = isRefreshingVersions, text = "LAUNCH", fontSize = 18.sp, modifier = Modifier.fillMaxWidth(0.82f).height(52.dp)); Spacer(Modifier.weight(0.10f))
+            Spacer(Modifier.height(7.dp))
+            Box(
+                Modifier
+                    .fillMaxWidth(0.82f)
+                    .height(52.dp)
+                    .clip(RoundedCornerShape(5.dp))
+                    .background(Brush.verticalGradient(listOf(Color(0xFF2862A8), Color(0xFF173D70))))
+                    .border(1.5.dp, Color(0xFF5C8CCB), RoundedCornerShape(5.dp))
+                    .clickable(enabled = !isRefreshingVersions, onClick = onPlayClick),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    if (isRefreshingVersions) "LOADING..." else "LAUNCH",
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Spacer(Modifier.weight(0.10f))
         }
     }
 }
@@ -281,8 +299,8 @@ private fun LandscapeNavButton(
 ) {
     val bgModifier = if (isActive) {
         Modifier
-            .background(Color(0xFF3D3200), RoundedCornerShape(6.dp))
-            .border(BorderStroke(1.5.dp, Color(0xFFFFD600)), RoundedCornerShape(6.dp))
+            .background(Color(0xFF173D70), RoundedCornerShape(6.dp))
+            .border(BorderStroke(1.5.dp, Color(0xFF5C8CCB)), RoundedCornerShape(6.dp))
     } else {
         Modifier.background(Color.Transparent)
     }
@@ -332,10 +350,10 @@ private fun LandscapeBottomNavButton(
         modifier = modifier
             .fillMaxHeight()
             .clip(shape)
-            .background(if (isActive) Color(0xFF3D3200) else Color.Transparent)
+            .background(if (isActive) Color(0xFF173D70) else Color.Transparent)
             .then(
                 if (isActive) Modifier.border(
-                    BorderStroke(1.dp, Color(0xFFFFD600)),
+                    BorderStroke(1.dp, Color(0xFF5C8CCB)),
                     shape
                 ) else Modifier
             )
@@ -395,14 +413,14 @@ fun ForkWarningDialog(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(RoundedCornerShape(3.dp))
-                            .background(Color(0xFF3D3200))
-                            .border(BorderStroke(1.dp, Color(0xFFFFCC00)), RoundedCornerShape(3.dp)),
+                            .background(Color(0xFF173D70))
+                            .border(BorderStroke(1.dp, Color(0xFF5C8CCB)), RoundedCornerShape(3.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_chat_info),
                             contentDescription = null,
-                            tint = Color(0xFFFFCC00),
+                            tint = Color(0xFF5C8CCB),
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -450,7 +468,7 @@ fun ForkWarningDialog(
                     ) {
                         Text(
                             text = "This launcher is NOT affiliated with, endorsed by, or supported by the original Zalith Launcher authors, Mojang Studios, or Microsoft Corporation.",
-                            color = Color(0xFFFFAA00),
+                            color = Color(0xFF9FC5FF),
                             fontFamily = MinecraftFontFamily,
                             fontSize = 10.5.sp,
                             lineHeight = 15.sp
