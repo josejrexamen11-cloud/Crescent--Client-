@@ -4,14 +4,21 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Density-based visual culling for TNT minecarts.
- * This only skips rendering; it does not remove entities or change gameplay.
+ * Density-based visual culling for crowded non-living entities.
+ *
+ * If a particular non-living entity type becomes very numerous, extra
+ * rendering work for that type is skipped. Entities are never removed and
+ * their physics, collisions, and server-side behavior are untouched.
  */
 public final class CrescentTntMinecartCulling {
-    private static final int CULL_THRESHOLD = 8;
-    private static int nearbyTntMinecarts;
+    private static final int CULL_THRESHOLD_PER_TYPE = 12;
+    private static final Map<EntityType<?>, Integer> entityCounts = new HashMap<>();
     private static int tickCounter;
 
     private CrescentTntMinecartCulling() {}
@@ -20,23 +27,21 @@ public final class CrescentTntMinecartCulling {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (++tickCounter < 10) return;
             tickCounter = 0;
-            nearbyTntMinecarts = countTntMinecarts(client);
+            entityCounts.clear();
+
+            if (client.level == null) return;
+
+            for (Entity entity : client.level.entitiesForRendering()) {
+                // Never hide players, mobs, or other living entities.
+                if (entity instanceof LivingEntity) continue;
+                EntityType<?> type = entity.getType();
+                entityCounts.merge(type, 1, Integer::sum);
+            }
         });
     }
 
-    private static int countTntMinecarts(Minecraft client) {
-        if (client.level == null) return 0;
-        int count = 0;
-        for (Entity entity : client.level.entitiesForRendering()) {
-            if (entity.getType() == EntityType.TNT_MINECART && ++count >= CULL_THRESHOLD) {
-                return count;
-            }
-        }
-        return count;
-    }
-
     public static boolean shouldCull(Entity entity) {
-        return nearbyTntMinecarts >= CULL_THRESHOLD
-                && entity.getType() == EntityType.TNT_MINECART;
+        if (entity instanceof LivingEntity) return false;
+        return entityCounts.getOrDefault(entity.getType(), 0) >= CULL_THRESHOLD_PER_TYPE;
     }
 }
