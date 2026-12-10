@@ -202,15 +202,32 @@ internal fun CrescentModMenu(
                             }
                             when (selectedSection) {
                                 "MODS" -> {
+                                    val categories = listOf("ALL", "HUD", "RENDER", "MOVEMENT", "PLAYER", "UTILITY")
                                     val modules = listOf(
-                                        ModuleCardData("FPS", "◔", "HUD", fpsEnabled, "Live frame rate", onFpsChanged),
-                                        ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Mouse clicks per second", onCpsChanged),
-                                        ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse inputs", onKeysChanged),
-                                        ModuleCardData("FPS Boost", "⚡", "MECHANIC", boostEnabled, "Lower render load + sustained mode", onBoostChanged),
-                                        ModuleCardData("Ping", "⌁", "HUD", pingEnabled, "Live server latency in milliseconds", onPingChanged)
-                                    ).filter { it.name.contains(searchText, ignoreCase = true) }
+                                        ModuleCardData("FPS", "▣", "HUD", fpsEnabled, "Frame rate counter", onFpsChanged),
+                                        ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", onCpsChanged),
+                                        ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", onKeysChanged),
+                                        ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Performance mode", onBoostChanged),
+                                        ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged)
+                                    ).filter { (filter == "ALL" || it.group == filter) && it.name.contains(searchText, ignoreCase = true) }
+                                    Row(
+                                        Modifier.fillMaxWidth().background(Color(0xFF0C1728)).padding(horizontal = 12.dp, vertical = 9.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        categories.forEach { category ->
+                                            val selected = filter == category
+                                            Text(category, color = if (selected) Color.White else Color(0xFFA7B9D2),
+                                                fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.background(if (selected) Color(0xFF285184) else Color(0xFF111E31), RoundedCornerShape(3.dp))
+                                                    .border(1.dp, if (selected) Color(0xFF6597D2) else Color(0xFF2B405E), RoundedCornerShape(3.dp))
+                                                    .clickable { filter = category }.padding(horizontal = 8.dp, vertical = 8.dp))
+                                        }
+                                        Spacer(Modifier.weight(1f))
+                                        Text("RESET", color = Color(0xFFB8C9DF), fontSize = 9.sp,
+                                            modifier = Modifier.clickable { filter = "ALL"; searchText = "" }.padding(6.dp))
+                                    }
                                     androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
-                                        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(3),
+                                        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(4),
                                         modifier = Modifier.fillMaxSize(),
                                         contentPadding = PaddingValues(12.dp),
                                         horizontalArrangement = Arrangement.spacedBy(10.dp),
