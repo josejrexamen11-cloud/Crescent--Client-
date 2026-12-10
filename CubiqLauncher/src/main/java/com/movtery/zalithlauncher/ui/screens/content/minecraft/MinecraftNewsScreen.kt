@@ -151,7 +151,6 @@ fun MinecraftNewsScreen(
             }
         }
     }
-}
 
 @Composable
 private fun NewsArticleCard(
