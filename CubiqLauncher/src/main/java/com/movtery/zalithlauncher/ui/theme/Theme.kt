@@ -662,34 +662,34 @@ fun ZalithLauncherTheme(
         }
     }
 
-    // Crescent Client brand palette: matte black surfaces with a clear yellow accent.
+    // Crescent Client: consistent dark navy surfaces with cool blue accents.
     val crescentColorScheme = targetColorScheme.copy(
-        primary = Color(0xFFFFD600),
-        onPrimary = Color(0xFF111111),
-        primaryContainer = Color(0xFF4A3B00),
-        onPrimaryContainer = Color(0xFFFFE878),
-        secondary = Color(0xFFFFD600),
-        onSecondary = Color(0xFF111111),
-        secondaryContainer = Color(0xFF302700),
-        onSecondaryContainer = Color(0xFFFFE878),
-        tertiary = Color(0xFFFFC400),
-        onTertiary = Color(0xFF111111),
-        background = Color(0xFF080808),
-        onBackground = Color(0xFFF5F5F5),
-        surface = Color(0xFF101010),
-        onSurface = Color(0xFFF5F5F5),
-        surfaceVariant = Color(0xFF1C1C1C),
-        onSurfaceVariant = Color(0xFFE0E0E0),
-        outline = Color(0xFF806B00),
-        outlineVariant = Color(0xFF403600),
-        inversePrimary = Color(0xFF6B5900),
-        surfaceDim = Color(0xFF080808),
-        surfaceBright = Color(0xFF242424),
-        surfaceContainerLowest = Color(0xFF050505),
-        surfaceContainerLow = Color(0xFF101010),
-        surfaceContainer = Color(0xFF151515),
-        surfaceContainerHigh = Color(0xFF1C1C1C),
-        surfaceContainerHighest = Color(0xFF242424)
+        primary = Color(0xFF63C7FF),
+        onPrimary = Color(0xFF061426),
+        primaryContainer = Color(0xFF1D4F85),
+        onPrimaryContainer = Color(0xFFDCEBFF),
+        secondary = Color(0xFF60A5FA),
+        onSecondary = Color(0xFF07172B),
+        secondaryContainer = Color(0xFF1B3152),
+        onSecondaryContainer = Color(0xFFDCEBFF),
+        tertiary = Color(0xFF8BCBFF),
+        onTertiary = Color(0xFF061426),
+        background = Color(0xFF080F1E),
+        onBackground = Color(0xFFF1F6FF),
+        surface = Color(0xFF101F38),
+        onSurface = Color(0xFFF1F6FF),
+        surfaceVariant = Color(0xFF142746),
+        onSurfaceVariant = Color(0xFFD0E0F5),
+        outline = Color(0xFF4D83C6),
+        outlineVariant = Color(0xFF29466D),
+        inversePrimary = Color(0xFF1D4F85),
+        surfaceDim = Color(0xFF080F1E),
+        surfaceBright = Color(0xFF1B3152),
+        surfaceContainerLowest = Color(0xFF070D19),
+        surfaceContainerLow = Color(0xFF0B1728),
+        surfaceContainer = Color(0xFF101F38),
+        surfaceContainerHigh = Color(0xFF142746),
+        surfaceContainerHighest = Color(0xFF1B3152)
     )
 
     var currentDarkTheme by remember { mutableStateOf(darkTheme) }
