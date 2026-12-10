@@ -101,7 +101,7 @@ fun LandscapeLauncherLayout(
     activeTab: Int, onSelectTab: (bottomNav: Int, tab: Int) -> Unit,
     handlePlayClick: () -> Unit, handlePlayVersion: (Version) -> Unit,
     backStackViewModel: ScreenBackStackViewModel, navigateToVersions: (Version) -> Unit,
-    onLaunchGame: (Version?) -> Unit, onOpenLink: (String) -> Unit
+    onLaunchGame: (Version?) -> Unit, onOpenLink: (String) -> Unit, onOpenSettings: () -> Unit
 ) {
     val context = LocalContext.current
     var showVersionMenu by remember { mutableStateOf(false) }
@@ -158,7 +158,7 @@ fun LandscapeLauncherLayout(
             BottomNavItem("▤", "MODS", activeIndex == 3, Modifier.weight(1f)) { onSelectTab(2, -1) }
             BottomNavItem("▣", "PROFILE", activeIndex == 4, Modifier.weight(1f)) { onSelectTab(3, -1) }
             BottomNavItem("☷", "NEWS", activeIndex == 5, Modifier.weight(1f)) { onSelectTab(0, -1) }
-            BottomNavItem("⚙", "SETTINGS", false, Modifier.weight(1f)) { Toast.makeText(context, "Settings are available from the launcher settings screen.", Toast.LENGTH_SHORT).show() }
+            BottomNavItem("⚙", "SETTINGS", false, Modifier.weight(1f)) { onOpenSettings() }
         }
     }
 }
