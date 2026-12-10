@@ -161,13 +161,13 @@ fun DownloadScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(androidx.compose.ui.graphics.Color(0xFF141414))
+                .background(androidx.compose.ui.graphics.Color(0xFF080F1E))
         ) {
             // Top Bar with Back Button and Hub Title
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(androidx.compose.ui.graphics.Color(0xFF1E1E20))
+                    .background(androidx.compose.ui.graphics.Color(0xFF101F38))
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -252,7 +252,7 @@ private fun HorizontalTabMenu(
     androidx.compose.foundation.lazy.LazyRow(
         modifier = Modifier
             .fillMaxWidth()
-            .background(androidx.compose.ui.graphics.Color(0xFF18181A))
+            .background(androidx.compose.ui.graphics.Color(0xFF0B1728))
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -261,23 +261,23 @@ private fun HorizontalTabMenu(
             val interactionSource = remember { MutableInteractionSource() }
             val isPressed by interactionSource.collectIsPressedAsState()
 
-            val outerBorder = if (isSelected) Color(0xFF806B00) else Color(0xFF38383C)
+            val outerBorder = if (isSelected) Color(0xFF4D83C6) else Color(0xFF35547F)
             val topHighlight = if (isSelected) {
-                if (isPressed) Color(0xFF5C4B00) else Color(0xFFFFD600)
+                if (isPressed) Color(0xFF1B3152) else Color(0xFF3B82F6)
             } else {
-                if (isPressed) Color(0xFF1E1E22) else Color(0xFF3E3E44)
+                if (isPressed) Color(0xFF142746) else Color(0xFF35547F)
             }
             val bottomShadow = if (isSelected) {
-                if (isPressed) Color(0xFFFFD600) else Color(0xFF5C4B00)
+                if (isPressed) Color(0xFF3B82F6) else Color(0xFF1B3152)
             } else {
-                if (isPressed) Color(0xFF3E3E44) else Color(0xFF141416)
+                if (isPressed) Color(0xFF35547F) else Color(0xFF080F1E)
             }
             val bgGradient = if (isSelected) {
-                if (isPressed) listOf(Color(0xFF806B00), Color(0xFF665500))
-                else listOf(Color(0xFFE6B800), Color(0xFFB38F00))
+                if (isPressed) listOf(Color(0xFF4D83C6), Color(0xFF274A78))
+                else listOf(Color(0xFF60A5FA), Color(0xFF3B82F6))
             } else {
-                if (isPressed) listOf(Color(0xFF1A1A1E), Color(0xFF161618))
-                else listOf(Color(0xFF2A2A2E), Color(0xFF202024))
+                if (isPressed) listOf(Color(0xFF0B1728), Color(0xFF101F38))
+                else listOf(Color(0xFF1B3152), Color(0xFF142746))
             }
 
             Box(
@@ -319,13 +319,13 @@ private fun HorizontalTabMenu(
             ) {
                 Text(
                     text = stringResource(item.textRes),
-                    color = if (isSelected) Color.White else Color(0xFFCCCCCC),
+                    color = if (isSelected) Color.White else Color(0xFFDCEBFF),
                     fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                     fontSize = 12.sp,
                     style = TextStyle(
                         shadow = Shadow(
-                            color = if (isSelected) Color(0xFF332900) else Color.Black,
+                            color = if (isSelected) Color(0xFF1B3152) else Color.Black,
                             offset = Offset(1.5f, 1.5f),
                             blurRadius = 0f
                         )
