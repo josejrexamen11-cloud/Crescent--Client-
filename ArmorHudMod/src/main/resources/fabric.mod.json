@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "crescent_armor_hud",
+  "version": "${version}",
+  "name": "Crescent Armor HUD",
+  "description": "Displays the player's equipped armor and remaining durability in the Crescent style.",
+  "authors": ["Crescent Client"],
+  "contact": {
+    "homepage": "https://github.com/josejrexamen11-cloud/Crescent--Client-",
+    "sources": "https://github.com/josejrexamen11-cloud/Crescent--Client-"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.crescent.client.armorhud.CrescentArmorHudClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
