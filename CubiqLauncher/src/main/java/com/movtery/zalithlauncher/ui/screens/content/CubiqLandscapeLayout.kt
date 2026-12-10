@@ -142,16 +142,14 @@ fun LandscapeLauncherLayout(
             Spacer(Modifier.width(12.dp)); Text("●", color = Color(0xFF91A9CC), fontSize = 19.sp); Spacer(Modifier.width(14.dp)); Text("—   □   ✕", color = Color(0xFFB8C7DD), fontSize = 16.sp)
         }
         Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF080F1E))) {
-            Box(Modifier.fillMaxSize()) {                when (activeIndex) {
-                    0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
-                    1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
-                    2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
-                    3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) { onSelectTab(1, -1) }
-                    4 -> MinecraftProfileScreen(account, backStackViewModel) { onSelectTab(1, -1) }
-                    else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(onOpenLink = onOpenLink, onBackClick = { onSelectTab(1, -1) })
-                }
+            when (activeIndex) {
+                0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
+                1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
+                2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
+                3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) { onSelectTab(1, -1) }
+                4 -> MinecraftProfileScreen(account, backStackViewModel) { onSelectTab(1, -1) }
+                else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(onOpenLink = onOpenLink, onBackClick = { onSelectTab(1, -1) })
             }
-        }}
         }
         Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF101F38)).border(BorderStroke(1.dp, Color(0xFF35547F))).padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             BottomNavItem("▶", "PLAY", activeIndex == 0, Modifier.weight(1f)) { onSelectTab(1, -1) }
