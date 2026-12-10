@@ -118,7 +118,7 @@ fun MinecraftModsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF141414))
+            .background(Color(0xFF080F1E))
     ) {
         Column(
             modifier = Modifier
@@ -132,8 +132,8 @@ fun MinecraftModsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color(0xFF1E1E20))
-                    .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
+                    .background(Color(0xFF101F38))
+                    .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(4.dp))
                 .padding(14.dp)
             ) {
                 Row(
@@ -152,7 +152,7 @@ fun MinecraftModsScreen(
                         Spacer(modifier = Modifier.height(3.dp))
                         Text(
                             text = "Download modpacks, shaders, mods & resource packs directly from official repositories",
-                            color = Color(0xFFAAAAAA),
+                            color = Color(0xFFB8CBE6),
                             fontFamily = MinecraftFontFamily,
                             fontSize = 11.sp
                         )
@@ -182,8 +182,8 @@ fun MinecraftModsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(4.dp))
-                        .background(Color(0xFF211B00))
-                        .border(BorderStroke(1.dp, Color(0xFF806B00)), RoundedCornerShape(4.dp))
+                        .background(Color(0xFF142746))
+                        .border(BorderStroke(1.dp, Color(0xFF4D83C6)), RoundedCornerShape(4.dp))
                         .padding(12.dp)
                 ) {
                     Row(
@@ -194,7 +194,7 @@ fun MinecraftModsScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "ACTIVE: ${currentVersion.getVersionName()}",
-                                color = Color(0xFFFFD600),
+                                color = Color(0xFF63C7FF),
                                 fontFamily = MinecraftFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp
@@ -202,7 +202,7 @@ fun MinecraftModsScreen(
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "Manage installed mods, shaders, and configs for this version",
-                                color = Color(0xFFCCCCCC),
+                                color = Color(0xFFDCEBFF),
                                 fontFamily = MinecraftFontFamily,
                                 fontSize = 10.5.sp
                             )
@@ -230,7 +230,7 @@ fun MinecraftModsScreen(
             // Categories Section Title
             Text(
                 text = "DOWNLOAD CATEGORIES",
-                color = Color(0xFFAAAAAA),
+                color = Color(0xFFB8CBE6),
                 fontFamily = MinecraftFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
@@ -249,8 +249,8 @@ fun MinecraftModsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(3.dp))
-                            .background(Color(0xFF1E1E20))
-                            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                            .background(Color(0xFF101F38))
+                            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
                             .clickable(onClick = item.onClick)
                             .padding(12.dp)
                     ) {
@@ -263,14 +263,14 @@ fun MinecraftModsScreen(
                                 modifier = Modifier
                                     .size(44.dp)
                                     .clip(RoundedCornerShape(3.dp))
-                                    .background(Color(0xFF28282B))
-                                    .border(BorderStroke(1.dp, Color(0xFF444444)), RoundedCornerShape(3.dp)),
+                                    .background(Color(0xFF142746))
+                                    .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     painter = painterResource(item.iconRes),
                                     contentDescription = item.title,
-                                    tint = Color(0xFFFFD600),
+                                    tint = Color(0xFF63C7FF),
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -292,12 +292,12 @@ fun MinecraftModsScreen(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(2.dp))
-                                            .background(Color(0xFF302700))
+                                            .background(Color(0xFF1B3152))
                                             .padding(horizontal = 5.dp, vertical = 2.dp)
                                     ) {
                                         Text(
                                             text = item.badge,
-                                            color = Color(0xFFFFD600),
+                                            color = Color(0xFF63C7FF),
                                             fontFamily = MinecraftFontFamily,
                                             fontSize = 9.sp,
                                             fontWeight = FontWeight.Bold
@@ -309,7 +309,7 @@ fun MinecraftModsScreen(
 
                                 Text(
                                     text = item.subtitle,
-                                    color = Color(0xFF888888),
+                                    color = Color(0xFF9FB7D6),
                                     fontFamily = MinecraftFontFamily,
                                     fontSize = 10.5.sp
                                 )
@@ -320,7 +320,7 @@ fun MinecraftModsScreen(
                             Icon(
                                 painter = painterResource(R.drawable.ic_keyboard_arrow_right),
                                 contentDescription = null,
-                                tint = Color(0xFF666666),
+                                tint = Color(0xFF7896BC),
                                 modifier = Modifier.size(20.dp)
                             )
                         }
