@@ -10,17 +10,9 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.AllSettings
 import java.io.File
-
-private val defaultMinecraftFamily = FontFamily(
-    Font(R.font.minecraft, FontWeight.Normal),
-    Font(R.font.minecraft, FontWeight.Bold)
-)
 
 object FontManager {
     const val FONT_MINECRAFT = "minecraft"
@@ -30,7 +22,7 @@ object FontManager {
     const val FONT_SYSTEM = "system"
     const val FONT_CUSTOM = "custom"
 
-    var currentFontType by mutableStateOf(AllSettings.launcherFont.getValue().ifBlank { FONT_MINECRAFT })
+    var currentFontType by mutableStateOf(FONT_SYSTEM)
     var customFontPath by mutableStateOf(AllSettings.customFontPath.getValue())
 
     private fun resolveFontFamily(type: String, path: String): FontFamily {
@@ -49,7 +41,7 @@ object FontManager {
                     FontFamily.SansSerif
                 }
             }
-            else -> defaultMinecraftFamily
+            else -> FontFamily.Default
         }
     }
 
