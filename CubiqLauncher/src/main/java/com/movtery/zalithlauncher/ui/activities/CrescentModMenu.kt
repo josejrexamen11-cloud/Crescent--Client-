@@ -290,8 +290,8 @@ private fun BoxScope.HudDraggable(
 private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String,val toggle:(Boolean)->Unit)
 
 @Composable private fun MenuCategory(label: String, icon: String, selected: Boolean, onClick: () -> Unit) {
-    Row(Modifier.background(if (selected) Color(0xFF3D3200) else Color(0xFF242424), RoundedCornerShape(6.dp))
-        .border(1.dp, if (selected) accent else Color(0xFF514A32), RoundedCornerShape(6.dp))
+    Row(Modifier.background(if (selected) Color(0xFF3D3200) else Color(0xFF14243A), RoundedCornerShape(6.dp))
+        .border(1.dp, if (selected) accent else Color(0xFF35547B), RoundedCornerShape(6.dp))
         .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(icon, color = accent, fontSize = 16.sp)
@@ -302,8 +302,8 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
 
 @Composable private fun SettingInfoCard(title: String, description: String) {
     Column(Modifier.fillMaxWidth().padding(bottom = 9.dp)
-        .background(Color(0xFF242424), RoundedCornerShape(7.dp))
-        .border(1.dp, Color(0xFF514A32), RoundedCornerShape(7.dp)).padding(13.dp)) {
+        .background(Color(0xFF14243A), RoundedCornerShape(7.dp))
+        .border(1.dp, Color(0xFF35547B), RoundedCornerShape(7.dp)).padding(13.dp)) {
         Text(title, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
         Text(description, color = muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
     }
@@ -345,7 +345,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
     if (optionsOpen) {
         AlertDialog(
             onDismissRequest = { optionsOpen = false },
-            containerColor = Color(0xFF211E1E),
+            containerColor = Color(0xFF101D30),
             title = { Text("${m.name} OPTIONS", color = accent, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -377,8 +377,8 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
     Box(
         Modifier.width(if (key == "SPACE") 82.dp else if (key == "LSHIFT") 58.dp else if (key.length > 1) 48.dp else 34.dp)
             .height(30.dp)
-            .background(if (active) accent else Color(0xFF292929), RoundedCornerShape(4.dp))
-            .border(1.dp, if (active) accent else Color(0xFF5A5545), RoundedCornerShape(4.dp)),
+            .background(if (active) accent else Color(0xFF1B2A40), RoundedCornerShape(4.dp))
+            .border(1.dp, if (active) accent else Color(0xFF38577F), RoundedCornerShape(4.dp)),
         contentAlignment = Alignment.Center
     ) {
         Text(key, color = if (active) Color.Black else Color.White,
