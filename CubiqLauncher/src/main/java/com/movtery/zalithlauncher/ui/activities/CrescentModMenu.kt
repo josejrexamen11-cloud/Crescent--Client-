@@ -322,24 +322,23 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
     val optionValues = remember(m.name) {
         mutableStateMapOf<String, Boolean>().apply { optionLabels.forEach { this[it] = true } }
     }
-    Column(Modifier.fillMaxWidth().height(190.dp).background(Color(0x88231F1F), RoundedCornerShape(10.dp))
-        .border(1.dp, Color(0xFF625A55), RoundedCornerShape(10.dp))) {
-        Column(Modifier.weight(1f).fillMaxWidth().padding(7.dp), horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center) {
-            Text(m.icon, color = accent, fontSize = 34.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(7.dp))
-            Text(m.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            Text(m.details, color = muted, fontSize = 9.sp)
+    Column(Modifier.fillMaxWidth().height(148.dp)
+        .background(Color(0xFF111C2D), RoundedCornerShape(2.dp))
+        .border(1.dp, if (m.enabled) Color(0xFF477DBA) else Color(0xFF2C3C52), RoundedCornerShape(2.dp))) {
+        Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 9.dp, vertical = 7.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Text(m.name, color = Color(0xFFE0E9F5), fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.align(Alignment.Start), maxLines = 1)
+            Spacer(Modifier.weight(1f))
+            Text(m.icon, color = if (m.enabled) Color.White else Color(0xFF8294AD), fontSize = 29.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.weight(1f))
+            Text(m.group, color = Color(0xFF8298B5), fontSize = 8.sp)
         }
-        Row(Modifier.fillMaxWidth().height(38.dp)) {
-            Box(Modifier.weight(1f).fillMaxHeight().background(if (m.enabled) Color(0xFF27834B) else Color(0xFF9B3547))
-                .clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
-                Text(if (m.enabled) "ENABLED" else "DISABLED",
-                    color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Black)
+        Row(Modifier.fillMaxWidth().height(34.dp).background(Color(0xFF0C1625)), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(0.34f).fillMaxHeight().clickable { optionsOpen = true }, contentAlignment = Alignment.Center) {
+                Text("⚙", color = Color(0xFFAFC1D9), fontSize = 15.sp)
             }
-            Box(Modifier.width(82.dp).fillMaxHeight().background(Color(0xFF403A30))
-                .clickable { optionsOpen = true }, contentAlignment = Alignment.Center) {
-                Text("⚙ OPTIONS", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Black)
+            Box(Modifier.weight(1f).fillMaxHeight().background(if (m.enabled) Color(0xFF155B35) else Color(0xFF17263B)).clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
+                Text(if (m.enabled) "Enabled" else "Disabled", color = if (m.enabled) Color(0xFF8EF0AC) else Color(0xFFB8C7DA), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
