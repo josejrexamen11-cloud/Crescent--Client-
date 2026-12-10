@@ -34,9 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val accent = Color(0xFFFFD600)
-private val panel = Color(0xF0141414)
-private val muted = Color(0xFFBDB7A0)
+private val accent = Color(0xFF6FA8FF)
+private val panel = Color(0xF0101B2B)
+private val muted = Color(0xFFA9BAD3)
 
 @Composable
 internal fun CrescentModMenu(
@@ -127,14 +127,15 @@ internal fun CrescentModMenu(
             Box(Modifier.fillMaxSize().background(Color(0x99000000)), contentAlignment = Alignment.Center) {
                 Surface(
                     Modifier.fillMaxWidth(0.985f).fillMaxHeight(0.97f)
-                        .border(1.dp, Color(0xFF625B50), RoundedCornerShape(12.dp)),
-                    color = Color(0xEE171515), shape = RoundedCornerShape(12.dp), shadowElevation = 24.dp
+                        .border(1.dp, Color(0xFF38577F), RoundedCornerShape(12.dp)),
+                    color = Color(0xF20A1220), shape = RoundedCornerShape(12.dp), shadowElevation = 24.dp
                 ) {
                     Row(Modifier.fillMaxSize()) {
                         // Left navigation rail — intentionally no Edit HUD item.
                         Column(
-                            Modifier.width(190.dp).fillMaxHeight()
-                                .background(Color(0xDD211C1C))
+                            Modifier.width(172.dp).fillMaxHeight()
+                                .background(Color(0xFF101D32))
+                                .border(1.dp, Color(0xFF263E5D))
                                 .padding(horizontal = 12.dp, vertical = 16.dp)
                         ) {
                             Text("CRESCENT", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Black)
@@ -142,10 +143,10 @@ internal fun CrescentModMenu(
                             Spacer(Modifier.height(24.dp))
                             Text("MENU", color = muted, fontSize = 11.sp, fontWeight = FontWeight.Black,
                                 modifier = Modifier.padding(start = 8.dp, bottom = 10.dp))
-                            listOf("Mods" to "⇄", "Settings" to "⚙", "Cosmetics" to "✦", "Emotes" to "♧").forEach { (name, icon) ->
+                            listOf("Mods" to "▦", "Settings" to "⚙", "Cosmetics" to "✦").forEach { (name, icon) ->
                                 Row(
                                     Modifier.fillMaxWidth()
-                                        .background(if (selectedSection == name.uppercase()) Color(0xFF49413B) else Color.Transparent, RoundedCornerShape(8.dp))
+                                        .background(if (selectedSection == name.uppercase()) Color(0xFF203D64) else Color.Transparent, RoundedCornerShape(8.dp))
                                         .clickable { selectedSection = name.uppercase() }
                                         .padding(horizontal = 12.dp, vertical = 12.dp),
                                     verticalAlignment = Alignment.CenterVertically
@@ -165,7 +166,7 @@ internal fun CrescentModMenu(
                             var searchText by remember { mutableStateOf("") }
                             Row(
                                 Modifier.fillMaxWidth().height(64.dp)
-                                    .background(Color(0xEE1D1919))
+                                    .background(Color(0xFF101D32))
                                     .padding(horizontal = 16.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -182,8 +183,8 @@ internal fun CrescentModMenu(
                                 if (selectedSection == "MODS") {
                                     Box(
                                         Modifier.width(220.dp).height(40.dp)
-                                            .background(Color(0xFF292525), RoundedCornerShape(8.dp))
-                                            .border(1.dp, Color(0xFF625A55), RoundedCornerShape(8.dp))
+                                            .background(Color(0xFF0B1525), RoundedCornerShape(8.dp))
+                                            .border(1.dp, Color(0xFF38577F), RoundedCornerShape(8.dp))
                                             .padding(horizontal = 12.dp),
                                         contentAlignment = Alignment.CenterStart
                                     ) {
@@ -224,7 +225,7 @@ internal fun CrescentModMenu(
                                     SettingInfoCard("Controls", "Right Shift opens or closes the Crescent menu.")
                                 }
                                 "COSMETICS" -> Column(Modifier.fillMaxSize().padding(16.dp)) {
-                                    SettingInfoCard("Crescent Gold", "Black panels with yellow highlights — current theme.")
+                                    SettingInfoCard("Dark Navy", "Crescent's dark navy panels with blue highlights — current theme.")
                                     SettingInfoCard("HUD Style", "Lunar-inspired compact HUD indicators.")
                                 }
                                 else -> Column(Modifier.fillMaxSize().padding(16.dp)) {
