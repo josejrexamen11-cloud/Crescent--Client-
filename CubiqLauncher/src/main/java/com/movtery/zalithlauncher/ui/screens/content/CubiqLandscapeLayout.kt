@@ -118,7 +118,19 @@ fun LandscapeLauncherLayout(
         Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF0B1528)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Column { Text("CRESCENT CLIENT", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black); Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
             Spacer(Modifier.weight(1f))
-            Text("▣  ${allVersions.size} INSTANCES", color = Color(0xFFDCE8F8), fontSize = 10.sp, modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF142746)).border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp)).padding(12.dp))
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(5.dp))
+                    .background(Color(0xFF142746))
+                    .border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp))
+                    .clickable { onSelectTab(1, 0) }
+                    .padding(horizontal = 13.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("▣", color = Color(0xFF9FC5FF), fontSize = 13.sp)
+                Spacer(Modifier.width(7.dp))
+                Text("${allVersions.size} INSTANCES", color = Color(0xFFDCE8F8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            }
             Spacer(Modifier.width(9.dp))
             Box {
                 Row(Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF142746)).border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp)).clickable { showAccountMenu = true }.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -129,9 +141,8 @@ fun LandscapeLauncherLayout(
             }
             Spacer(Modifier.width(12.dp)); Text("●", color = Color(0xFF91A9CC), fontSize = 19.sp); Spacer(Modifier.width(14.dp)); Text("—   □   ✕", color = Color(0xFFB8C7DD), fontSize = 16.sp)
         }
-        Row(Modifier.weight(1f).fillMaxWidth()) {
-            Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF080F1E))) {
-                when (activeIndex) {
+        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF080F1E))) {
+            Box(Modifier.fillMaxSize()) {                when (activeIndex) {
                     0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
                     1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
                     2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
@@ -140,12 +151,7 @@ fun LandscapeLauncherLayout(
                     else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(onOpenLink = onOpenLink, onBackClick = { onSelectTab(1, -1) })
                 }
             }
-            Column(Modifier.weight(0.30f).fillMaxHeight().background(Color(0xFF080F1E)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(14.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) { Text("▤", color = Color(0xFFDCE8F8), fontSize = 18.sp); Spacer(Modifier.width(9.dp)); Text("NEWS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Black) }
-                Spacer(Modifier.height(12.dp)); Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF263E63))); Spacer(Modifier.height(28.dp))
-                Text("▤", color = Color(0xFF617FA8), fontSize = 26.sp, modifier = Modifier.align(Alignment.CenterHorizontally)); Spacer(Modifier.height(14.dp))
-                Text("NO NEWS AVAILABLE AT THE MOMENT.", color = Color(0xFFA3B5D0), fontSize = 9.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
-            }
+        }}
         }
         Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF101F38)).border(BorderStroke(1.dp, Color(0xFF35547F))).padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             BottomNavItem("▶", "PLAY", activeIndex == 0, Modifier.weight(1f)) { onSelectTab(1, -1) }
