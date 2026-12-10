@@ -99,30 +99,30 @@ fun MinecraftButton(
         MinecraftButtonStyle.GREEN -> {
             if (!enabled) {
                 Tuple6(
-                    Color(0xFF4A4A4A),
-                    Color(0xFF594900),
-                    Color(0xFF302700),
-                    listOf(Color(0xFF302700), Color(0xFF211B00)),
-                    Color(0xFF8C7A28),
-                    Color(0xFF1A1600)
+                    Color(0xFF35547F),
+                    Color(0xFF1B3152),
+                    Color(0xFF142746),
+                    listOf(Color(0xFF142746), Color(0xFF0B1728)),
+                    Color(0xFF4D83C6),
+                    Color(0xFF0B1728)
                 )
             } else if (actuallyPressed) {
                 Tuple6(
                     Color(0xFFCCCCCC),
-                    Color(0xFF5A4A00), // Inverted shadow on top
-                    Color(0xFFFFE45C), // Inverted highlight on bottom
-                    listOf(Color(0xFF806900), Color(0xFF5A4A00)),
+                    Color(0xFF1B3152), // Inverted shadow on top
+                    Color(0xFFB8DCFF), // Inverted highlight on bottom
+                    listOf(Color(0xFF4D83C6), Color(0xFF1B3152)),
                     Color(0xFFDCDCDC),
-                    Color(0xFF241D00)
+                    Color(0xFF0B1728)
                 )
             } else {
                 Tuple6(
-                    Color(0xFF514200), // Dark authentic Minecraft green border
-                    Color(0xFFFFF080), // Top bright highlight line
-                    Color(0xFF6B5900), // Bottom 3D bevel shadow
-                    listOf(Color(0xFFFFD600), Color(0xFFB89400)), // Vivid Minecraft green
+                    Color(0xFF1B3152), // Dark authentic Minecraft green border
+                    Color(0xFFDCEBFF), // Top bright highlight line
+                    Color(0xFF1D4F85), // Bottom 3D bevel shadow
+                    listOf(Color(0xFF3B82F6), Color(0xFF60A5FA)), // Vivid Minecraft green
                     Color.White,
-                    Color(0xFF241D00) // Dark green text shadow
+                    Color(0xFF0B1728) // Dark green text shadow
                 )
             }
         }
@@ -130,60 +130,60 @@ fun MinecraftButton(
             // Authentic Minecraft GUI Slate/Stone 3D button (Options, Cancel, Back, Done)
             if (!enabled) {
                 Tuple6(
-                    Color(0xFF222224),
-                    Color(0xFF3A3A3E),
-                    Color(0xFF1A1A1C),
-                    listOf(Color(0xFF2E2E32), Color(0xFF252528)),
-                    Color(0xFF707075),
-                    Color(0xFF121214)
+                    Color(0xFF101F38),
+                    Color(0xFF35547F),
+                    Color(0xFF0B1728),
+                    listOf(Color(0xFF1B3152), Color(0xFF142746)),
+                    Color(0xFF9FB7D6),
+                    Color(0xFF080F1E)
                 )
             } else if (actuallyPressed) {
                 Tuple6(
-                    Color(0xFF18181A),
-                    Color(0xFF222226), // Pressed top shadow
-                    Color(0xFF55555C), // Pressed bottom highlight
-                    listOf(Color(0xFF2D2D32), Color(0xFF242428)),
+                    Color(0xFF101F38),
+                    Color(0xFF142746), // Pressed top shadow
+                    Color(0xFF35547F), // Pressed bottom highlight
+                    listOf(Color(0xFF1B3152), Color(0xFF142746)),
                     Color(0xFFD0D0D0),
-                    Color(0xFF101012)
+                    Color(0xFF080F1E)
                 )
             } else {
                 Tuple6(
-                    Color(0xFF18181A), // Dark outer border
+                    Color(0xFF101F38), // Dark outer border
                     Color(0xFF686870), // Crisp top-edge 3D highlight
-                    Color(0xFF242428), // Bottom bevel shelf
+                    Color(0xFF142746), // Bottom bevel shelf
                     listOf(Color(0xFF45454B), Color(0xFF36363B)), // Medium-dark slate stone face
                     Color.White, // Authentic crisp white text
-                    Color(0xFF141416) // Text shadow
+                    Color(0xFF080F1E) // Text shadow
                 )
             }
         }
         MinecraftButtonStyle.DARK -> {
             if (!enabled) {
                 Tuple6(
-                    Color(0xFF161618),
-                    Color(0xFF2A2A2E),
-                    Color(0xFF1A1A1C),
-                    listOf(Color(0xFF222226), Color(0xFF1A1A1E)),
-                    Color(0xFF666666),
-                    Color(0xFF101012)
+                    Color(0xFF101F38),
+                    Color(0xFF1B3152),
+                    Color(0xFF0B1728),
+                    listOf(Color(0xFF142746), Color(0xFF0B1728)),
+                    Color(0xFF7896BC),
+                    Color(0xFF080F1E)
                 )
             } else if (actuallyPressed) {
                 Tuple6(
-                    Color(0xFF111113),
-                    Color(0xFF1C1C20),
-                    Color(0xFF4A4A52),
-                    listOf(Color(0xFF26262B), Color(0xFF1F1F23)),
+                    Color(0xFF0B1728),
+                    Color(0xFF142746),
+                    Color(0xFF35547F),
+                    listOf(Color(0xFF142746), Color(0xFF101F38)),
                     Color(0xFFD0D0D0),
-                    Color(0xFF111113)
+                    Color(0xFF0B1728)
                 )
             } else {
                 Tuple6(
-                    Color(0xFF111113),
-                    Color(0xFF4A4A52), // Top highlight
-                    Color(0xFF18181A), // Bottom shadow
-                    listOf(Color(0xFF2E2E34), Color(0xFF232328)),
+                    Color(0xFF0B1728),
+                    Color(0xFF35547F), // Top highlight
+                    Color(0xFF101F38), // Bottom shadow
+                    listOf(Color(0xFF1B3152), Color(0xFF142746)),
                     Color.White,
-                    Color(0xFF101012)
+                    Color(0xFF080F1E)
                 )
             }
         }
@@ -336,7 +336,7 @@ fun MinecraftPixelDonutSpinner(
 fun MinecraftBlockCard(
     modifier: Modifier = Modifier,
     backgroundColor: Color = Color(0xFF1E1E1E),
-    borderColor: Color = Color(0xFF383838),
+    borderColor: Color = Color(0xFF35547F),
     content: @Composable BoxScope.() -> Unit
 ) {
     Box(
@@ -384,8 +384,8 @@ fun MinecraftPCBottomNavBar(
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 4.dp)
             .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF1B1B1E))
-            .border(BorderStroke(1.5.dp, Color(0xFF2C2C32)), RoundedCornerShape(6.dp))
+            .background(Color(0xFF101F38))
+            .border(BorderStroke(1.5.dp, Color(0xFF1B3152)), RoundedCornerShape(6.dp))
             .padding(3.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -482,33 +482,33 @@ private fun MinecraftPCNavItem(
 
     // Selected = Sleek Minecraft Green Accent Tab with dark background so icons stay natural
     val outerBorder = if (isSelected) {
-        if (isPressed) Color(0xFF806B00) else Color(0xFFFFD600)
+        if (isPressed) Color(0xFF806B00) else Color(0xFF3B82F6)
     } else {
-        if (isPressed) Color(0xFF18181B) else Color(0xFF24242A)
+        if (isPressed) Color(0xFF0B1728) else Color(0xFF142746)
     }
 
     val topHighlight = if (isSelected) {
-        if (isPressed) Color(0xFF5A4A00) else Color(0xFFFFE45C)
+        if (isPressed) Color(0xFF1B3152) else Color(0xFFB8DCFF)
     } else {
-        if (isPressed) Color(0xFF1E1E22) else Color(0xFF383842)
+        if (isPressed) Color(0xFF1E1E22) else Color(0xFF35547F)
     }
 
     val bottomShadow = if (isSelected) {
         if (isPressed) Color(0xFF806B00) else Color(0xFF403600)
     } else {
-        if (isPressed) Color(0xFF383842) else Color(0xFF121215)
+        if (isPressed) Color(0xFF35547F) else Color(0xFF121215)
     }
 
     val bgGradient = if (isSelected) {
-        if (isPressed) listOf(Color(0xFF302700), Color(0xFF211B00))
-        else listOf(Color(0xFF3D3200), Color(0xFF241D00))
+        if (isPressed) listOf(Color(0xFF142746), Color(0xFF0B1728))
+        else listOf(Color(0xFF3D3200), Color(0xFF0B1728))
     } else {
-        if (isPressed) listOf(Color(0xFF222226), Color(0xFF1B1B1F))
+        if (isPressed) listOf(Color(0xFF142746), Color(0xFF1B1B1F))
         else listOf(Color(0xFF2C2C34), Color(0xFF222228))
     }
 
-    val textColor = if (isSelected) Color(0xFFFFD600) else Color(0xFFCCCCCC)
-    val textShadow = if (isSelected) Color(0xFF0F2B0A) else Color(0xFF101012)
+    val textColor = if (isSelected) Color(0xFF3B82F6) else Color(0xFFCCCCCC)
+    val textShadow = if (isSelected) Color(0xFF0F2B0A) else Color(0xFF080F1E)
 
     Column(
         modifier = modifier
@@ -599,9 +599,9 @@ private data class Tuple6<A, B, C, D, E, F>(
 fun MinecraftLinearProgressBar(
     modifier: Modifier = Modifier,
     progress: Float? = null,
-    color: Color = Color(0xFFFFD600),
-    trackColor: Color = Color(0xFF141416),
-    borderColor: Color = Color(0xFF383838),
+    color: Color = Color(0xFF3B82F6),
+    trackColor: Color = Color(0xFF080F1E),
+    borderColor: Color = Color(0xFF35547F),
     height: Dp = 8.dp
 ) {
     BoxWithConstraints(
@@ -657,7 +657,7 @@ fun MinecraftLoadingBlock(
         )
         Text(
             text = message,
-            color = Color(0xFFAAAAAA),
+            color = Color(0xFFB8CBE6),
             fontFamily = MinecraftFontFamily,
             fontSize = 11.5.sp,
             fontWeight = FontWeight.Bold,
