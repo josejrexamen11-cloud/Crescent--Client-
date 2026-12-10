@@ -42,6 +42,12 @@ public final class CrescentTntMinecartCulling {
 
     public static boolean shouldCull(Entity entity) {
         if (entity instanceof LivingEntity) return false;
-        return entityCounts.getOrDefault(entity.getType(), 0) >= CULL_THRESHOLD_PER_TYPE;
+        Minecraft client = Minecraft.getInstance();
+        if (client.player == null) return false;
+
+        // Keep nearby dropped items and vehicles visible; only trim distant clutter.
+        boolean crowdedType = entityCounts.getOrDefault(entity.getType(), 0) >= CULL_THRESHOLD_PER_TYPE;
+        boolean farFromPlayer = entity.distanceToSqr(client.player) > 256.0;
+        return crowdedType && farFromPlayer;
     }
 }
