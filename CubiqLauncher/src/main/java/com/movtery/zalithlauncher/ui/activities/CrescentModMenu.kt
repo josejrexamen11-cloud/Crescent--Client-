@@ -129,10 +129,8 @@ internal fun CrescentModMenu(
                 editHud = editHud, onDrag = { moveHud("stats", it) }
             ) {
                 Column(
-                    Modifier.background(Color(0xCC101820), RoundedCornerShape(4.dp))
-                        .border(1.dp, if (editHud) accent else Color(0x6655A9D8), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 9.dp, vertical = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    Modifier.padding(horizontal = 3.dp, vertical = 2.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                     horizontalAlignment = Alignment.End
                 ) {
                     if (fpsEnabled) HudStatLine("FPS", fps.toString())
@@ -278,9 +276,15 @@ internal fun CrescentModMenu(
 
 @Composable
 private fun HudStatLine(label: String, value: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = Color(0xFFB7C9D9), fontSize = 11.sp)
-        Text(value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = Color.White, fontSize = 11.sp,
+            style = androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow(
+                color = Color.Black.copy(alpha = 0.95f), offset = Offset(1.5f, 1.5f), blurRadius = 2f
+            )))
+        Text(value, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+            style = androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow(
+                color = Color.Black.copy(alpha = 0.95f), offset = Offset(1.5f, 1.5f), blurRadius = 2f
+            )))
     }
 }
 
@@ -403,12 +407,21 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
         (key == "LSHIFT" && "SHIFT" in pressedKeys)
     Box(
         Modifier.width(if (key == "SPACE") 82.dp else if (key == "LSHIFT") 58.dp else if (key.length > 1) 48.dp else 34.dp)
-            .height(30.dp)
-            .background(if (active) accent else Color(0xFF1B2A40), RoundedCornerShape(4.dp))
-            .border(1.dp, if (active) accent else Color(0xFF38577F), RoundedCornerShape(4.dp)),
+            .height(24.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(key, color = if (active) Color.Black else Color.White,
-            fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        Text(
+            key,
+            color = if (active) accent else Color.White,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            style = androidx.compose.ui.text.TextStyle(
+                shadow = androidx.compose.ui.graphics.Shadow(
+                    color = Color.Black.copy(alpha = 0.9f),
+                    offset = Offset(1.5f, 1.5f),
+                    blurRadius = 2f
+                )
+            )
+        )
     }
 }
