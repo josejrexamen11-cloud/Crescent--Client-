@@ -22,6 +22,9 @@ import kotlin.math.roundToInt
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Switch
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -289,6 +292,18 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
 }
 
 @Composable private fun ModuleTile(m: ModuleCardData) {
+    var optionsOpen by remember(m.name) { mutableStateOf(false) }
+    val optionLabels = when (m.name) {
+        "FPS" -> listOf("Show FPS label", "Compact display")
+        "CPS" -> listOf("Show left-click count", "Show right-click count")
+        "Keystrokes" -> listOf("Show mouse buttons", "Highlight pressed keys")
+        "FPS Boost" -> listOf("Reduce render resolution", "Use sustained performance mode")
+        "Ping" -> listOf("Show milliseconds (ms)", "Compact display")
+        else -> listOf("Enable module overlay")
+    }
+    val optionValues = remember(m.name) {
+        mutableStateMapOf<String, Boolean>().apply { optionLabels.forEach { this[it] = true } }
+    }
     Column(Modifier.fillMaxWidth().height(190.dp).background(Color(0x88231F1F), RoundedCornerShape(10.dp))
         .border(1.dp, Color(0xFF625A55), RoundedCornerShape(10.dp))) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(7.dp), horizontalAlignment = Alignment.CenterHorizontally,
@@ -298,11 +313,44 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
             Text(m.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Text(m.details, color = muted, fontSize = 9.sp)
         }
-        Box(Modifier.fillMaxWidth().height(38.dp).background(if (m.enabled) Color(0xFF27834B) else Color(0xFF9B3547))
-            .clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
-            Text(if (m.enabled) "ENABLED" else "DISABLED",
-                color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Black)
+        Row(Modifier.fillMaxWidth().height(38.dp)) {
+            Box(Modifier.weight(1f).fillMaxHeight().background(if (m.enabled) Color(0xFF27834B) else Color(0xFF9B3547))
+                .clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
+                Text(if (m.enabled) "ENABLED" else "DISABLED",
+                    color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Black)
+            }
+            Box(Modifier.width(82.dp).fillMaxHeight().background(Color(0xFF403A30))
+                .clickable { optionsOpen = true }, contentAlignment = Alignment.Center) {
+                Text("⚙ OPTIONS", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Black)
+            }
         }
+    }
+    if (optionsOpen) {
+        AlertDialog(
+            onDismissRequest = { optionsOpen = false },
+            containerColor = Color(0xFF211E1E),
+            title = { Text("${m.name} OPTIONS", color = accent, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    optionLabels.forEach { label ->
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(label, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                            Switch(
+                                checked = optionValues[label] ?: true,
+                                onCheckedChange = { optionValues[label] = it }
+                            )
+                        }
+                    }
+                    Text("These preferences are currently menu-only; gameplay behavior is not wired yet.",
+                        color = muted, fontSize = 10.sp)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { optionsOpen = false }) {
+                    Text("DONE", color = accent, fontWeight = FontWeight.Bold)
+                }
+            }
+        )
     }
 }
 
