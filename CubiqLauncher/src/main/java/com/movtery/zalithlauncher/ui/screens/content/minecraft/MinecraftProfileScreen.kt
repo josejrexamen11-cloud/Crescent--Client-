@@ -653,7 +653,7 @@ fun MinecraftProfileScreen(
 
             .fillMaxSize()
 
-            .background(Color(0xFF141414))
+            .background(Color(0xFF080F1E))
 
     ) {
 
@@ -837,39 +837,39 @@ fun MinecraftProfileScreen(
 
 
 
-                    val outerBorder = if (isTabSelected) Color(0xFF1B4E12) else Color(0xFF38383C)
+                    val outerBorder = if (isTabSelected) Color(0xFF142746) else Color(0xFF38383C)
 
                     val topHighlight = if (isTabSelected) {
 
-                        if (isPressed) Color(0xFF194411) else Color(0xFF5AC636)
+                        if (isPressed) Color(0xFF1B3152) else Color(0xFF63C7FF)
 
                     } else {
 
-                        if (isPressed) Color(0xFF1E1E22) else Color(0xFF3E3E44)
+                        if (isPressed) Color(0xFF101F38) else Color(0xFF35547F)
 
                     }
 
                     val bottomShadow = if (isTabSelected) {
 
-                        if (isPressed) Color(0xFF5AC636) else Color(0xFF194411)
+                        if (isPressed) Color(0xFF63C7FF) else Color(0xFF1B3152)
 
                     } else {
 
-                        if (isPressed) Color(0xFF3E3E44) else Color(0xFF141416)
+                        if (isPressed) Color(0xFF35547F) else Color(0xFF080F1E)
 
                     }
 
                     val bgGradient = if (isTabSelected) {
 
-                        if (isPressed) listOf(Color(0xFF286D19), Color(0xFF205814))
+                        if (isPressed) listOf(Color(0xFF1D4F85), Color(0xFF173E6A))
 
-                        else listOf(Color(0xFF388E23), Color(0xFF2C741B))
+                        else listOf(Color(0xFF3B82F6), Color(0xFF1D4F85))
 
                     } else {
 
-                        if (isPressed) listOf(Color(0xFF1A1A1E), Color(0xFF161618))
+                        if (isPressed) listOf(Color(0xFF0B1728), Color(0xFF101F38))
 
-                        else listOf(Color(0xFF2A2A2E), Color(0xFF202024))
+                        else listOf(Color(0xFF1B3152), Color(0xFF142746))
 
                     }
 
@@ -953,7 +953,7 @@ fun MinecraftProfileScreen(
 
                             text = tab.title,
 
-                            color = if (isTabSelected) Color.White else Color(0xFFCCCCCC),
+                            color = if (isTabSelected) Color.White else Color(0xFFDCEBFF),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -967,7 +967,7 @@ fun MinecraftProfileScreen(
 
                                 shadow = Shadow(
 
-                                    color = if (isTabSelected) Color(0xFF0F2B0A) else Color.Black,
+                                    color = if (isTabSelected) Color(0xFF0B1728) else Color.Black,
 
                                     offset = Offset(1.5f, 1.5f),
 
@@ -1001,7 +1001,7 @@ fun MinecraftProfileScreen(
 
                                     0.88f to Color.Transparent,
 
-                                    1.0f to Color(0xFF141414)
+                                    1.0f to Color(0xFF080F1E)
 
                                 )
 
@@ -1589,11 +1589,11 @@ fun MicrosoftLoginDialog(
 
         onDismissRequest = onDismiss,
 
-        containerColor = Color(0xFF1C1C1E),
+        containerColor = Color(0xFF101F38),
 
         titleContentColor = Color.White,
 
-        textContentColor = Color(0xFFCCCCCC),
+        textContentColor = Color(0xFFDCEBFF),
 
         title = {
 
@@ -1607,7 +1607,7 @@ fun MicrosoftLoginDialog(
 
                 fontSize = 16.sp,
 
-                color = Color(0xFF55FF55)
+                color = Color(0xFF63C7FF)
 
             )
 
@@ -1629,7 +1629,7 @@ fun MicrosoftLoginDialog(
 
                     CircularProgressIndicator(
 
-                        color = Color(0xFF55FF55),
+                        color = Color(0xFF63C7FF),
 
                         strokeWidth = 3.dp,
 
@@ -1661,7 +1661,7 @@ fun MicrosoftLoginDialog(
 
                         fontSize = 11.5.sp,
 
-                        color = Color(0xFFCCCCCC)
+                        color = Color(0xFFDCEBFF)
 
                     )
 
@@ -1675,9 +1675,9 @@ fun MicrosoftLoginDialog(
 
                             .clip(RoundedCornerShape(3.dp))
 
-                            .background(Color(0xFF141416))
+                            .background(Color(0xFF080F1E))
 
-                            .border(BorderStroke(1.dp, Color(0xFF55FF55)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF63C7FF)), RoundedCornerShape(3.dp))
 
                             .padding(vertical = 10.dp, horizontal = 14.dp),
 
@@ -1689,7 +1689,7 @@ fun MicrosoftLoginDialog(
 
                             text = msDeviceCodeText,
 
-                            color = Color(0xFF55FF55),
+                            color = Color(0xFF63C7FF),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -1785,7 +1785,7 @@ fun MicrosoftLoginDialog(
 
                         text = "Waiting for browser authorization...",
 
-                        color = Color(0xFF888888),
+                        color = Color(0xFF9FB7D6),
 
                         fontFamily = MinecraftFontFamily,
 
@@ -1857,7 +1857,7 @@ fun ElybyLoginDialog(
 
         onDismissRequest = { if (!isLoading) onDismiss() },
 
-        containerColor = Color(0xFF1C1C1E),
+        containerColor = Color(0xFF101F38),
 
         title = {
 
@@ -1877,7 +1877,7 @@ fun ElybyLoginDialog(
 
                         .clip(RoundedCornerShape(4.dp))
 
-                        .background(Color(0xFF0284C7)),
+                        .background(Color(0xFF3B82F6)),
 
                     contentAlignment = Alignment.Center
 
@@ -1919,7 +1919,7 @@ fun ElybyLoginDialog(
 
                     text = "Sign in with your Ely.by username/email and password for custom skins, capes, and authlib integration:",
 
-                    color = Color(0xFFCCCCCC),
+                    color = Color(0xFFDCEBFF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -1935,7 +1935,7 @@ fun ElybyLoginDialog(
 
                     onValueChange = { emailOrUsername = it; errorMessage = null },
 
-                    placeholder = { Text("Username or Email", color = Color(0xFF666666), fontSize = 12.sp) },
+                    placeholder = { Text("Username or Email", color = Color(0xFF7896BC), fontSize = 12.sp) },
 
                     singleLine = true,
 
@@ -1945,13 +1945,13 @@ fun ElybyLoginDialog(
 
                     colors = OutlinedTextFieldDefaults.colors(
 
-                        focusedContainerColor = Color(0xFF242426),
+                        focusedContainerColor = Color(0xFF142746),
 
-                        unfocusedContainerColor = Color(0xFF242426),
+                        unfocusedContainerColor = Color(0xFF142746),
 
-                        focusedBorderColor = Color(0xFF0284C7),
+                        focusedBorderColor = Color(0xFF3B82F6),
 
-                        unfocusedBorderColor = Color(0xFF383838),
+                        unfocusedBorderColor = Color(0xFF35547F),
 
                         focusedTextColor = Color.White,
 
@@ -1969,7 +1969,7 @@ fun ElybyLoginDialog(
 
                     onValueChange = { password = it; errorMessage = null },
 
-                    placeholder = { Text("Password", color = Color(0xFF666666), fontSize = 12.sp) },
+                    placeholder = { Text("Password", color = Color(0xFF7896BC), fontSize = 12.sp) },
 
                     singleLine = true,
 
@@ -1983,7 +1983,7 @@ fun ElybyLoginDialog(
 
                             text = if (passwordVisible) "HIDE" else "SHOW",
 
-                            color = Color(0xFF0284C7),
+                            color = Color(0xFF3B82F6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -2003,13 +2003,13 @@ fun ElybyLoginDialog(
 
                     colors = OutlinedTextFieldDefaults.colors(
 
-                        focusedContainerColor = Color(0xFF242426),
+                        focusedContainerColor = Color(0xFF142746),
 
-                        unfocusedContainerColor = Color(0xFF242426),
+                        unfocusedContainerColor = Color(0xFF142746),
 
-                        focusedBorderColor = Color(0xFF0284C7),
+                        focusedBorderColor = Color(0xFF3B82F6),
 
-                        unfocusedBorderColor = Color(0xFF383838),
+                        unfocusedBorderColor = Color(0xFF35547F),
 
                         focusedTextColor = Color.White,
 
@@ -2027,7 +2027,7 @@ fun ElybyLoginDialog(
 
                         text = errorMessage ?: "",
 
-                        color = Color(0xFFFF5555),
+                        color = Color(0xFFFF6B7A),
 
                         fontFamily = MinecraftFontFamily,
 
@@ -2053,7 +2053,7 @@ fun ElybyLoginDialog(
 
                         text = "Don't have an account?",
 
-                        color = Color(0xFF888888),
+                        color = Color(0xFF9FB7D6),
 
                         fontFamily = MinecraftFontFamily,
 
@@ -2065,7 +2065,7 @@ fun ElybyLoginDialog(
 
                         text = "Register at Ely.by ↗",
 
-                        color = Color(0xFF38BDF8),
+                        color = Color(0xFF63C7FF),
 
                         fontFamily = MinecraftFontFamily,
 
@@ -2105,7 +2105,7 @@ fun ElybyLoginDialog(
 
                         CircularProgressIndicator(
 
-                            color = Color(0xFF0284C7),
+                            color = Color(0xFF3B82F6),
 
                             strokeWidth = 2.dp,
 
@@ -2119,7 +2119,7 @@ fun ElybyLoginDialog(
 
                             text = "Authenticating with Ely.by...",
 
-                            color = Color(0xFFCCCCCC),
+                            color = Color(0xFFDCEBFF),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -2279,7 +2279,7 @@ private fun AddOfflineAccountDialog(
 
         onDismissRequest = onDismiss,
 
-        containerColor = Color(0xFF1C1C1E),
+        containerColor = Color(0xFF101F38),
 
         title = {
 
@@ -2307,7 +2307,7 @@ private fun AddOfflineAccountDialog(
 
                     text = "Enter username for local offline play:",
 
-                    color = Color(0xFFCCCCCC),
+                    color = Color(0xFFDCEBFF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -2321,7 +2321,7 @@ private fun AddOfflineAccountDialog(
 
                     onValueChange = onUsernameChange,
 
-                    placeholder = { Text("Username", color = Color(0xFF666666), fontSize = 12.sp) },
+                    placeholder = { Text("Username", color = Color(0xFF7896BC), fontSize = 12.sp) },
 
                     singleLine = true,
 
@@ -2329,13 +2329,13 @@ private fun AddOfflineAccountDialog(
 
                     colors = OutlinedTextFieldDefaults.colors(
 
-                        focusedContainerColor = Color(0xFF242426),
+                        focusedContainerColor = Color(0xFF142746),
 
-                        unfocusedContainerColor = Color(0xFF242426),
+                        unfocusedContainerColor = Color(0xFF142746),
 
-                        focusedBorderColor = Color(0xFF55FF55),
+                        focusedBorderColor = Color(0xFF63C7FF),
 
-                        unfocusedBorderColor = Color(0xFF383838),
+                        unfocusedBorderColor = Color(0xFF35547F),
 
                         focusedTextColor = Color.White,
 
@@ -2462,9 +2462,9 @@ private fun ManageOfflineAccountDialog(
 
                 .clip(RoundedCornerShape(4.dp))
 
-                .background(Color(0xFF1E1E20))
+                .background(Color(0xFF101F38))
 
-                .border(BorderStroke(2.dp, Color(0xFF3C8527)), RoundedCornerShape(4.dp))
+                .border(BorderStroke(2.dp, Color(0xFF4D83C6)), RoundedCornerShape(4.dp))
 
                 .padding(18.dp)
 
@@ -2474,7 +2474,7 @@ private fun ManageOfflineAccountDialog(
 
                 text = "MANAGE OFFLINE ACCOUNT",
 
-                color = Color(0xFF55FF55),
+                color = Color(0xFF63C7FF),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -2529,19 +2529,19 @@ private fun ManageOfflineAccountDialog(
                     fontFamily = MinecraftFontFamily,
                     fontSize = 12.sp
                 ),
-                cursorBrush = SolidColor(Color(0xFF55FF55)),
+                cursorBrush = SolidColor(Color(0xFF63C7FF)),
                 decorationBox = { innerTextField ->
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(38.dp)
-                            .background(Color(0xFF141416), RoundedCornerShape(2.dp))
-                            .border(BorderStroke(1.dp, Color(0xFF4A4A50)), RoundedCornerShape(2.dp))
+                            .background(Color(0xFF080F1E), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(2.dp))
                             .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         if (username.isEmpty()) {
-                            Text("Enter username", color = Color(0xFF666666), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                            Text("Enter username", color = Color(0xFF7896BC), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
                         }
                         innerTextField()
                     }
@@ -2686,7 +2686,7 @@ private fun DeleteAccountConfirmDialog(
 
         onDismissRequest = onDismiss,
 
-        containerColor = Color(0xFF1C1C1E),
+        containerColor = Color(0xFF101F38),
 
         title = {
 
@@ -2694,7 +2694,7 @@ private fun DeleteAccountConfirmDialog(
 
                 text = "DELETE ACCOUNT?",
 
-                color = Color(0xFFFF5555),
+                color = Color(0xFFFF6B7A),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -2712,7 +2712,7 @@ private fun DeleteAccountConfirmDialog(
 
                 text = "Are you sure you want to remove account '${account.username}'?",
 
-                color = Color(0xFFCCCCCC),
+                color = Color(0xFFDCEBFF),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -2896,7 +2896,7 @@ private fun CreateGamepadConfigDialog(
 
         onDismissRequest = onDismiss,
 
-        containerColor = Color(0xFF1C1C1E),
+        containerColor = Color(0xFF101F38),
 
         title = {
 
@@ -2924,7 +2924,7 @@ private fun CreateGamepadConfigDialog(
 
                     text = "Enter profile name:",
 
-                    color = Color(0xFFCCCCCC),
+                    color = Color(0xFFDCEBFF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -2938,7 +2938,7 @@ private fun CreateGamepadConfigDialog(
 
                     onValueChange = onConfigNameChange,
 
-                    placeholder = { Text("Profile Name", color = Color(0xFF666666), fontSize = 12.sp) },
+                    placeholder = { Text("Profile Name", color = Color(0xFF7896BC), fontSize = 12.sp) },
 
                     singleLine = true,
 
@@ -2946,13 +2946,13 @@ private fun CreateGamepadConfigDialog(
 
                     colors = OutlinedTextFieldDefaults.colors(
 
-                        focusedContainerColor = Color(0xFF242426),
+                        focusedContainerColor = Color(0xFF142746),
 
-                        unfocusedContainerColor = Color(0xFF242426),
+                        unfocusedContainerColor = Color(0xFF142746),
 
-                        focusedBorderColor = Color(0xFF55FF55),
+                        focusedBorderColor = Color(0xFF63C7FF),
 
-                        unfocusedBorderColor = Color(0xFF383838),
+                        unfocusedBorderColor = Color(0xFF35547F),
 
                         focusedTextColor = Color.White,
 
@@ -3070,7 +3070,7 @@ private fun CreateTouchLayoutDialog(
 
         onDismissRequest = onDismiss,
 
-        containerColor = Color(0xFF1C1C1E),
+        containerColor = Color(0xFF101F38),
 
         title = {
 
@@ -3098,7 +3098,7 @@ private fun CreateTouchLayoutDialog(
 
                     text = "Enter layout name:",
 
-                    color = Color(0xFFCCCCCC),
+                    color = Color(0xFFDCEBFF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -3112,7 +3112,7 @@ private fun CreateTouchLayoutDialog(
 
                     onValueChange = onLayoutNameChange,
 
-                    placeholder = { Text("Layout Name (e.g. PvP, Bedrock Touch)", color = Color(0xFF666666), fontSize = 12.sp) },
+                    placeholder = { Text("Layout Name (e.g. PvP, Bedrock Touch)", color = Color(0xFF7896BC), fontSize = 12.sp) },
 
                     singleLine = true,
 
@@ -3120,13 +3120,13 @@ private fun CreateTouchLayoutDialog(
 
                     colors = OutlinedTextFieldDefaults.colors(
 
-                        focusedContainerColor = Color(0xFF242426),
+                        focusedContainerColor = Color(0xFF142746),
 
-                        unfocusedContainerColor = Color(0xFF242426),
+                        unfocusedContainerColor = Color(0xFF142746),
 
-                        focusedBorderColor = Color(0xFF55FF55),
+                        focusedBorderColor = Color(0xFF63C7FF),
 
-                        unfocusedBorderColor = Color(0xFF383838),
+                        unfocusedBorderColor = Color(0xFF35547F),
 
                         focusedTextColor = Color.White,
 
@@ -3144,7 +3144,7 @@ private fun CreateTouchLayoutDialog(
 
                     text = "Base Layout Template:",
 
-                    color = Color(0xFFCCCCCC),
+                    color = Color(0xFFDCEBFF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -3168,11 +3168,11 @@ private fun CreateTouchLayoutDialog(
 
                             .clip(RoundedCornerShape(2.dp))
 
-                            .background(if (isSel) Color(0xFF263820) else Color(0xFF242426))
+                            .background(if (isSel) Color(0xFF142746) else Color(0xFF142746))
 
                             .border(
 
-                                BorderStroke(1.dp, if (isSel) Color(0xFF55FF55) else Color(0xFF383838)),
+                                BorderStroke(1.dp, if (isSel) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                                 RoundedCornerShape(2.dp)
 
@@ -3194,7 +3194,7 @@ private fun CreateTouchLayoutDialog(
 
                                 text = template,
 
-                                color = if (isSel) Color(0xFF55FF55) else Color.White,
+                                color = if (isSel) Color(0xFF63C7FF) else Color.White,
 
                                 fontFamily = MinecraftFontFamily,
 
@@ -3208,7 +3208,7 @@ private fun CreateTouchLayoutDialog(
 
                                 text = if (template == "Pocket Edition Controls") "Bedrock mobile controls layout (~65% opacity)" else "Standard PC keyboard on-screen buttons",
 
-                                color = Color(0xFF888888),
+                                color = Color(0xFF9FB7D6),
 
                                 fontFamily = MinecraftFontFamily,
 
@@ -3226,9 +3226,9 @@ private fun CreateTouchLayoutDialog(
 
                             colors = RadioButtonDefaults.colors(
 
-                                selectedColor = Color(0xFF55FF55),
+                                selectedColor = Color(0xFF63C7FF),
 
-                                unselectedColor = Color(0xFF666666)
+                                unselectedColor = Color(0xFF7896BC)
 
                             )
 
@@ -3406,9 +3406,9 @@ private fun AccountSection(
 
             .clip(RoundedCornerShape(4.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(4.dp))
 
             .padding(16.dp),
 
@@ -3426,9 +3426,9 @@ private fun AccountSection(
 
                     .clip(RoundedCornerShape(6.dp))
 
-                    .border(BorderStroke(2.5.dp, Color(0xFF1E88E5)), RoundedCornerShape(6.dp))
+                    .border(BorderStroke(2.5.dp, Color(0xFF60A5FA)), RoundedCornerShape(6.dp))
 
-                    .background(Color(0xFF222222)),
+                    .background(Color(0xFF0B1728)),
 
                 contentAlignment = Alignment.Center
 
@@ -3454,7 +3454,7 @@ private fun AccountSection(
 
                         contentDescription = "No Account",
 
-                        tint = Color(0xFF888888),
+                        tint = Color(0xFF9FB7D6),
 
                         modifier = Modifier.size(38.dp)
 
@@ -3494,7 +3494,7 @@ private fun AccountSection(
 
                 text = if (account != null) "Type: ${getAccountTypeName(account)}" else "Add an account below to play Minecraft",
 
-                color = if (account != null) Color(0xFF55FF55) else Color(0xFFFF5555),
+                color = if (account != null) Color(0xFF63C7FF) else Color(0xFFFF6B7A),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -3616,9 +3616,9 @@ private fun AccountSection(
 
                 .clip(RoundedCornerShape(3.dp))
 
-                .background(Color(0xFF1E1E20))
+                .background(Color(0xFF101F38))
 
-                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
                 .padding(14.dp),
 
@@ -3630,7 +3630,7 @@ private fun AccountSection(
 
                 text = "No saved accounts yet. Click '+ ADD NEW ACCOUNT' above.",
 
-                color = Color(0xFF888888),
+                color = Color(0xFF9FB7D6),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -3650,9 +3650,9 @@ private fun AccountSection(
 
                 .clip(RoundedCornerShape(3.dp))
 
-                .background(Color(0xFF1E1E20))
+                .background(Color(0xFF101F38))
 
-                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
                 .padding(horizontal = 8.dp, vertical = 6.dp),
 
@@ -3672,11 +3672,11 @@ private fun AccountSection(
 
                         .clip(RoundedCornerShape(2.dp))
 
-                        .background(if (isSelected) Color(0xFF263820) else Color(0xFF242426))
+                        .background(if (isSelected) Color(0xFF142746) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isSelected) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isSelected) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(2.dp)
 
@@ -3728,7 +3728,7 @@ private fun AccountSection(
 
                             text = getAccountTypeName(acc),
 
-                            color = Color(0xFF888888),
+                            color = Color(0xFF9FB7D6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -3765,9 +3765,9 @@ private fun AccountSection(
 
                                 .clip(RoundedCornerShape(2.dp))
 
-                                .background(Color(0xFF2C2C30))
+                                .background(Color(0xFF1B3152))
 
-                                .border(BorderStroke(1.dp, Color(0xFF4A4A50)), RoundedCornerShape(2.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(2.dp))
 
                                 .clickable {
 
@@ -3899,7 +3899,7 @@ private fun AccountSection(
 
                                 contentDescription = "Delete Account",
 
-                                tint = Color(0xFFFF5555),
+                                tint = Color(0xFFFF6B7A),
 
                                 modifier = Modifier.size(18.dp)
 
@@ -3979,9 +3979,9 @@ private fun GameSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -4005,7 +4005,7 @@ private fun GameSettingsTab(
 
                 Text("RAM Allocation", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp, fontWeight = FontWeight.Bold)
 
-                Text("${ramValue.toInt()} MB (${String.format(java.util.Locale.ROOT, "%.1f", ramValue / 1024f)} GB)", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("${ramValue.toInt()} MB (${String.format(java.util.Locale.ROOT, "%.1f", ramValue / 1024f)} GB)", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold)
 
             }
 
@@ -4037,9 +4037,9 @@ private fun GameSettingsTab(
 
                             .clip(RoundedCornerShape(2.dp))
 
-                            .background(if (isPresetSel) Color(0xFF2E6930) else Color(0xFF28282A))
+                            .background(if (isPresetSel) Color(0xFF1B3152) else Color(0xFF142746))
 
-                            .border(BorderStroke(1.dp, if (isPresetSel) Color(0xFF55FF55) else Color(0xFF404040)), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, if (isPresetSel) Color(0xFF63C7FF) else Color(0xFF35547F)), RoundedCornerShape(2.dp))
 
                             .clickable {
 
@@ -4059,7 +4059,7 @@ private fun GameSettingsTab(
 
                             text = if (presetMb >= 1024f) "${(presetMb / 1024f).toInt()} GB" else "${presetMb.toInt()} MB",
 
-                            color = if (isPresetSel) Color(0xFF55FF55) else Color.White,
+                            color = if (isPresetSel) Color(0xFF63C7FF) else Color.White,
 
                             fontFamily = MinecraftFontFamily,
 
@@ -4097,11 +4097,11 @@ private fun GameSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -4115,9 +4115,9 @@ private fun GameSettingsTab(
 
             ) {
 
-                Text("512 MB", color = Color(0xFF666666), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                Text("512 MB", color = Color(0xFF7896BC), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
-                Text("Max: ${maxRam.toInt()} MB", color = Color(0xFF666666), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                Text("Max: ${maxRam.toInt()} MB", color = Color(0xFF7896BC), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
             }
 
@@ -4141,7 +4141,7 @@ private fun GameSettingsTab(
 
                 Text("Auto-Pick Java Runtime", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Automatically selects best Java 8/17/21 for the version", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Automatically selects best Java 8/17/21 for the version", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -4161,11 +4161,11 @@ private fun GameSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -4183,7 +4183,7 @@ private fun GameSettingsTab(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text("Show Startup Loading Dialog", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                Text("Display a Minecraft-styled loading popup while the game initializes", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Display a Minecraft-styled loading popup while the game initializes", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
             }
             Switch(
                 checked = AllSettings.showGameLoadingDialog.state,
@@ -4192,9 +4192,9 @@ private fun GameSettingsTab(
                 },
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = Color(0xFF3C8527),
-                    uncheckedThumbColor = Color(0xFF888888),
-                    uncheckedTrackColor = Color(0xFF333333)
+                    checkedTrackColor = Color(0xFF4D83C6),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
+                    uncheckedTrackColor = Color(0xFF35547F)
                 )
             )
         }
@@ -4217,7 +4217,7 @@ private fun GameSettingsTab(
 
                 Text("Version Isolation", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Isolate mods, resource packs and configs per version", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Isolate mods, resource packs and configs per version", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -4237,11 +4237,11 @@ private fun GameSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -4267,7 +4267,7 @@ private fun GameSettingsTab(
 
                 Text("Fast Launch (Skip Verification)", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Dramatically speeds up startup by skipping SHA-1 hash checks", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Dramatically speeds up startup by skipping SHA-1 hash checks", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -4287,11 +4287,11 @@ private fun GameSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -4311,9 +4311,9 @@ private fun GameSettingsTab(
 
                 .clip(RoundedCornerShape(2.dp))
 
-                .background(Color(0xFF262629))
+                .background(Color(0xFF142746))
 
-                .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(2.dp))
+                .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(2.dp))
 
                 .clickable { showAdvancedGameOptions = !showAdvancedGameOptions }
 
@@ -4331,7 +4331,7 @@ private fun GameSettingsTab(
 
                     text = if (showAdvancedGameOptions) "▼" else "▶",
 
-                    color = Color(0xFF55FF55),
+                    color = Color(0xFF63C7FF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -4361,7 +4361,7 @@ private fun GameSettingsTab(
 
                 text = if (showAdvancedGameOptions) "Hide" else "Show",
 
-                color = Color(0xFF888888),
+                color = Color(0xFF9FB7D6),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -4411,7 +4411,7 @@ private fun GameSettingsTab(
 
                         },
 
-                        label = { Text("Exact Memory (MB)", color = Color(0xFF888888), fontSize = 10.sp) },
+                        label = { Text("Exact Memory (MB)", color = Color(0xFF9FB7D6), fontSize = 10.sp) },
 
                         singleLine = true,
 
@@ -4419,13 +4419,13 @@ private fun GameSettingsTab(
 
                         colors = OutlinedTextFieldDefaults.colors(
 
-                            focusedContainerColor = Color(0xFF242426),
+                            focusedContainerColor = Color(0xFF142746),
 
-                            unfocusedContainerColor = Color(0xFF242426),
+                            unfocusedContainerColor = Color(0xFF142746),
 
-                            focusedBorderColor = Color(0xFF55FF55),
+                            focusedBorderColor = Color(0xFF63C7FF),
 
-                            unfocusedBorderColor = Color(0xFF383838),
+                            unfocusedBorderColor = Color(0xFF35547F),
 
                             focusedTextColor = Color.White,
 
@@ -4495,7 +4495,7 @@ private fun GameSettingsTab(
 
                         placeholder = {
 
-                            Text("-XX:+UseG1GC -Dminecraft.applet.TargetDirectory=...", color = Color(0xFF666666), fontSize = 11.sp)
+                            Text("-XX:+UseG1GC -Dminecraft.applet.TargetDirectory=...", color = Color(0xFF7896BC), fontSize = 11.sp)
 
                         },
 
@@ -4505,13 +4505,13 @@ private fun GameSettingsTab(
 
                         colors = OutlinedTextFieldDefaults.colors(
 
-                            focusedContainerColor = Color(0xFF242426),
+                            focusedContainerColor = Color(0xFF142746),
 
-                            unfocusedContainerColor = Color(0xFF242426),
+                            unfocusedContainerColor = Color(0xFF142746),
 
-                            focusedBorderColor = Color(0xFF55FF55),
+                            focusedBorderColor = Color(0xFF63C7FF),
 
-                            unfocusedBorderColor = Color(0xFF383838),
+                            unfocusedBorderColor = Color(0xFF35547F),
 
                             focusedTextColor = Color.White,
 
@@ -4547,7 +4547,7 @@ private fun GameSettingsTab(
 
                         placeholder = {
 
-                            Text("Cubiq[zl_version]", color = Color(0xFF666666), fontSize = 11.sp)
+                            Text("Cubiq[zl_version]", color = Color(0xFF7896BC), fontSize = 11.sp)
 
                         },
 
@@ -4557,13 +4557,13 @@ private fun GameSettingsTab(
 
                         colors = OutlinedTextFieldDefaults.colors(
 
-                            focusedContainerColor = Color(0xFF242426),
+                            focusedContainerColor = Color(0xFF142746),
 
-                            unfocusedContainerColor = Color(0xFF242426),
+                            unfocusedContainerColor = Color(0xFF142746),
 
-                            focusedBorderColor = Color(0xFF55FF55),
+                            focusedBorderColor = Color(0xFF63C7FF),
 
-                            unfocusedBorderColor = Color(0xFF383838),
+                            unfocusedBorderColor = Color(0xFF35547F),
 
                             focusedTextColor = Color.White,
 
@@ -4593,7 +4593,7 @@ private fun GameSettingsTab(
 
                         Text("Show Console Log on Launch", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
 
-                        Text("Displays runtime log window during game execution", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                        Text("Displays runtime log window during game execution", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
                     }
 
@@ -4613,11 +4613,11 @@ private fun GameSettingsTab(
 
                             checkedThumbColor = Color.White,
 
-                            checkedTrackColor = Color(0xFF3C8527),
+                            checkedTrackColor = Color(0xFF4D83C6),
 
-                            uncheckedThumbColor = Color(0xFF888888),
+                            uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                            uncheckedTrackColor = Color(0xFF333333)
+                            uncheckedTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -4641,7 +4641,7 @@ private fun GameSettingsTab(
 
                         Text("Console Log Text Size", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 11.5.sp)
 
-                        Text("${logTextSize.toInt()} sp", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 11.5.sp)
+                        Text("${logTextSize.toInt()} sp", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 11.5.sp)
 
                     }
 
@@ -4661,11 +4661,11 @@ private fun GameSettingsTab(
 
                         colors = SliderDefaults.colors(
 
-                            thumbColor = Color(0xFF55FF55),
+                            thumbColor = Color(0xFF63C7FF),
 
-                            activeTrackColor = Color(0xFF3C8527),
+                            activeTrackColor = Color(0xFF4D83C6),
 
-                            inactiveTrackColor = Color(0xFF333333)
+                            inactiveTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -4691,7 +4691,7 @@ private fun GameSettingsTab(
 
                         Text("Log Buffer Flush Interval", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 11.5.sp)
 
-                        Text("${flushInterval.toInt()} ms", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 11.5.sp)
+                        Text("${flushInterval.toInt()} ms", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 11.5.sp)
 
                     }
 
@@ -4711,11 +4711,11 @@ private fun GameSettingsTab(
 
                         colors = SliderDefaults.colors(
 
-                            thumbColor = Color(0xFF55FF55),
+                            thumbColor = Color(0xFF63C7FF),
 
-                            activeTrackColor = Color(0xFF3C8527),
+                            activeTrackColor = Color(0xFF4D83C6),
 
-                            inactiveTrackColor = Color(0xFF333333)
+                            inactiveTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -4799,9 +4799,9 @@ private fun VideoSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -4868,11 +4868,11 @@ private fun VideoSettingsTab(
 
                         .clip(RoundedCornerShape(2.dp))
 
-                        .background(if (isSel) Color(0xFF263820) else Color(0xFF242426))
+                        .background(if (isSel) Color(0xFF142746) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isSel) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isSel) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(2.dp)
 
@@ -4908,7 +4908,7 @@ private fun VideoSettingsTab(
 
                                 text = renderer.getRendererName(),
 
-                                color = if (isSel) Color(0xFF55FF55) else Color.White,
+                                color = if (isSel) Color(0xFF63C7FF) else Color.White,
 
                                 fontFamily = MinecraftFontFamily,
 
@@ -4928,7 +4928,7 @@ private fun VideoSettingsTab(
 
                                         .clip(RoundedCornerShape(3.dp))
 
-                                        .background(Color(0xFF2E6930))
+                                        .background(Color(0xFF1B3152))
 
                                         .padding(horizontal = 5.dp, vertical = 1.dp)
 
@@ -4938,7 +4938,7 @@ private fun VideoSettingsTab(
 
                                         text = "RECOMMENDED",
 
-                                        color = Color(0xFF55FF55),
+                                        color = Color(0xFF63C7FF),
 
                                         fontFamily = MinecraftFontFamily,
 
@@ -4958,7 +4958,7 @@ private fun VideoSettingsTab(
 
                             text = renderer.getCompatibilityDescription(),
 
-                            color = if (isSel) Color(0xFFCCCCCC) else Color(0xFF888888),
+                            color = if (isSel) Color(0xFFDCEBFF) else Color(0xFF9FB7D6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -4988,9 +4988,9 @@ private fun VideoSettingsTab(
 
                         colors = RadioButtonDefaults.colors(
 
-                            selectedColor = Color(0xFF55FF55),
+                            selectedColor = Color(0xFF63C7FF),
 
-                            unselectedColor = Color(0xFF666666)
+                            unselectedColor = Color(0xFF7896BC)
 
                         )
 
@@ -5052,7 +5052,7 @@ private fun VideoSettingsTab(
 
                 Text("Game Fullscreen", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Extend game view into notch/cutout area", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Extend game view into notch/cutout area", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -5072,11 +5072,11 @@ private fun VideoSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -5100,7 +5100,7 @@ private fun VideoSettingsTab(
 
                 Text("Resolution Scaling", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp, fontWeight = FontWeight.Bold)
 
-                Text("${resolutionRatio.toInt()}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${resolutionRatio.toInt()}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -5120,11 +5120,11 @@ private fun VideoSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -5150,7 +5150,7 @@ private fun VideoSettingsTab(
 
                 Text("Sustained Performance", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Maintains stable FPS on thermal-throttling chips", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Maintains stable FPS on thermal-throttling chips", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -5170,11 +5170,11 @@ private fun VideoSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -5194,9 +5194,9 @@ private fun VideoSettingsTab(
 
                 .clip(RoundedCornerShape(2.dp))
 
-                .background(Color(0xFF262629))
+                .background(Color(0xFF142746))
 
-                .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(2.dp))
+                .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(2.dp))
 
                 .clickable { showAdvancedVideoOptions = !showAdvancedVideoOptions }
 
@@ -5214,7 +5214,7 @@ private fun VideoSettingsTab(
 
                     text = if (showAdvancedVideoOptions) "▼" else "▶",
 
-                    color = Color(0xFF55FF55),
+                    color = Color(0xFF63C7FF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -5244,7 +5244,7 @@ private fun VideoSettingsTab(
 
                 text = if (showAdvancedVideoOptions) "Hide" else "Show",
 
-                color = Color(0xFF888888),
+                color = Color(0xFF9FB7D6),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -5300,7 +5300,7 @@ private fun VideoSettingsTab(
 
                             },
 
-                            placeholder = { Text("Width (e.g. 1920)", color = Color(0xFF666666), fontSize = 11.sp) },
+                            placeholder = { Text("Width (e.g. 1920)", color = Color(0xFF7896BC), fontSize = 11.sp) },
 
                             singleLine = true,
 
@@ -5308,13 +5308,13 @@ private fun VideoSettingsTab(
 
                             colors = OutlinedTextFieldDefaults.colors(
 
-                                focusedContainerColor = Color(0xFF242426),
+                                focusedContainerColor = Color(0xFF142746),
 
-                                unfocusedContainerColor = Color(0xFF242426),
+                                unfocusedContainerColor = Color(0xFF142746),
 
-                                focusedBorderColor = Color(0xFF55FF55),
+                                focusedBorderColor = Color(0xFF63C7FF),
 
-                                unfocusedBorderColor = Color(0xFF383838),
+                                unfocusedBorderColor = Color(0xFF35547F),
 
                                 focusedTextColor = Color.White,
 
@@ -5338,7 +5338,7 @@ private fun VideoSettingsTab(
 
                             },
 
-                            placeholder = { Text("Height (e.g. 1080)", color = Color(0xFF666666), fontSize = 11.sp) },
+                            placeholder = { Text("Height (e.g. 1080)", color = Color(0xFF7896BC), fontSize = 11.sp) },
 
                             singleLine = true,
 
@@ -5346,13 +5346,13 @@ private fun VideoSettingsTab(
 
                             colors = OutlinedTextFieldDefaults.colors(
 
-                                focusedContainerColor = Color(0xFF242426),
+                                focusedContainerColor = Color(0xFF142746),
 
-                                unfocusedContainerColor = Color(0xFF242426),
+                                unfocusedContainerColor = Color(0xFF142746),
 
-                                focusedBorderColor = Color(0xFF55FF55),
+                                focusedBorderColor = Color(0xFF63C7FF),
 
-                                unfocusedBorderColor = Color(0xFF383838),
+                                unfocusedBorderColor = Color(0xFF35547F),
 
                                 focusedTextColor = Color.White,
 
@@ -5384,7 +5384,7 @@ private fun VideoSettingsTab(
 
                         Text("Use SurfaceView Rendering", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
 
-                        Text("Improves frame pacing and reduces battery drain", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                        Text("Improves frame pacing and reduces battery drain", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
                     }
 
@@ -5404,11 +5404,11 @@ private fun VideoSettingsTab(
 
                             checkedThumbColor = Color.White,
 
-                            checkedTrackColor = Color(0xFF3C8527),
+                            checkedTrackColor = Color(0xFF4D83C6),
 
-                            uncheckedThumbColor = Color(0xFF888888),
+                            uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                            uncheckedTrackColor = Color(0xFF333333)
+                            uncheckedTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -5484,7 +5484,7 @@ private fun VideoSettingsTab(
 
                                 .clip(RoundedCornerShape(3.dp))
 
-                                .background(Color(0xFF2E6930))
+                                .background(Color(0xFF1B3152))
 
                                 .clickable { importDriverLauncher.launch("*/*") }
 
@@ -5492,7 +5492,7 @@ private fun VideoSettingsTab(
 
                         ) {
 
-                            Text("+ IMPORT TURNIP", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 9.sp)
+                            Text("+ IMPORT TURNIP", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 9.sp)
 
                         }
 
@@ -5522,11 +5522,11 @@ private fun VideoSettingsTab(
 
                                 .clip(RoundedCornerShape(2.dp))
 
-                                .background(if (isDriverSel) Color(0xFF263820) else Color(0xFF242426))
+                                .background(if (isDriverSel) Color(0xFF142746) else Color(0xFF142746))
 
                                 .border(
 
-                                    BorderStroke(1.dp, if (isDriverSel) Color(0xFF55FF55) else Color(0xFF383838)),
+                                    BorderStroke(1.dp, if (isDriverSel) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                                     RoundedCornerShape(2.dp)
 
@@ -5554,7 +5554,7 @@ private fun VideoSettingsTab(
 
                                     text = driver.name.ifBlank { driver.id },
 
-                                    color = if (isDriverSel) Color(0xFF55FF55) else Color.White,
+                                    color = if (isDriverSel) Color(0xFF63C7FF) else Color.White,
 
                                     fontFamily = MinecraftFontFamily,
 
@@ -5568,7 +5568,7 @@ private fun VideoSettingsTab(
 
                                     text = driver.summary ?: if (driver.isLauncher) "Bundled Turnip driver for Adreno GPUs" else "Custom driver: ${driver.path}",
 
-                                    color = if (isDriverSel) Color(0xFFCCCCCC) else Color(0xFF888888),
+                                    color = if (isDriverSel) Color(0xFFDCEBFF) else Color(0xFF9FB7D6),
 
                                     fontFamily = MinecraftFontFamily,
 
@@ -5592,9 +5592,9 @@ private fun VideoSettingsTab(
 
                                 colors = RadioButtonDefaults.colors(
 
-                                    selectedColor = Color(0xFF55FF55),
+                                    selectedColor = Color(0xFF63C7FF),
 
-                                    unselectedColor = Color(0xFF666666)
+                                    unselectedColor = Color(0xFF7896BC)
 
                                 )
 
@@ -5626,7 +5626,7 @@ private fun VideoSettingsTab(
 
                         Text("Use System Vulkan Driver", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
 
-                        Text("Bypasses Turnip and uses Qualcomm/Mali system driver", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                        Text("Bypasses Turnip and uses Qualcomm/Mali system driver", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
                     }
 
@@ -5646,11 +5646,11 @@ private fun VideoSettingsTab(
 
                             checkedThumbColor = Color.White,
 
-                            checkedTrackColor = Color(0xFF3C8527),
+                            checkedTrackColor = Color(0xFF4D83C6),
 
-                            uncheckedThumbColor = Color(0xFF888888),
+                            uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                            uncheckedTrackColor = Color(0xFF333333)
+                            uncheckedTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -5676,7 +5676,7 @@ private fun VideoSettingsTab(
 
                         Text("Vsync (Zink)", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
 
-                        Text("Syncs frame rate to screen refresh rate", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                        Text("Syncs frame rate to screen refresh rate", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
                     }
 
@@ -5696,11 +5696,11 @@ private fun VideoSettingsTab(
 
                             checkedThumbColor = Color.White,
 
-                            checkedTrackColor = Color(0xFF3C8527),
+                            checkedTrackColor = Color(0xFF4D83C6),
 
-                            uncheckedThumbColor = Color(0xFF888888),
+                            uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                            uncheckedTrackColor = Color(0xFF333333)
+                            uncheckedTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -5726,7 +5726,7 @@ private fun VideoSettingsTab(
 
                         Text("Shader Logging & Dump", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
 
-                        Text("Dumps compiled shaders to storage for debugging", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
+                        Text("Dumps compiled shaders to storage for debugging", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 9.5.sp)
 
                     }
 
@@ -5746,11 +5746,11 @@ private fun VideoSettingsTab(
 
                             checkedThumbColor = Color.White,
 
-                            checkedTrackColor = Color(0xFF3C8527),
+                            checkedTrackColor = Color(0xFF4D83C6),
 
-                            uncheckedThumbColor = Color(0xFF888888),
+                            uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                            uncheckedTrackColor = Color(0xFF333333)
+                            uncheckedTrackColor = Color(0xFF35547F)
 
                         )
 
@@ -5834,9 +5834,9 @@ private fun ControlsSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -5870,11 +5870,11 @@ private fun ControlsSettingsTab(
 
                         .clip(RoundedCornerShape(2.dp))
 
-                        .background(if (isSel) Color(0xFF3C8527) else Color(0xFF262628))
+                        .background(if (isSel) Color(0xFF4D83C6) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isSel) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isSel) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(2.dp)
 
@@ -5930,7 +5930,7 @@ private fun ControlsSettingsTab(
 
                 Text("Virtual Mouse Sensitivity", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                Text("${cursorSensitivity.toInt()}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${cursorSensitivity.toInt()}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -5950,11 +5950,11 @@ private fun ControlsSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -5978,7 +5978,7 @@ private fun ControlsSettingsTab(
 
                 Text("Virtual Mouse Pointer Size", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                Text("${mouseSize} dp", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${mouseSize} dp", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -5998,11 +5998,11 @@ private fun ControlsSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6028,7 +6028,7 @@ private fun ControlsSettingsTab(
 
                 Text("Tap Screen to Click", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Single tap fires left mouse click", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Single tap fires left mouse click", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -6048,11 +6048,11 @@ private fun ControlsSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6078,7 +6078,7 @@ private fun ControlsSettingsTab(
 
                 Text("Physical Mouse Capture", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Direct hardware mouse lock & cursor hiding", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Direct hardware mouse lock & cursor hiding", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -6098,11 +6098,11 @@ private fun ControlsSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6128,7 +6128,7 @@ private fun ControlsSettingsTab(
 
                 Text("Touch Screen Gestures", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Swipe and pinch camera gestures", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Swipe and pinch camera gestures", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -6148,11 +6148,11 @@ private fun ControlsSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6178,7 +6178,7 @@ private fun ControlsSettingsTab(
 
                 Text("Gyroscope Aiming", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
-                Text("Aim camera with device motion sensors", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Aim camera with device motion sensors", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -6198,11 +6198,11 @@ private fun ControlsSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6226,7 +6226,7 @@ private fun ControlsSettingsTab(
 
                     Text("Gyroscope Sensitivity", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                    Text("${gyroscopeSensitivity.toInt()}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                    Text("${gyroscopeSensitivity.toInt()}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
                 }
 
@@ -6246,11 +6246,11 @@ private fun ControlsSettingsTab(
 
                     colors = SliderDefaults.colors(
 
-                        thumbColor = Color(0xFF55FF55),
+                        thumbColor = Color(0xFF63C7FF),
 
-                        activeTrackColor = Color(0xFF3C8527),
+                        activeTrackColor = Color(0xFF4D83C6),
 
-                        inactiveTrackColor = Color(0xFF333333)
+                        inactiveTrackColor = Color(0xFF35547F)
 
                     )
 
@@ -6284,9 +6284,9 @@ private fun LauncherSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -6308,7 +6308,7 @@ private fun LauncherSettingsTab(
 
                 Text("Launcher Fullscreen", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
 
-                Text("Hide Android system status & navigation bars", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Hide Android system status & navigation bars", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -6328,11 +6328,11 @@ private fun LauncherSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6350,7 +6350,7 @@ private fun LauncherSettingsTab(
 
                 .height(1.dp)
 
-                .background(Color(0xFF2E2E30))
+                .background(Color(0xFF1B3152))
 
         )
 
@@ -6414,7 +6414,7 @@ private fun LauncherSettingsTab(
 
                     Text("Launcher Font Style", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
 
-                    Text("Select a preset typography or load custom font", color = Color(0xFF888888), fontFamily = MinecraftFontFamily, fontSize = 10.sp, lineHeight = 14.sp)
+                    Text("Select a preset typography or load custom font", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp, lineHeight = 14.sp)
 
                 }
 
@@ -6424,7 +6424,7 @@ private fun LauncherSettingsTab(
 
                         .clip(RoundedCornerShape(3.dp))
 
-                        .background(Color(0xFF2E6930))
+                        .background(Color(0xFF1B3152))
 
                         .clickable { importFontLauncher.launch("*/*") }
 
@@ -6436,7 +6436,7 @@ private fun LauncherSettingsTab(
 
                         "+ BROWSE FONT",
 
-                        color = Color(0xFF55FF55),
+                        color = Color(0xFF63C7FF),
 
                         fontFamily = MinecraftFontFamily,
 
@@ -6488,11 +6488,11 @@ private fun LauncherSettingsTab(
 
                         .clip(RoundedCornerShape(2.dp))
 
-                        .background(if (isFontSel) Color(0xFF263820) else Color(0xFF242426))
+                        .background(if (isFontSel) Color(0xFF142746) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isFontSel) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isFontSel) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(2.dp)
 
@@ -6528,7 +6528,7 @@ private fun LauncherSettingsTab(
 
                             text = name,
 
-                            color = if (isFontSel) Color(0xFF55FF55) else Color.White,
+                            color = if (isFontSel) Color(0xFF63C7FF) else Color.White,
 
                             fontFamily = MinecraftFontFamily,
 
@@ -6542,7 +6542,7 @@ private fun LauncherSettingsTab(
 
                             text = desc,
 
-                            color = if (isFontSel) Color(0xFFCCCCCC) else Color(0xFF888888),
+                            color = if (isFontSel) Color(0xFFDCEBFF) else Color(0xFF9FB7D6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -6576,9 +6576,9 @@ private fun LauncherSettingsTab(
 
                         colors = RadioButtonDefaults.colors(
 
-                            selectedColor = Color(0xFF55FF55),
+                            selectedColor = Color(0xFF63C7FF),
 
-                            unselectedColor = Color(0xFF666666)
+                            unselectedColor = Color(0xFF7896BC)
 
                         )
 
@@ -6654,9 +6654,9 @@ private fun GamepadSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -6680,7 +6680,7 @@ private fun GamepadSettingsTab(
 
                 Text("Enable Gamepad Support", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
 
-                Text("Connect external Xbox, PlayStation, Switch, or generic Bluetooth controllers", color = Color(0xFF777777), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
+                Text("Connect external Xbox, PlayStation, Switch, or generic Bluetooth controllers", color = Color(0xFF9FB7D6), fontFamily = MinecraftFontFamily, fontSize = 10.sp)
 
             }
 
@@ -6700,11 +6700,11 @@ private fun GamepadSettingsTab(
 
                     checkedThumbColor = Color.White,
 
-                    checkedTrackColor = Color(0xFF3C8527),
+                    checkedTrackColor = Color(0xFF4D83C6),
 
-                    uncheckedThumbColor = Color(0xFF888888),
+                    uncheckedThumbColor = Color(0xFF9FB7D6),
 
-                    uncheckedTrackColor = Color(0xFF333333)
+                    uncheckedTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6738,11 +6738,11 @@ private fun GamepadSettingsTab(
 
                         .clip(RoundedCornerShape(2.dp))
 
-                        .background(if (isSel) Color(0xFF3C8527) else Color(0xFF262628))
+                        .background(if (isSel) Color(0xFF4D83C6) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isSel) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isSel) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(2.dp)
 
@@ -6798,7 +6798,7 @@ private fun GamepadSettingsTab(
 
                 Text("Analog Stick Deadzone", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                Text("${gamepadDeadZone.toInt()}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${gamepadDeadZone.toInt()}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -6818,11 +6818,11 @@ private fun GamepadSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6846,7 +6846,7 @@ private fun GamepadSettingsTab(
 
                 Text("Right Stick Camera Sensitivity", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                Text("${gamepadCameraSens.toInt()}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${gamepadCameraSens.toInt()}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -6866,11 +6866,11 @@ private fun GamepadSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6892,7 +6892,7 @@ private fun GamepadSettingsTab(
 
                 Text("Menu Cursor Sensitivity", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                Text("${gamepadCursorSens.toInt()}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${gamepadCursorSens.toInt()}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -6912,11 +6912,11 @@ private fun GamepadSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -6942,7 +6942,7 @@ private fun GamepadSettingsTab(
 
                 text = "Profile: ${currentMapping?.name ?: "Default"}",
 
-                color = Color(0xFF55FF55),
+                color = Color(0xFF63C7FF),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -7014,11 +7014,11 @@ private fun GamepadSettingsTab(
 
                     .clip(RoundedCornerShape(2.dp))
 
-                    .background(if (editGamepadKeyInGame) Color(0xFF3C8527) else Color(0xFF262628))
+                    .background(if (editGamepadKeyInGame) Color(0xFF4D83C6) else Color(0xFF142746))
 
                     .border(
 
-                        BorderStroke(1.dp, if (editGamepadKeyInGame) Color(0xFF55FF55) else Color(0xFF383838)),
+                        BorderStroke(1.dp, if (editGamepadKeyInGame) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                         RoundedCornerShape(2.dp)
 
@@ -7058,11 +7058,11 @@ private fun GamepadSettingsTab(
 
                     .clip(RoundedCornerShape(2.dp))
 
-                    .background(if (!editGamepadKeyInGame) Color(0xFF3C8527) else Color(0xFF262628))
+                    .background(if (!editGamepadKeyInGame) Color(0xFF4D83C6) else Color(0xFF142746))
 
                     .border(
 
-                        BorderStroke(1.dp, if (!editGamepadKeyInGame) Color(0xFF55FF55) else Color(0xFF383838)),
+                        BorderStroke(1.dp, if (!editGamepadKeyInGame) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                         RoundedCornerShape(2.dp)
 
@@ -7144,9 +7144,9 @@ private fun GamepadSettingsTab(
 
                     .clip(RoundedCornerShape(3.dp))
 
-                    .background(Color(0xFF242426))
+                    .background(Color(0xFF142746))
 
-                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
                     .clickable { onSelectBinding(btn) }
 
@@ -7198,7 +7198,7 @@ private fun GamepadSettingsTab(
 
                             text = boundNames,
 
-                            color = if (boundCodes.isNotEmpty()) Color(0xFF55FF55) else Color(0xFF888888),
+                            color = if (boundCodes.isNotEmpty()) Color(0xFF63C7FF) else Color(0xFF9FB7D6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -7216,7 +7216,7 @@ private fun GamepadSettingsTab(
 
                     contentDescription = "Edit",
 
-                    tint = Color(0xFF888888),
+                    tint = Color(0xFF9FB7D6),
 
                     modifier = Modifier.size(18.dp)
 
@@ -7318,9 +7318,9 @@ private fun JavaSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -7358,7 +7358,7 @@ private fun JavaSettingsTab(
 
                     text = "Import archives (.tar.xz, .zip, .tar.gz) or pick runtime",
 
-                    color = Color(0xFF888888),
+                    color = Color(0xFF9FB7D6),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -7376,7 +7376,7 @@ private fun JavaSettingsTab(
 
                     .clip(RoundedCornerShape(3.dp))
 
-                    .background(Color(0xFF2E6930))
+                    .background(Color(0xFF1B3152))
 
                     .clickable { importJreLauncher.launch("*/*") }
 
@@ -7388,7 +7388,7 @@ private fun JavaSettingsTab(
 
                     "+ IMPORT JRE",
 
-                    color = Color(0xFF55FF55),
+                    color = Color(0xFF63C7FF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -7414,7 +7414,7 @@ private fun JavaSettingsTab(
 
                 text = "Unpacking and registering runtime archive...",
 
-                color = Color(0xFF55FF55),
+                color = Color(0xFF63C7FF),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -7436,7 +7436,7 @@ private fun JavaSettingsTab(
 
                 text = "No custom Java runtimes installed. Internal runtime will be used automatically.",
 
-                color = Color(0xFF888888),
+                color = Color(0xFF9FB7D6),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -7460,11 +7460,11 @@ private fun JavaSettingsTab(
 
                         .clip(RoundedCornerShape(2.dp))
 
-                        .background(if (isSelected) Color(0xFF263820) else Color(0xFF242426))
+                        .background(if (isSelected) Color(0xFF142746) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isSelected) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isSelected) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(2.dp)
 
@@ -7494,7 +7494,7 @@ private fun JavaSettingsTab(
 
                             text = rt.name,
 
-                            color = if (isSelected) Color(0xFF55FF55) else Color.White,
+                            color = if (isSelected) Color(0xFF63C7FF) else Color.White,
 
                             fontFamily = MinecraftFontFamily,
 
@@ -7508,7 +7508,7 @@ private fun JavaSettingsTab(
 
                             text = "Java Version: ${rt.versionString ?: rt.javaVersion} • ${rt.arch ?: "default"}",
 
-                            color = Color(0xFF888888),
+                            color = Color(0xFF9FB7D6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -7522,7 +7522,7 @@ private fun JavaSettingsTab(
 
                     if (isSelected) {
 
-                        Text("ACTIVE", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("ACTIVE", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
 
                     }
 
@@ -7580,9 +7580,9 @@ private fun LayoutsSettingsTab(
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(14.dp),
 
@@ -7642,7 +7642,7 @@ private fun LayoutsSettingsTab(
 
                 Text("Virtual Controls Opacity", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
-                Text("${controlsOpacity}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${controlsOpacity}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
 
             }
 
@@ -7662,11 +7662,11 @@ private fun LayoutsSettingsTab(
 
                 colors = SliderDefaults.colors(
 
-                    thumbColor = Color(0xFF55FF55),
+                    thumbColor = Color(0xFF63C7FF),
 
-                    activeTrackColor = Color(0xFF3C8527),
+                    activeTrackColor = Color(0xFF4D83C6),
 
-                    inactiveTrackColor = Color(0xFF333333)
+                    inactiveTrackColor = Color(0xFF35547F)
 
                 )
 
@@ -7678,7 +7678,7 @@ private fun LayoutsSettingsTab(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF1E1E1E), RoundedCornerShape(8.dp))
+                .background(Color(0xFF101F38), RoundedCornerShape(8.dp))
                 .padding(12.dp)
         ) {
             Row(
@@ -7686,7 +7686,7 @@ private fun LayoutsSettingsTab(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text("Overall Controls Button Size", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
-                Text("${controlsButtonScale}%", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                Text("${controlsButtonScale}%", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 12.sp)
             }
 
             Slider(
@@ -7697,9 +7697,9 @@ private fun LayoutsSettingsTab(
                 },
                 valueRange = 50f..200f,
                 colors = SliderDefaults.colors(
-                    thumbColor = Color(0xFF55FF55),
-                    activeTrackColor = Color(0xFF3C8527),
-                    inactiveTrackColor = Color(0xFF333333)
+                    thumbColor = Color(0xFF63C7FF),
+                    activeTrackColor = Color(0xFF4D83C6),
+                    inactiveTrackColor = Color(0xFF35547F)
                 )
             )
         }
@@ -7814,7 +7814,7 @@ private fun LayoutsSettingsTab(
 
                 text = "No custom layouts found. Default layout will be used.",
 
-                color = Color(0xFF888888),
+                color = Color(0xFF9FB7D6),
 
                 fontFamily = MinecraftFontFamily,
 
@@ -7842,11 +7842,11 @@ private fun LayoutsSettingsTab(
 
                         .clip(RoundedCornerShape(3.dp))
 
-                        .background(if (isSelected) Color(0xFF263820) else Color(0xFF242426))
+                        .background(if (isSelected) Color(0xFF142746) else Color(0xFF142746))
 
                         .border(
 
-                            BorderStroke(1.dp, if (isSelected) Color(0xFF55FF55) else Color(0xFF383838)),
+                            BorderStroke(1.dp, if (isSelected) Color(0xFF63C7FF) else Color(0xFF35547F)),
 
                             RoundedCornerShape(3.dp)
 
@@ -7876,7 +7876,7 @@ private fun LayoutsSettingsTab(
 
                             text = layoutName,
 
-                            color = if (isSelected) Color(0xFF55FF55) else Color.White,
+                            color = if (isSelected) Color(0xFF63C7FF) else Color.White,
 
                             fontFamily = MinecraftFontFamily,
 
@@ -7890,7 +7890,7 @@ private fun LayoutsSettingsTab(
 
                             text = "Author: $authorName • File: ${data.file.name}",
 
-                            color = Color(0xFF888888),
+                            color = Color(0xFF9FB7D6),
 
                             fontFamily = MinecraftFontFamily,
 
@@ -7912,7 +7912,7 @@ private fun LayoutsSettingsTab(
 
                         if (isSelected) {
 
-                            Text("ACTIVE", color = Color(0xFF55FF55), fontFamily = MinecraftFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text("ACTIVE", color = Color(0xFF63C7FF), fontFamily = MinecraftFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
 
                         }
 
@@ -7988,9 +7988,9 @@ private fun AboutSettingsTab() {
 
             .clip(RoundedCornerShape(3.dp))
 
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
             .padding(16.dp),
 
@@ -8032,7 +8032,7 @@ private fun AboutSettingsTab() {
 
             text = "v1.1.0 (Release)",
 
-            color = Color(0xFF55FF55),
+            color = Color(0xFF63C7FF),
 
             fontFamily = MinecraftFontFamily,
 
@@ -8048,7 +8048,7 @@ private fun AboutSettingsTab() {
 
             text = "Architecture: ${BuildKeys.BUILD_ARCH}",
 
-            color = Color(0xFF888888),
+            color = Color(0xFF9FB7D6),
 
             fontFamily = MinecraftFontFamily,
 
@@ -8068,9 +8068,9 @@ private fun AboutSettingsTab() {
 
                 .clip(RoundedCornerShape(3.dp))
 
-                .background(Color(0xFF161618))
+                .background(Color(0xFF101F38))
 
-                .border(BorderStroke(1.dp, Color(0xFF333336)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(3.dp))
 
                 .padding(12.dp)
 
@@ -8082,7 +8082,7 @@ private fun AboutSettingsTab() {
 
                     text = "GPLv3 FORK ATTRIBUTION",
 
-                    color = Color(0xFFFFAA00),
+                    color = Color(0xFF63C7FF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -8122,9 +8122,9 @@ private fun AboutSettingsTab() {
 
                 .clip(RoundedCornerShape(3.dp))
 
-                .background(Color(0xFF161618))
+                .background(Color(0xFF101F38))
 
-                .border(BorderStroke(1.dp, Color(0xFF223322)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF142746)), RoundedCornerShape(3.dp))
 
                 .padding(12.dp)
 
@@ -8136,7 +8136,7 @@ private fun AboutSettingsTab() {
 
                     text = "WHAT'S NEW IN v1.1.0",
 
-                    color = Color(0xFF55FF55),
+                    color = Color(0xFF63C7FF),
 
                     fontFamily = MinecraftFontFamily,
 
@@ -8204,9 +8204,9 @@ private fun AboutSettingsTab() {
 
                     ) {
 
-                        Text("•", color = Color(0xFF55FF55), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("•", color = Color(0xFF63C7FF), fontSize = 11.sp, fontWeight = FontWeight.Bold)
 
-                        Text(item, color = Color(0xFFCCCCCC), fontFamily = MinecraftFontFamily, fontSize = 10.sp, lineHeight = 13.5.sp)
+                        Text(item, color = Color(0xFFDCEBFF), fontFamily = MinecraftFontFamily, fontSize = 10.sp, lineHeight = 13.5.sp)
 
                     }
 
