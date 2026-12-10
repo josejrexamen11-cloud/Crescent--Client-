@@ -1,4 +1,4 @@
-name: Build Crescent Armor HUD Mod
+name: Build Crescent Client Fabric Mod
 
 on:
   workflow_dispatch:
@@ -31,5 +31,5 @@ jobs:
       - name: Upload mod jar
         uses: actions/upload-artifact@v7
         with:
-          name: Crescent-Armor-HUD-Fabric-1.21.11
-          path: ArmorHudMod/build/libs/crescent-armor-hud-*.jar
+          name: Crescent-Client-Mod-Fabric-1.21.11
+          path: ArmorHudMod/build/libs/crescent-client-mod-*.jar
