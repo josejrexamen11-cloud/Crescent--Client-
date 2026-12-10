@@ -315,7 +315,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
         "FPS" -> listOf("Show FPS label", "Compact display")
         "CPS" -> listOf("Show left-click count", "Show right-click count")
         "Keystrokes" -> listOf("Show mouse buttons", "Highlight pressed keys")
-        "FPS Boost" -> listOf("Reduce render resolution", "Use sustained performance mode")
+        "FPS Boost" -> listOf("Cull crowded distant entities", "Keep nearby entities visible")
         "Ping" -> listOf("Show milliseconds (ms)", "Compact display")
         else -> listOf("Enable module overlay")
     }
