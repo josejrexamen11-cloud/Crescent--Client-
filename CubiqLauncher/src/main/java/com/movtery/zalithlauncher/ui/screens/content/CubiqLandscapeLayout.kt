@@ -115,7 +115,7 @@ fun LandscapeLauncherLayout(
     }
     Column(Modifier.fillMaxSize().background(Color(0xFF080F1E))) {
         Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF0B1528)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column { Row(verticalAlignment = Alignment.CenterVertically) { Text("CRESCENT", color = Color(0xFF0000A8), fontFamily = MinecraftFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Black); Text(" CLIENT", color = Color.White, fontFamily = crescentTitleFont, fontSize = 18.sp, fontWeight = FontWeight.Black) }; Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
+            Column { Row(verticalAlignment = Alignment.CenterVertically) { Text("CRESCENT", color = Color(0xFF0000A8), fontFamily = MinecraftFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Black); Text(" CLIENT", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Black) }; Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
             Spacer(Modifier.weight(1f))
             Row(
                 Modifier
