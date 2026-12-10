@@ -34,9 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val accent = Color(0xFF6FA8FF)
-private val panel = Color(0xF0101B2B)
-private val muted = Color(0xFFA9BAD3)
+private val accent = Color(0xFF63C7FF)
+private val panel = Color(0xD9101825)
+private val muted = Color(0xFFAFC5D9)
 
 @Composable
 internal fun CrescentModMenu(
@@ -56,6 +56,19 @@ internal fun CrescentModMenu(
     }
     Box(Modifier.fillMaxSize()) {
         if (editHud && !menuOpen) {
+            Box(Modifier.fillMaxSize().border(1.dp, Color(0xAA55C8FF)))
+            Text(
+                "EDIT HUD  •  DRAG ELEMENTS TO MOVE",
+                color = Color.White,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
+                    .background(Color(0xCC0B1724), RoundedCornerShape(4.dp))
+                    .border(1.dp, accent, RoundedCornerShape(4.dp))
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            )
+        }
+        if (editHud && !menuOpen) {
             HudDraggable(
                 id = "center", alignment = Alignment.Center,
                 offset = hudOffsets["center"] ?: Offset.Zero,
@@ -67,17 +80,22 @@ internal fun CrescentModMenu(
                         contentDescription = "Crescent Client",
                         modifier = Modifier.size(76.dp)
                     )
-                    Text("CRESCENT CLIENT", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        "MODS", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                        modifier = Modifier
-                            .width(150.dp)
-                            .background(Color(0xB8202020), RoundedCornerShape(7.dp))
-                            .border(1.dp, accent, RoundedCornerShape(7.dp))
-                            .clickable { onOpenMods() }
-                            .padding(horizontal = 28.dp, vertical = 12.dp)
-                    )
+                    Text("CRESCENT CLIENT", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("HUD", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.background(Color(0xCC111D2B), RoundedCornerShape(5.dp))
+                                .border(1.dp, Color(0x8855C8FF), RoundedCornerShape(5.dp))
+                                .padding(horizontal = 13.dp, vertical = 11.dp))
+                        Text("MODS", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.width(130.dp).background(Color(0xCC111D2B), RoundedCornerShape(5.dp))
+                                .border(1.dp, accent, RoundedCornerShape(5.dp))
+                                .clickable { onOpenMods() }.padding(horizontal = 28.dp, vertical = 11.dp))
+                        Text("✦", color = Color.White, fontSize = 15.sp,
+                            modifier = Modifier.background(Color(0xCC111D2B), RoundedCornerShape(5.dp))
+                                .border(1.dp, Color(0x8855C8FF), RoundedCornerShape(5.dp))
+                                .padding(horizontal = 12.dp, vertical = 10.dp))
+                    }
                 }
             }
         }
@@ -111,15 +129,16 @@ internal fun CrescentModMenu(
                 editHud = editHud, onDrag = { moveHud("stats", it) }
             ) {
                 Column(
-                    Modifier.background(Color(0xB8202020), RoundedCornerShape(5.dp))
-                        .border(1.dp, if (editHud) accent else Color(0x66555555), RoundedCornerShape(5.dp))
+                    Modifier.background(Color(0xCC101820), RoundedCornerShape(4.dp))
+                        .border(1.dp, if (editHud) accent else Color(0x6655A9D8), RoundedCornerShape(4.dp))
                         .padding(horizontal = 9.dp, vertical = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalAlignment = Alignment.End
                 ) {
-                    if (fpsEnabled) Text("$fps FPS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    if (cpsEnabled) Text("$cps CPS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    if (boostEnabled) Text("FPS BOOST ON", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    if (pingEnabled) Text(if (pingMs >= 0) "$pingMs ms" else "PING --", color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    if (fpsEnabled) HudStatLine("FPS", fps.toString())
+                    if (pingEnabled) HudStatLine("Ping", if (pingMs >= 0) "$pingMs ms" else "--")
+                    if (cpsEnabled) HudStatLine("CPS", cps.toString())
+                    if (boostEnabled) Text("BOOST ON", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -254,6 +273,14 @@ internal fun CrescentModMenu(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HudStatLine(label: String, value: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = Color(0xFFB7C9D9), fontSize = 11.sp)
+        Text(value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
     }
 }
 
