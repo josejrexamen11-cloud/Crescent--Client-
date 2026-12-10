@@ -104,6 +104,16 @@ fun LandscapeLauncherLayout(
     onLaunchGame: (Version?) -> Unit, onOpenLink: (String) -> Unit, onOpenSettings: () -> Unit
 ) {
     val context = LocalContext.current
+    val crescentTitleFont = remember(context) {
+        runCatching {
+            val encodedFont = context.assets.open("font/crescent_minecraftten.ttf.b64")
+                .bufferedReader().use { it.readText() }
+            val fontBytes = Base64.decode(encodedFont, Base64.DEFAULT)
+            val fontFile = File(context.cacheDir, "crescent-minecraftten.ttf")
+            fontFile.writeBytes(fontBytes)
+            FontFamily(Typeface.createFromFile(fontFile))
+        }.getOrDefault(FontFamily.Monospace)
+    }
     var showVersionMenu by remember { mutableStateOf(false) }
     var showAccountMenu by remember { mutableStateOf(false) }
     val activeIndex = when {
@@ -116,7 +126,7 @@ fun LandscapeLauncherLayout(
     }
     Column(Modifier.fillMaxSize().background(Color(0xFF080F1E))) {
         Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF0B1528)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column { Row(verticalAlignment = Alignment.CenterVertically) { Text("CRESCENT", color = Color(0xFF315A8A), fontSize = 18.sp, fontWeight = FontWeight.Black); Text(" CLIENT", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black) }; Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
+            Column { Row(verticalAlignment = Alignment.CenterVertically) { Text("CRESCENT", color = Color(0xFF0000A8), fontFamily = crescentTitleFont, fontSize = 18.sp, fontWeight = FontWeight.Black); Text(" CLIENT", color = Color.White, fontFamily = crescentTitleFont, fontSize = 18.sp, fontWeight = FontWeight.Black) }; Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
             Spacer(Modifier.weight(1f))
             Row(
                 Modifier
