@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "crescent_armor_hud",
   "version": "${version}",
-  "name": "Crescent Armor HUD",
-  "description": "Displays the player's equipped armor and remaining durability in the Crescent style.",
+  "name": "Crescent Client - HUD and Freelook",
+  "description": "Crescent HUD, live multiplayer ping and independent freelook camera for Minecraft 1.21.11.",
   "authors": ["Crescent Client"],
   "contact": {
     "homepage": "https://github.com/josejrexamen11-cloud/Crescent--Client-",
@@ -13,9 +13,13 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.crescent.client.armorhud.CrescentArmorHudClient"
+      "com.crescent.client.armorhud.CrescentArmorHudClient",
+      "com.crescent.client.armorhud.CrescentClientFeatures"
     ]
   },
+  "mixins": [
+    "crescent_armor_hud.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",
