@@ -97,7 +97,7 @@ fun MinecraftNewsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF141414))
+            .background(Color(0xFF080F1E))
     ) {
         Column(
             modifier = Modifier
@@ -117,9 +117,9 @@ fun MinecraftNewsScreen(
                     modifier = Modifier
                         .height(34.dp)
                         .clip(RoundedCornerShape(3.dp))
-                        .background(if (selectedTab == 0) Color(0xFF2E6930) else Color(0xFF222428))
+                        .background(if (selectedTab == 0) Color(0xFF1B3152) else Color(0xFF101F38))
                         .border(
-                            BorderStroke(1.dp, if (selectedTab == 0) Color(0xFF55FF55) else Color(0xFF3A3A3E)),
+                            BorderStroke(1.dp, if (selectedTab == 0) Color(0xFF63C7FF) else Color(0xFF35547F)),
                             RoundedCornerShape(3.dp)
                         )
                         .clickable {
@@ -131,7 +131,7 @@ fun MinecraftNewsScreen(
                 ) {
                     Text(
                         text = "MINECRAFT NEWS",
-                        color = if (selectedTab == 0) Color.White else Color(0xFFAAAAAA),
+                        color = if (selectedTab == 0) Color.White else Color(0xFFB8CBE6),
                         fontFamily = MinecraftFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp
@@ -143,9 +143,9 @@ fun MinecraftNewsScreen(
                     modifier = Modifier
                         .height(34.dp)
                         .clip(RoundedCornerShape(3.dp))
-                        .background(if (selectedTab == 1) Color(0xFF1D4ED8) else Color(0xFF222428))
+                        .background(if (selectedTab == 1) Color(0xFF1D4ED8) else Color(0xFF101F38))
                         .border(
-                            BorderStroke(1.dp, if (selectedTab == 1) Color(0xFF60A5FA) else Color(0xFF3A3A3E)),
+                            BorderStroke(1.dp, if (selectedTab == 1) Color(0xFF60A5FA) else Color(0xFF35547F)),
                             RoundedCornerShape(3.dp)
                         )
                         .clickable {
@@ -161,7 +161,7 @@ fun MinecraftNewsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = "CUBIQ NEWS & UPDATES",
-                            color = if (selectedTab == 1) Color.White else Color(0xFFAAAAAA),
+                            color = if (selectedTab == 1) Color.White else Color(0xFFB8CBE6),
                             fontFamily = MinecraftFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp
@@ -172,7 +172,7 @@ fun MinecraftNewsScreen(
                                 modifier = Modifier
                                     .size(8.dp)
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFF55FF55))
+                                    .background(Color(0xFF63C7FF))
                             )
                         }
                     }
@@ -234,7 +234,7 @@ fun MinecraftNewsScreen(
                         ) {
                             Text(
                                 text = if (isGitHubLoading) "Fetching announcements from GitHub..." else "No announcements found. Check back later!",
-                                color = Color(0xFF888888),
+                                color = Color(0xFF9FB7D6),
                                 fontFamily = MinecraftFontFamily,
                                 fontSize = 12.sp
                             )
@@ -285,8 +285,8 @@ private fun NewsArticleCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(4.dp))
-            .background(Color(0xFF1E1E20))
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
+            .background(Color(0xFF101F38))
+            .border(BorderStroke(1.dp, Color(0xFF35547F)), RoundedCornerShape(4.dp))
             .clickable(onClick = onClick)
     ) {
         val aspect = if (isLandscape) 16f / 8.5f else 16f / 9f
@@ -317,13 +317,13 @@ private fun NewsArticleCard(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(2.dp))
-                    .background(Color(0xFF283824))
-                    .border(BorderStroke(1.dp, Color(0xFF3C8527)), RoundedCornerShape(2.dp))
+                    .background(Color(0xFF142746))
+                    .border(BorderStroke(1.dp, Color(0xFF4D83C6)), RoundedCornerShape(2.dp))
                     .padding(horizontal = 8.dp, vertical = 3.dp)
             ) {
                 Text(
                     text = news.category.uppercase(),
-                    color = Color(0xFF55FF55),
+                    color = Color(0xFF63C7FF),
                     fontFamily = MinecraftFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 9.5.sp
@@ -369,7 +369,7 @@ private fun CubiqReleaseCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(4.dp))
-            .background(Color(0xFF1E1E20))
+            .background(Color(0xFF101F38))
             .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
             .padding(14.dp)
     ) {
@@ -398,7 +398,7 @@ private fun CubiqReleaseCard(
             if (release.publishedAt.isNotBlank()) {
                 Text(
                     text = release.publishedAt,
-                    color = Color(0xFF888888),
+                    color = Color(0xFF9FB7D6),
                     fontFamily = MinecraftFontFamily,
                     fontSize = 10.sp
                 )
