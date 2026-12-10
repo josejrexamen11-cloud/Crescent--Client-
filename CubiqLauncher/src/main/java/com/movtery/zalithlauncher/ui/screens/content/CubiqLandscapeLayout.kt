@@ -96,21 +96,14 @@ import java.io.File
  */
 @Composable
 fun LandscapeLauncherLayout(
-    account: Account?,
-    accountsList: List<Account>,
-    currentVersion: Version?,
-    allVersions: List<Version>,
-    isRefreshingVersions: Boolean,
-    selectedBottomNav: Int,
-    activeTab: Int,
-    onSelectTab: (bottomNav: Int, tab: Int) -> Unit,
-    handlePlayClick: () -> Unit,
-    handlePlayVersion: (Version) -> Unit,
-    backStackViewModel: ScreenBackStackViewModel,
-    navigateToVersions: (Version) -> Unit,
-    onLaunchGame: (Version?) -> Unit,
-    onOpenLink: (String) -> Unit
+    account: Account?, accountsList: List<Account>, currentVersion: Version?,
+    allVersions: List<Version>, isRefreshingVersions: Boolean, selectedBottomNav: Int,
+    activeTab: Int, onSelectTab: (bottomNav: Int, tab: Int) -> Unit,
+    handlePlayClick: () -> Unit, handlePlayVersion: (Version) -> Unit,
+    backStackViewModel: ScreenBackStackViewModel, navigateToVersions: (Version) -> Unit,
+    onLaunchGame: (Version?) -> Unit, onOpenLink: (String) -> Unit
 ) {
+    val context = LocalContext.current
     var showVersionMenu by remember { mutableStateOf(false) }
     var showAccountMenu by remember { mutableStateOf(false) }
     val activeIndex = when {
@@ -121,137 +114,62 @@ fun LandscapeLauncherLayout(
         selectedBottomNav == 1 && activeTab == 1 -> 2
         else -> 0
     }
-
-    Column(Modifier.fillMaxSize().background(Color(0xFF080A0D))) {
-        Row(
-            Modifier.fillMaxWidth().height(60.dp).background(Color(0xFF101216))
-                .border(BorderStroke(1.dp, Color(0xFF3A3214))).padding(horizontal = 18.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column {
-                Text("CRESCENT CLIENT", color = Color(0xFFFFD52A), fontSize = 18.sp, fontWeight = FontWeight.Black)
-                Text("MINECRAFT JAVA EDITION", color = Color(0xFFB8B5A8), fontSize = 9.sp)
-            }
+    Column(Modifier.fillMaxSize().background(Color(0xFF080F1E))) {
+        Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF0B1528)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column { Text("CRESCENT CLIENT", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black); Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
             Spacer(Modifier.weight(1f))
-            Box(Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF1A1B1D))
-                .border(1.dp, Color(0xFF66551A), RoundedCornerShape(5.dp)).padding(horizontal = 12.dp, vertical = 9.dp)) {
-                Text("▣  ${allVersions.size} INSTANCES", color = Color(0xFFFFE58A), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-            }
+            Text("▣  ${allVersions.size} INSTANCES", color = Color(0xFFDCE8F8), fontSize = 10.sp, modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF142746)).border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp)).padding(12.dp))
             Spacer(Modifier.width(9.dp))
             Box {
-                Row(
-                    Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF1A1B1D))
-                        .border(1.dp, Color(0xFF66551A), RoundedCornerShape(5.dp))
-                        .clickable { showAccountMenu = true }.padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (account != null) PlayerFace(account = account, avatarSize = 27.dp)
-                    else Text("◧", color = Color(0xFFFFD52A), fontSize = 22.sp)
-                    Spacer(Modifier.width(8.dp))
-                    Text(account?.username ?: "NO ACCOUNT", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("  ▾", color = Color(0xFFFFD52A), fontSize = 12.sp)
+                Row(Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF142746)).border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp)).clickable { showAccountMenu = true }.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (account != null) PlayerFace(account = account, avatarSize = 27.dp) else Text("◧", color = Color.White, fontSize = 22.sp)
+                    Spacer(Modifier.width(9.dp)); Text(account?.username ?: "NO ACCOUNT", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold); Text("  ▾", color = Color(0xFFB7C8E0), fontSize = 12.sp)
                 }
-                DropdownMenu(expanded = showAccountMenu, onDismissRequest = { showAccountMenu = false }) {
-                    accountsList.forEach { item ->
-                        DropdownMenuItem(text = { Text(item.username) }, onClick = {
-                            AccountsManager.setCurrentAccount(item)
-                            showAccountMenu = false
-                        })
-                    }
-                }
+                DropdownMenu(expanded = showAccountMenu, onDismissRequest = { showAccountMenu = false }) { accountsList.forEach { item -> DropdownMenuItem(text = { Text(item.username) }, onClick = { AccountsManager.setCurrentAccount(item); showAccountMenu = false }) } }
             }
-            Spacer(Modifier.width(14.dp))
-            Text("●", color = Color(0xFFFFD52A), fontSize = 18.sp)
+            Spacer(Modifier.width(12.dp)); Text("●", color = Color(0xFF91A9CC), fontSize = 19.sp); Spacer(Modifier.width(14.dp)); Text("—   □   ✕", color = Color(0xFFB8C7DD), fontSize = 16.sp)
         }
-
         Row(Modifier.weight(1f).fillMaxWidth()) {
-            Box(Modifier.weight(0.70f).fillMaxHeight().background(Color(0xFF090B0F))) {
+            Box(Modifier.weight(0.70f).fillMaxHeight().background(Color(0xFF080F1E))) {
                 when (activeIndex) {
-                    0 -> LandscapePlayScreen(
-                        currentVersion, allVersions, account, isRefreshingVersions,
-                        showVersionMenu, { showVersionMenu = it }, handlePlayClick,
-                        { onSelectTab(1, 0) }, onSelectTab
-                    )
-                    1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) {
-                        onSelectTab(1, -1)
-                    }
+                    0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
+                    1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
                     2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
-                    3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) {
-                        onSelectTab(1, -1)
-                    }
+                    3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) { onSelectTab(1, -1) }
                     4 -> MinecraftProfileScreen(account, backStackViewModel) { onSelectTab(1, -1) }
-                    else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(
-                        onOpenLink = onOpenLink,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
+                    else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(onOpenLink = onOpenLink, onBackClick = { onSelectTab(1, -1) })
                 }
             }
-            Column(
-                Modifier.weight(0.30f).fillMaxHeight().background(Color(0xFF0B0D10))
-                    .border(BorderStroke(1.dp, Color(0xFF393116))).padding(14.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("▤", color = Color(0xFFFFD52A), fontSize = 18.sp)
-                    Spacer(Modifier.width(9.dp))
-                    Text("NEWS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Black)
-                }
-                Spacer(Modifier.height(12.dp))
-                Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF51451C)))
-                Spacer(Modifier.height(28.dp))
-                Text("▤", color = Color(0xFF76652B), fontSize = 26.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
-                Spacer(Modifier.height(14.dp))
-                Text("NO NEWS AVAILABLE AT THE MOMENT.", color = Color(0xFFB5B09D), fontSize = 9.sp,
-                    modifier = Modifier.align(Alignment.CenterHorizontally))
+            Column(Modifier.weight(0.30f).fillMaxHeight().background(Color(0xFF080F1E)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(14.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("▤", color = Color(0xFFDCE8F8), fontSize = 18.sp); Spacer(Modifier.width(9.dp)); Text("NEWS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Black) }
+                Spacer(Modifier.height(12.dp)); Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF263E63))); Spacer(Modifier.height(28.dp))
+                Text("▤", color = Color(0xFF617FA8), fontSize = 26.sp, modifier = Modifier.align(Alignment.CenterHorizontally)); Spacer(Modifier.height(14.dp))
+                Text("NO NEWS AVAILABLE AT THE MOMENT.", color = Color(0xFFA3B5D0), fontSize = 9.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
         }
-
-        // Bottom navigation dock: yellow active state on a black surface.
-        Row(
-            Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF101216))
-                .border(BorderStroke(1.dp, Color(0xFF51451C))).padding(horizontal = 12.dp, vertical = 5.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            BottomNavItem("▶", "PLAY", activeIndex == 0) { onSelectTab(1, -1) }
-            BottomNavItem("▦", "INSTANCES", activeIndex == 1 || activeIndex == 3) { onSelectTab(1, 0) }
-            BottomNavItem("☻", "SKINS", activeIndex == 2) { onSelectTab(1, 1) }
-            BottomNavItem("▣", "PROFILE", activeIndex == 4) { onSelectTab(3, -1) }
-            BottomNavItem("▤", "NEWS", activeIndex == 5) { onSelectTab(0, -1) }
-            BottomNavItem("⚙", "SETTINGS", false) {
-                onSelectTab(1, -1)
-            }
+        Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF101F38)).border(BorderStroke(1.dp, Color(0xFF35547F))).padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+            BottomNavItem("▶", "PLAY", activeIndex == 0, Modifier.weight(1f)) { onSelectTab(1, -1) }
+            BottomNavItem("▦", "INSTANCES", activeIndex == 1, Modifier.weight(1f)) { onSelectTab(1, 0) }
+            BottomNavItem("♟", "SKINS", activeIndex == 2, Modifier.weight(1f)) { onSelectTab(1, 1) }
+            BottomNavItem("▤", "MODS", activeIndex == 3, Modifier.weight(1f)) { onSelectTab(2, -1) }
+            BottomNavItem("▣", "PROFILE", activeIndex == 4, Modifier.weight(1f)) { onSelectTab(3, -1) }
+            BottomNavItem("☷", "NEWS", activeIndex == 5, Modifier.weight(1f)) { onSelectTab(0, -1) }
+            BottomNavItem("⚙", "SETTINGS", false, Modifier.weight(1f)) { Toast.makeText(context, "Settings are available from the launcher settings screen.", Toast.LENGTH_SHORT).show() }
         }
     }
 }
 
 @Composable
-private fun BottomNavItem(icon: String, label: String, selected: Boolean, onClick: () -> Unit) {
+private fun BottomNavItem(icon: String, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(6.dp)
-    Column(
-        Modifier.weight(1f).fillMaxHeight().padding(horizontal = 3.dp).clip(shape)
-            .background(if (selected) Color(0xFF3A3010) else Color.Transparent)
-            .then(if (selected) Modifier.border(1.dp, Color(0xFFFFD52A), shape) else Modifier)
-            .clickable(onClick = onClick).padding(vertical = 3.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(icon, color = if (selected) Color(0xFFFFD52A) else Color(0xFFB8B5A8), fontSize = 18.sp)
-        Text(label, color = if (selected) Color(0xFFFFD52A) else Color(0xFFB8B5A8), fontSize = 8.sp, fontWeight = FontWeight.Bold)
+    Column(modifier.fillMaxHeight().padding(horizontal = 3.dp).clip(shape).background(if (selected) Color(0xFF244574) else Color.Transparent).then(if (selected) Modifier.border(1.dp, Color(0xFF5C8CCB), shape) else Modifier).clickable(onClick = onClick).padding(vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Text(icon, color = if (selected) Color.White else Color(0xFF9DB3D2), fontSize = 19.sp)
+        Text(label, color = if (selected) Color.White else Color(0xFF9DB3D2), fontSize = 8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
 @Composable
-private fun LandscapePlayScreen(
-    currentVersion: Version?,
-    allVersions: List<Version>,
-    account: Account?,
-    isRefreshingVersions: Boolean,
-    showVersionMenu: Boolean,
-    onShowVersionMenuChange: (Boolean) -> Unit,
-    onPlayClick: () -> Unit,
-    onManageInstallations: () -> Unit,
-    onSelectTab: (bottomNav: Int, tab: Int) -> Unit
-) {
+private fun LandscapePlayScreen(currentVersion: Version?, allVersions: List<Version>, account: Account?, isRefreshingVersions: Boolean, showVersionMenu: Boolean, onShowVersionMenuChange: (Boolean) -> Unit, onPlayClick: () -> Unit, onManageInstallations: () -> Unit, onSelectTab: (bottomNav: Int, tab: Int) -> Unit) {
     val wardrobeRefresh by AccountsManager.refreshWardrobe.collectAsStateWithLifecycle()
     val currentSkinFile = remember(account, wardrobeRefresh) { account?.getSkinFile()?.takeIf { it.exists() } }
     val currentCapeFile = remember(account, wardrobeRefresh) { account?.getCapeFile()?.takeIf { it.exists() } }
@@ -259,71 +177,25 @@ private fun LandscapePlayScreen(
     val latestReleaseVersion by MinecraftOfficialContentManager.latestReleaseVersion.collectAsStateWithLifecycle()
     val activeVer = currentVersion ?: allVersions.firstOrNull()
     val mcVer = activeVer?.getVersionInfo()?.minecraftVersion
-    val versionName = if (activeVer != null) {
-        if (mcVer != null) "${activeVer.getVersionName()} ($mcVer)" else activeVer.getVersionName()
-    } else latestReleaseVersion
-
-    Box(Modifier.fillMaxSize().background(Color(0xFF090B0F))) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.weight(0.12f))
-            Text(account?.username?.uppercase() ?: "CRESCENT CLIENT",
-                color = Color(0xFFFFD52A), fontSize = 23.sp, fontWeight = FontWeight.Black)
-            Spacer(Modifier.height(3.dp))
-            SkinPreview3D(
-                skinFile = currentSkinFile,
-                capeFile = currentCapeFile,
-                skinUrl = if (currentSkinFile == null && account != null) "https://minotar.net/skin/${account.username}" else null,
-                modelType = skinModel, azimuth = -25, pitch = 5,
-                interactionEnabled = true, refreshKey = wardrobeRefresh,
-                modifier = Modifier.weight(1f).fillMaxWidth(0.72f)
-            )
-            Spacer(Modifier.height(5.dp))
-            Row(
-                Modifier.fillMaxWidth(0.82f).height(54.dp).clip(RoundedCornerShape(5.dp))
-                    .background(Color(0xFF191A1C))
-                    .border(1.5.dp, Color(0xFFB18D16), RoundedCornerShape(5.dp)),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(Modifier.weight(1f).fillMaxHeight().clickable { onShowVersionMenuChange(true) }
-                    .padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) {
-                    Column {
-                        Text("LAUNCH VERSION", color = Color(0xFFD0C59D), fontSize = 9.sp)
-                        Text(versionName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                Box(Modifier.width(52.dp).fillMaxHeight()
-                    .border(BorderStroke(1.dp, Color(0xFFB18D16)))
-                    .clickable { onShowVersionMenuChange(true) }, contentAlignment = Alignment.Center) {
-                    Text("▾", color = Color(0xFFFFD52A), fontSize = 22.sp)
-                }
-            }
-            DropdownMenu(expanded = showVersionMenu, onDismissRequest = { onShowVersionMenuChange(false) },
-                modifier = Modifier.width(280.dp).background(Color(0xFF151515))) {
-                if (allVersions.isEmpty()) {
-                    DropdownMenuItem(text = { Text("Install a Minecraft version") },
-                        onClick = { onShowVersionMenuChange(false); onManageInstallations() })
-                } else {
-                    allVersions.forEach { ver ->
-                        DropdownMenuItem(
-                            text = { CommonVersionInfoLayout(Modifier.fillMaxWidth(), ver, iconSize = 22.dp) },
-                            onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }
-                        )
-                    }
-                }
-                DropdownMenuItem(text = { Text("+ Manage Installations") },
-                    onClick = { onShowVersionMenuChange(false); onManageInstallations() })
-            }
+    val versionName = if (activeVer != null) { if (mcVer != null) "${activeVer.getVersionName()} ($mcVer)" else activeVer.getVersionName() } else latestReleaseVersion
+    Box(Modifier.fillMaxSize().background(Color(0xFF0A1425))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Spacer(Modifier.weight(0.18f)); Text(account?.username?.uppercase() ?: "CRESCENT CLIENT", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Black); Spacer(Modifier.height(3.dp))
+            SkinPreview3D(skinFile = currentSkinFile, capeFile = currentCapeFile, skinUrl = if (currentSkinFile == null && account != null) "https://minotar.net/skin/${account.username}" else null, modelType = skinModel, azimuth = -25, pitch = 5, interactionEnabled = true, refreshKey = wardrobeRefresh, modifier = Modifier.weight(1f).fillMaxWidth(0.72f))
             Spacer(Modifier.height(6.dp))
-            MinecraftButton(onClick = onPlayClick, style = MinecraftButtonStyle.GREEN,
-                isLoading = isRefreshingVersions, text = "LAUNCH", fontSize = 18.sp,
-                modifier = Modifier.fillMaxWidth(0.82f).height(48.dp))
-            Spacer(Modifier.weight(0.06f))
+            Row(Modifier.fillMaxWidth(0.82f).height(58.dp).clip(RoundedCornerShape(5.dp)).background(Color(0xFF172B49)).border(1.5.dp, Color(0xFF456B9E), RoundedCornerShape(5.dp)), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).fillMaxHeight().clickable { onShowVersionMenuChange(true) }.padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) { Column { Text("LAUNCH VERSION", color = Color(0xFFAFC3E0), fontSize = 9.sp); Text(versionName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
+                Box(Modifier.width(54.dp).fillMaxHeight().border(BorderStroke(1.dp, Color(0xFF456B9E))).clickable { onShowVersionMenuChange(true) }, contentAlignment = Alignment.Center) { Text("▾", color = Color.White, fontSize = 22.sp) }
+            }
+            DropdownMenu(expanded = showVersionMenu, onDismissRequest = { onShowVersionMenuChange(false) }, modifier = Modifier.width(280.dp).background(Color(0xFF12213A))) {
+                if (allVersions.isEmpty()) DropdownMenuItem(text = { Text("Install a Minecraft version") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
+                else allVersions.forEach { ver -> DropdownMenuItem(text = { CommonVersionInfoLayout(Modifier.fillMaxWidth(), ver, iconSize = 22.dp) }, onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }) }
+                DropdownMenuItem(text = { Text("+ Manage Installations") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
+            }
+            Spacer(Modifier.height(7.dp)); MinecraftButton(onClick = onPlayClick, style = MinecraftButtonStyle.STONE, isLoading = isRefreshingVersions, text = "LAUNCH", fontSize = 18.sp, modifier = Modifier.fillMaxWidth(0.82f).height(52.dp)); Spacer(Modifier.weight(0.10f))
         }
     }
 }
-
 /**
  * Top right action buttons: Rotation lock toggle, FILES & MULTIPLAYER
  */
