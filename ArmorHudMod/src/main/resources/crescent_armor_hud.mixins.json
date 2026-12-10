@@ -5,7 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "CrescentCameraMixin",
-    "CrescentCameraMixin$CameraRotationMixin"
+    "CrescentCameraSetupMixin"
   ],
   "injectors": {
     "defaultRequire": 1
