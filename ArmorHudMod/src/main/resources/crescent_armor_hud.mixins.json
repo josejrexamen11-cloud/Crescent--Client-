@@ -6,7 +6,8 @@
   "client": [
     "CrescentCameraMixin",
     "CrescentCameraSetupMixin",
-    "CrescentTntMinecartRenderMixin"
+    "CrescentTntMinecartRenderMixin",
+    "CrescentFastSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1
