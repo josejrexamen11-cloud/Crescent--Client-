@@ -291,7 +291,13 @@ val lastCrashExitCode = remember { com.movtery.zalithlauncher.setting.AllSetting
                 backStackViewModel = backStackViewModel,
                 navigateToVersions = navigateToVersions,
                 onLaunchGame = onLaunchGame,
-                onOpenLink = onOpenLink
+                onOpenLink = onOpenLink,
+                onOpenSettings = {
+                    backStackViewModel.mainScreen.removeAndNavigateTo(
+                        removes = backStackViewModel.clearBeforeNavKeys,
+                        screenKey = backStackViewModel.settingsScreen
+                    )
+                }
             )
         } else {
             Box(
