@@ -28,7 +28,7 @@ import com.movtery.zalithlauncher.ui.components.influencedByBackgroundColor
 
 /** 应用整体背景的颜色 */
 @Composable
-fun backgroundColor(): Color = Color(0xFF141416)
+fun backgroundColor(): Color = Color(0xFF080F1E)
 @Composable
 fun onBackgroundColor(): Color = Color.White
 
@@ -43,7 +43,7 @@ fun onBackgroundColor(): Color = Color.White
 fun cardColor(
     influencedByBackground: Boolean = true
 ): Color = influencedByBackgroundColor(
-    color = Color(0xFF1E1E22),
+    color = Color(0xFF101F38),
     enabled = influencedByBackground
 )
 @Composable
@@ -54,7 +54,7 @@ fun onCardColor(): Color = Color.White
 @Composable
 fun cardTitleColor(
     alpha: Float = 0.5f
-): Color = Color(0xFF18181B).copy(alpha = alpha)
+): Color = Color(0xFF0B1728).copy(alpha = alpha)
 
 /**
  * 卡片上的Item的背景颜色
@@ -66,7 +66,7 @@ fun itemColor(
     isDark: Boolean = isLauncherInDarkTheme()
 ): Color {
     return influencedByBackgroundColor(
-        color = Color(0xFF26262B),
+        color = Color(0xFF142746),
         enabled = influencedByBackground
     )
 }
