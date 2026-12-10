@@ -82,6 +82,9 @@ import com.movtery.zalithlauncher.game.account.Account
 import com.movtery.zalithlauncher.game.input.AWTCharSender
 import com.movtery.zalithlauncher.game.input.CharacterSenderStrategy
 import com.movtery.zalithlauncher.game.input.LWJGLCharSender
+import com.movtery.zalithlauncher.game.version.multiplayer.pingServer
+import com.movtery.zalithlauncher.game.version.multiplayer.resolve
+import com.movtery.zalithlauncher.utils.network.ServerAddress
 import com.movtery.zalithlauncher.game.launch.GameLauncher
 import com.movtery.zalithlauncher.game.launch.GameService
 import com.movtery.zalithlauncher.game.launch.JvmLaunchInfo
@@ -363,6 +366,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     private var cpsModuleEnabled by mutableStateOf(false)
     private var keystrokesModuleEnabled by mutableStateOf(false)
     private var fpsBoostEnabled by mutableStateOf(false)
+    private var pingModuleEnabled by mutableStateOf(false)
+    private var displayedPingMs by mutableStateOf(-1L)
     private var previousResolutionRule: ResolutionRule? = null
     private var previousResolutionRatio: Int? = null
     private var previousSustainedPerformance: Boolean? = null
@@ -539,6 +544,31 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         if (!logFile.exists() && !logFile.createNewFile()) throw IOException("Failed to create a new log file")
         LoggerBridge.start(logFile.absolutePath)
 
+        // Ping the most recently connected multiplayer server while the module is enabled.
+        lifecycleScope.launch {
+            val connectPattern = Regex("Connecting to ([^,]+),\\s*(\\d+)")
+            while (true) {
+                delay(3000)
+                if (!pingModuleEnabled) {
+                    displayedPingMs = -1L
+                    continue
+                }
+                val target = runCatching {
+                    logFile.useLines { lines ->
+                        lines.toList().asReversed().firstNotNullOfOrNull { line ->
+                            connectPattern.find(line)?.let { match ->
+                                "${match.groupValues[1].trim()}:${match.groupValues[2]}"
+                            }
+                        }
+                    }
+                }.getOrNull()
+                displayedPingMs = if (target == null) -1L else runCatching {
+                    val address = ServerAddress.parse(target).resolve()
+                    pingServer(address, timeoutMillis = 2500L).pingMs
+                }.getOrDefault(-1L)
+            }
+        }
+
         //错误信息展示
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -653,6 +683,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                         onKeysChanged = { keystrokesModuleEnabled = it },
                         boostEnabled = fpsBoostEnabled,
                         onBoostChanged = { setFpsBoost(it) },
+                        pingEnabled = pingModuleEnabled,
+                        onPingChanged = { pingModuleEnabled = it },
+                        pingMs = displayedPingMs,
                         fps = displayedFps,
                         cps = displayedCps,
                         pressedKeys = pressedHudKeys
