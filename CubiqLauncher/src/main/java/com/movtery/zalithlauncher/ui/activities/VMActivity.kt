@@ -368,47 +368,33 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     private var fpsBoostEnabled by mutableStateOf(false)
     private var pingModuleEnabled by mutableStateOf(false)
     private var displayedPingMs by mutableStateOf(-1L)
-    private var previousResolutionRule: ResolutionRule? = null
-    private var previousResolutionRatio: Int? = null
     private var previousSustainedPerformance: Boolean? = null
 
     /**
-     * Reduces the live game render resolution and enables Android sustained
-     * performance mode. Original user settings are restored when disabled.
+     * Enables Android's sustained-performance hint only.
+     * Never changes Minecraft's render resolution, resolution rule, or scale.
      */
     private fun setFpsBoost(enabled: Boolean, refreshSurface: Boolean = true) {
         if (enabled == fpsBoostEnabled) return
 
         if (enabled) {
-            previousResolutionRule = AllSettings.resolutionRule.getValue()
-            previousResolutionRatio = AllSettings.resolutionRatio.getValue()
             previousSustainedPerformance = AllSettings.sustainedPerformance.getValue()
-
-            AllSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
-            AllSettings.resolutionRatio.save(minOf(previousResolutionRatio ?: 100, 60))
             AllSettings.sustainedPerformance.save(true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 runCatching { window.setSustainedPerformanceMode(true) }
             }
         } else {
-            previousResolutionRule?.let { AllSettings.resolutionRule.save(it) }
-            previousResolutionRatio?.let { AllSettings.resolutionRatio.save(it) }
-            previousSustainedPerformance?.let { value ->
-                AllSettings.sustainedPerformance.save(value)
+            previousSustainedPerformance?.let { previous ->
+                AllSettings.sustainedPerformance.save(previous)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    runCatching { window.setSustainedPerformanceMode(value) }
+                    runCatching { window.setSustainedPerformanceMode(previous) }
                 }
             }
-            previousResolutionRule = null
-            previousResolutionRatio = null
             previousSustainedPerformance = null
         }
 
+        // Intentionally do not refresh the game surface: its dimensions stay unchanged.
         fpsBoostEnabled = enabled
-        val currentSize = vmViewModel.screenSize
-        if (refreshSurface && currentSize != IntSize.Zero) {
-            runCatching { refreshWindowSize(currentSize) }
-        }
     }
     private var displayedFps by mutableStateOf(0)
     private var displayedCps by mutableStateOf(0)
