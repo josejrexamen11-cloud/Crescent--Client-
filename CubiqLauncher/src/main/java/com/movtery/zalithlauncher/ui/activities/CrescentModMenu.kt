@@ -341,7 +341,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
                             )
                         }
                     }
-                    Text("These preferences are currently menu-only; gameplay behavior is not wired yet.",
+                    Text(if (m.name == "Freelook") "Keybind is a menu setting only; camera activation is not connected yet." else "These preferences are currently menu-only; gameplay behavior is not wired yet.",
                         color = muted, fontSize = 10.sp)
                 }
             },
