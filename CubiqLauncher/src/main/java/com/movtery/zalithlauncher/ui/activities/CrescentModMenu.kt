@@ -42,6 +42,7 @@ internal fun CrescentModMenu(
     cpsEnabled: Boolean, onCpsChanged: (Boolean) -> Unit,
     keysEnabled: Boolean, onKeysChanged: (Boolean) -> Unit,
     boostEnabled: Boolean, onBoostChanged: (Boolean) -> Unit,
+    pingEnabled: Boolean, onPingChanged: (Boolean) -> Unit, pingMs: Long,
     fps: Int, cps: Int, pressedKeys: Set<String>
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
@@ -100,7 +101,7 @@ internal fun CrescentModMenu(
                 }
             }
         }
-        if (fpsEnabled || cpsEnabled || boostEnabled) {
+        if (fpsEnabled || cpsEnabled || boostEnabled || pingEnabled) {
             HudDraggable(
                 id = "stats", alignment = Alignment.BottomEnd,
                 offset = hudOffsets["stats"] ?: Offset.Zero,
@@ -115,6 +116,7 @@ internal fun CrescentModMenu(
                     if (fpsEnabled) Text("$fps FPS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     if (cpsEnabled) Text("$cps CPS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     if (boostEnabled) Text("FPS BOOST ON", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    if (pingEnabled) Text(if (pingMs >= 0) "$pingMs ms" else "PING --", color = accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -200,7 +202,8 @@ internal fun CrescentModMenu(
                                         ModuleCardData("FPS", "◔", "HUD", fpsEnabled, "Live frame rate", onFpsChanged),
                                         ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Mouse clicks per second", onCpsChanged),
                                         ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse inputs", onKeysChanged),
-                                        ModuleCardData("FPS Boost", "⚡", "MECHANIC", boostEnabled, "Lower render load + sustained mode", onBoostChanged)
+                                        ModuleCardData("FPS Boost", "⚡", "MECHANIC", boostEnabled, "Lower render load + sustained mode", onBoostChanged),
+                                        ModuleCardData("Ping", "⌁", "HUD", pingEnabled, "Live server latency in milliseconds", onPingChanged)
                                     ).filter { it.name.contains(searchText, ignoreCase = true) }
                                     androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
                                         columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(3),
