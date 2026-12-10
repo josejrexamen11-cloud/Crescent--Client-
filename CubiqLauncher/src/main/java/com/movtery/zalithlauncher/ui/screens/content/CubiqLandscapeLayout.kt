@@ -130,7 +130,7 @@ fun LandscapeLauncherLayout(
             Spacer(Modifier.width(12.dp)); Text("●", color = Color(0xFF91A9CC), fontSize = 19.sp); Spacer(Modifier.width(14.dp)); Text("—   □   ✕", color = Color(0xFFB8C7DD), fontSize = 16.sp)
         }
         Row(Modifier.weight(1f).fillMaxWidth()) {
-            Box(Modifier.weight(0.70f).fillMaxHeight().background(Color(0xFF080F1E))) {
+            Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF080F1E))) {
                 when (activeIndex) {
                     0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
                     1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
