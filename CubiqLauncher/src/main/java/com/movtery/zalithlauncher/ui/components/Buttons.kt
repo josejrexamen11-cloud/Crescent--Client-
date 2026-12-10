@@ -87,11 +87,11 @@ fun ScalingActionButton(
     enabled: Boolean = true,
     shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
     colors: ButtonColors = ButtonDefaults.buttonColors(
-        containerColor = Color(0xFFFFD600),
-        contentColor = Color(0xFF111111)
+        containerColor = Color(0xFF3B82F6),
+        contentColor = Color(0xFFFFFFFF)
     ),
     elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
-    border: BorderStroke? = BorderStroke(1.dp, Color(0xFF806B00)),
+    border: BorderStroke? = BorderStroke(1.dp, Color(0xFF4D83C6)),
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
@@ -229,11 +229,11 @@ fun BaseIconTextButton(
         modifier = modifier
             .clip(shape = shape)
             .border(
-                BorderStroke(1.dp, if (isPressed) Color(0xFF202024) else Color(0xFF424248)),
+                BorderStroke(1.dp, if (isPressed) Color(0xFF1A3152) else Color(0xFF35547F)),
                 shape
             )
             .background(
-                if (isPressed) Color(0xFF1E1E22) else Color(0xFF2C2C32)
+                if (isPressed) Color(0xFF142746) else Color(0xFF1B3152)
             )
             .combinedClickable(
                 enabled = enabled,
