@@ -113,17 +113,16 @@ fun LandscapeLauncherLayout(
 ) {
     val context = LocalContext.current
     var showVersionMenu by remember { mutableStateOf(false) }
-
-    // Landscape destinations: Play, Installations, Skins, Mods, Profile.
-    val activeLandscapeIndex = when {
-        selectedBottomNav == 2 -> 3 // Mods
-        selectedBottomNav == 3 -> 4 // Profile
-        selectedBottomNav == 1 && activeTab == 0 -> 1 // Installations
-        selectedBottomNav == 1 && activeTab == 1 -> 2 // Skins
-        else -> 0 // Play
+    var showAccountMenu by remember { mutableStateOf(false) }
+    val activeIndex = when {
+        selectedBottomNav == 2 -> 3
+        selectedBottomNav == 3 -> 4
+        selectedBottomNav == 0 -> 5
+        selectedBottomNav == 1 && activeTab == 0 -> 1
+        selectedBottomNav == 1 && activeTab == 1 -> 2
+        else -> 0
     }
-
-    val onOpenFiles: () -> Unit = {
+    val openFiles = {
         com.movtery.zalithlauncher.filemanager.FileManagerLauncher.launch(
             context = context,
             rootPath = PathManager.DIR_FILES_EXTERNAL.absolutePath,
@@ -131,153 +130,143 @@ fun LandscapeLauncherLayout(
             logsDir = PathManager.DIR_LAUNCHER_LOGS.absolutePath
         )
     }
-
-    val onOpenMultiplayer: () -> Unit = {
-        backStackViewModel.mainScreen.removeAndNavigateTo(
-            removes = backStackViewModel.clearBeforeNavKeys,
-            screenKey = NormalNavKey.Multiplayer
-        )
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF0F1012))
-    ) {
-        // Main screen content now uses the full width above the bottom navigation.
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
+    Row(Modifier.fillMaxSize().background(Color(0xFF070D18))) {
+        Column(
+            Modifier.width(72.dp).fillMaxHeight()
+                .background(Color(0xFF23477F))
+                .border(BorderStroke(1.dp, Color(0xFF426BA5))),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
-            when (activeLandscapeIndex) {
-                0 -> {
-                    LandscapePlayScreen(
-                        currentVersion = currentVersion,
-                        allVersions = allVersions,
-                        account = account,
-                        isRefreshingVersions = isRefreshingVersions,
-                        showVersionMenu = showVersionMenu,
-                        onShowVersionMenuChange = { showVersionMenu = it },
-                        onPlayClick = handlePlayClick,
-                        onManageInstallations = { onSelectTab(1, 0) },
-                        onOpenFiles = onOpenFiles,
-                        onOpenMultiplayer = onOpenMultiplayer,
-                        onSelectTab = onSelectTab
-                    )
-                }
-                1 -> {
-                    MinecraftInstallationsScreen(
-                        currentVersion = currentVersion,
-                        backStackViewModel = backStackViewModel,
-                        navigateToVersions = navigateToVersions,
-                        onLaunchGame = onLaunchGame,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
-                }
-                2 -> {
-                    MinecraftSkinsScreen(
-                        account = account,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
-                }
-                3 -> {
-                    MinecraftModsScreen(
-                        currentVersion = currentVersion,
-                        backStackViewModel = backStackViewModel,
-                        navigateToVersions = navigateToVersions,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
-                }
-                4 -> {
-                    MinecraftProfileScreen(
-                        account = account,
-                        backStackViewModel = backStackViewModel,
-                        onBackClick = { onSelectTab(1, -1) }
-                    )
-                }
+            Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.Center) {
+                Text("⚡", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Black)
             }
-
-            if (activeLandscapeIndex != 0) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    CompactBackgroundDownloadBar(
-                        onExpand = {
-                            InstallationDownloadManager.showDialog()
-                        }
-                    )
-                }
+            RailIcon("▶", activeIndex == 0, "Play") { onSelectTab(1, -1) }
+            RailIcon("▣", activeIndex == 4, "Profile") { onSelectTab(3, -1) }
+            RailIcon("▦", activeIndex == 1 || activeIndex == 3, "Installations") { onSelectTab(1, 0) }
+            RailIcon("☻", activeIndex == 2, "Skins") { onSelectTab(1, 1) }
+            RailIcon("▤", activeIndex == 5, "News") { onSelectTab(0, -1) }
+            Spacer(Modifier.weight(1f))
+            RailIcon("⚙", false, "Settings") {
+                Toast.makeText(context, "Settings are available from the main launcher menu.", Toast.LENGTH_SHORT).show()
             }
+            Spacer(Modifier.height(8.dp))
         }
 
-        // Horizontal bottom navigation replaces the former left sidebar.
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp)
-                .background(Color(0xFF141517))
-                .border(BorderStroke(1.dp, Color(0xFF232528)))
-                .padding(horizontal = 6.dp, vertical = 5.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            LandscapeBottomNavButton(
-                label = "Play",
-                iconRes = R.drawable.ic_mc_pc_versions,
-                isActive = activeLandscapeIndex == 0,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(1, -1) }
-            )
-            LandscapeBottomNavButton(
-                label = "Installations",
-                iconRes = R.drawable.block_crafting_table,
-                isActive = activeLandscapeIndex == 1,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(1, 0) }
-            )
-            LandscapeBottomNavButton(
-                label = "Skins",
-                iconRes = R.drawable.ic_mc_steve_head,
-                isActive = activeLandscapeIndex == 2,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(1, 1) }
-            )
-            LandscapeBottomNavButton(
-                label = "Mods",
-                iconRes = R.drawable.ic_mc_pc_mods,
-                isActive = activeLandscapeIndex == 3,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(2, -1) }
-            )
-            LandscapeBottomNavButton(
-                label = "Profile",
-                iconRes = R.drawable.ic_mc_pc_profile,
-                isActive = activeLandscapeIndex == 4,
-                modifier = Modifier.weight(1f),
-                onClick = { onSelectTab(3, -1) }
-            )
+        Column(Modifier.weight(1f).fillMaxHeight()) {
+            Row(
+                Modifier.fillMaxWidth().height(62.dp)
+                    .background(Color(0xFF0B1425))
+                    .border(BorderStroke(1.dp, Color(0xFF263B5B)))
+                    .padding(horizontal = 20.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("CRESCENT CLIENT", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black)
+                    Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A7C7), fontSize = 9.sp)
+                }
+                Spacer(Modifier.weight(1f))
+                Row(
+                    Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF172A48))
+                        .border(1.dp, Color(0xFF496A9B), RoundedCornerShape(5.dp))
+                        .padding(horizontal = 13.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("▣  ${allVersions.size} INSTANCES", color = Color(0xFFDCE8F8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.width(9.dp))
+                Box {
+                    Row(
+                        Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF172A48))
+                            .border(1.dp, Color(0xFF496A9B), RoundedCornerShape(5.dp))
+                            .clickable { showAccountMenu = true }
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (account != null) PlayerFace(account = account, avatarSize = 27.dp)
+                        else Text("◧", color = Color.White, fontSize = 22.sp)
+                        Spacer(Modifier.width(9.dp))
+                        Text(account?.username ?: "NO ACCOUNT", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("  ▾", color = Color(0xFFB7C8E0), fontSize = 12.sp)
+                    }
+                    DropdownMenu(expanded = showAccountMenu, onDismissRequest = { showAccountMenu = false }) {
+                        accountsList.forEach { item ->
+                            DropdownMenuItem(
+                                text = { Text(item.username) },
+                                onClick = {
+                                    AccountsManager.setCurrentAccount(item)
+                                    showAccountMenu = false
+                                }
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
+                Text("●", color = Color(0xFF91A7C7), fontSize = 19.sp)
+                Spacer(Modifier.width(14.dp))
+                Text("—   □   ✕", color = Color(0xFFB8C7DD), fontSize = 16.sp)
+            }
+
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                Box(Modifier.weight(0.70f).fillMaxHeight().background(Color(0xFF07101F))) {
+                    when (activeIndex) {
+                        0 -> LandscapePlayScreen(
+                            currentVersion, allVersions, account, isRefreshingVersions,
+                            showVersionMenu, { showVersionMenu = it }, handlePlayClick,
+                            { onSelectTab(1, 0) }, onSelectTab
+                        )
+                        1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) {
+                            onSelectTab(1, -1)
+                        }
+                        2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
+                        3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) {
+                            onSelectTab(1, -1)
+                        }
+                        4 -> MinecraftProfileScreen(account, backStackViewModel) { onSelectTab(1, -1) }
+                        else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(
+                            onOpenLink = onOpenLink,
+                            onBackClick = { onSelectTab(1, -1) }
+                        )
+                    }
+                }
+                Column(
+                    Modifier.weight(0.30f).fillMaxHeight()
+                        .background(Color(0xFF07101D))
+                        .border(BorderStroke(1.dp, Color(0xFF243B5D)))
+                        .padding(14.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("▤", color = Color(0xFFDCE8F8), fontSize = 18.sp)
+                        Spacer(Modifier.width(9.dp))
+                        Text("NEWS", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Black)
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF263B5B)))
+                    Spacer(Modifier.height(28.dp))
+                    Text("▤", color = Color(0xFF617895), fontSize = 26.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                    Spacer(Modifier.height(14.dp))
+                    Text("NO NEWS AVAILABLE AT THE MOMENT.", color = Color(0xFF9AAAC0), fontSize = 9.sp,
+                        modifier = Modifier.align(Alignment.CenterHorizontally))
+                }
+            }
         }
     }
 }
 
-/**
- * Landscape Play Screen matching Image 2 top-left:
- * - Full hero art banner
- * - Centered Minecraft Java Edition logo
- * - Top-right FILES & MULTIPLAYER buttons
- * - Floating bottom dock with Selected Version card & Green PLAY button
- */
-/**
- * Landscape Play Screen:
- * - Centered high-resolution Wilderness Bound hero art banner
- * - Centered Minecraft Java Edition logo
- * - Top-right Screen Rotation, FILES & MULTIPLAYER buttons
- * - Floating bottom dock with Selected Version card & textured Green PLAY button
- */
+@Composable
+private fun RailIcon(label: String, selected: Boolean, description: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(5.dp)
+    Box(
+        Modifier.padding(horizontal = 9.dp).fillMaxWidth().height(48.dp)
+            .clip(shape).background(if (selected) Color(0xFF315C9B) else Color.Transparent)
+            .then(if (selected) Modifier.border(1.dp, Color(0xFF78A7EF), shape) else Modifier)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(label, color = if (selected) Color.White else Color(0xFFC0D0E6), fontSize = 23.sp)
+    }
+}
+
 @Composable
 private fun LandscapePlayScreen(
     currentVersion: Version?,
@@ -288,256 +277,76 @@ private fun LandscapePlayScreen(
     onShowVersionMenuChange: (Boolean) -> Unit,
     onPlayClick: () -> Unit,
     onManageInstallations: () -> Unit,
-    onOpenFiles: () -> Unit,
-    onOpenMultiplayer: () -> Unit,
     onSelectTab: (bottomNav: Int, tab: Int) -> Unit
 ) {
-    val context = LocalContext.current
     val wardrobeRefresh by AccountsManager.refreshWardrobe.collectAsStateWithLifecycle()
-    val currentSkinFile = remember(account, wardrobeRefresh) {
-        account?.getSkinFile()?.takeIf { it.exists() }
-    }
-    val currentCapeFile = remember(account, wardrobeRefresh) {
-        account?.getCapeFile()?.takeIf { it.exists() }
-    }
+    val currentSkinFile = remember(account, wardrobeRefresh) { account?.getSkinFile()?.takeIf { it.exists() } }
+    val currentCapeFile = remember(account, wardrobeRefresh) { account?.getCapeFile()?.takeIf { it.exists() } }
     val skinModel = account?.skinModelType ?: SkinModelType.NONE
-    val crescentTitleFont = remember(context) {
-        runCatching {
-            val fontFile = File(context.cacheDir, "crescent_minecraftten.ttf")
-            if (!fontFile.exists()) {
-                val encoded = context.assets.open("font/crescent_minecraftten.ttf.b64")
-                    .bufferedReader().use { it.readText() }
-                val fontBytes = Base64.decode(encoded, Base64.DEFAULT)
-                fontFile.writeBytes(fontBytes)
-            }
-            FontFamily(Typeface.createFromFile(fontFile))
-        }.getOrDefault(MinecraftFontFamily)
-    }
+    val latestReleaseVersion by MinecraftOfficialContentManager.latestReleaseVersion.collectAsStateWithLifecycle()
+    val activeVer = currentVersion ?: allVersions.firstOrNull()
+    val mcVer = activeVer?.getVersionInfo()?.minecraftVersion
+    val versionName = if (activeVer != null) {
+        if (mcVer != null) "${activeVer.getVersionName()} ($mcVer)" else activeVer.getVersionName()
+    } else latestReleaseVersion
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF080808))
-    ) {
-        // Minimal Crescent identity screen: no Minecraft hero art or avatar overlay.
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color(0xFF080808),
-                        0.55f to Color(0xFF111111),
-                        1f to Color(0xFF080808)
-                    )
-                )
-        )
-        Text(
-            text = "Crescent Client",
-            modifier = Modifier
-                .align(Alignment.Center)
-                .padding(bottom = 84.dp),
-            color = Color(0xFFFFD600),
-            fontFamily = crescentTitleFont,
-            fontSize = 38.sp,
-            fontWeight = FontWeight.Bold
-        )
-
-        // Floating Bottom Dock
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 14.dp)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+    Box(Modifier.fillMaxSize().background(Color(0xFF07101F))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Spacer(Modifier.weight(0.18f))
+            Text(account?.username?.uppercase() ?: "CRESCENT CLIENT",
+                color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Black)
+            Spacer(Modifier.height(3.dp))
+            SkinPreview3D(
+                skinFile = currentSkinFile,
+                capeFile = currentCapeFile,
+                skinUrl = if (currentSkinFile == null && account != null) "https://minotar.net/skin/${account.username}" else null,
+                modelType = skinModel, azimuth = -25, pitch = 5,
+                interactionEnabled = true, refreshKey = wardrobeRefresh,
+                modifier = Modifier.weight(1f).fillMaxWidth(0.72f)
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(
+                Modifier.fillMaxWidth(0.82f).height(58.dp).clip(RoundedCornerShape(5.dp))
+                    .background(Color(0xFF1A2D4C))
+                    .border(1.5.dp, Color(0xFF5579B0), RoundedCornerShape(5.dp)),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Background Download Bar if downloading
-                CompactBackgroundDownloadBar(
-                    onExpand = {
-                        onSelectTab(1, 0)
-                        InstallationDownloadManager.showDialog()
+                Box(Modifier.weight(1f).fillMaxHeight().clickable { onShowVersionMenuChange(true) }
+                    .padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) {
+                    Column {
+                        Text("LAUNCH VERSION", color = Color(0xFFB6C9E4), fontSize = 9.sp)
+                        Text(versionName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                )
-
-                // Dock Container
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    // Left: Selected Version Card
-                    val latestReleaseVersion by MinecraftOfficialContentManager.latestReleaseVersion.collectAsStateWithLifecycle()
-                    val activeVer = currentVersion ?: allVersions.firstOrNull()
-                    val mcVer = activeVer?.getVersionInfo()?.minecraftVersion
-                    val verTitle = if (activeVer == null) "Latest Release" else "Selected Version"
-                    val verDisplay = if (mcVer != null && activeVer != null) {
-                        "${activeVer.getVersionName()} ($mcVer)"
-                    } else {
-                        activeVer?.getVersionName() ?: latestReleaseVersion
-                    }
-                    val verIconFile = activeVer?.let { com.movtery.zalithlauncher.game.version.installed.getVersionIconFile(it.getVersionPath()) }?.takeIf { it.exists() }
-
-                    Box {
-                        Row(
-                            modifier = Modifier
-                                .height(48.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF16181B))
-                                .border(BorderStroke(1.5.dp, Color(0xFF32353A)), RoundedCornerShape(6.dp))
-                            .clickable {
-                                com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                                onShowVersionMenuChange(true)
-                            }
-                            .padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        if (verIconFile != null) {
-                            coil3.compose.AsyncImage(
-                                model = verIconFile,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(RoundedCornerShape(4.dp)),
-                                contentScale = ContentScale.Fit
-                            )
-                        } else {
-                            Image(
-                                painter = painterResource(R.drawable.block_crafting_table),
-                                contentDescription = null,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
-
-                        Column {
-                            Text(
-                                text = verTitle,
-                                color = Color(0xFFAAAAAA),
-                                fontFamily = MinecraftFontFamily,
-                                fontSize = 10.sp
-                            )
-                            Text(
-                                text = verDisplay,
-                                color = Color.White,
-                                fontFamily = MinecraftFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow_drop_down_rounded),
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-
-                    // Version Dropdown
-                    DropdownMenu(
-                        expanded = showVersionMenu,
-                        onDismissRequest = { onShowVersionMenuChange(false) },
-                        modifier = Modifier
-                            .width(280.dp)
-                            .background(Color(0xFF1C1C1E))
-                            .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
-                    ) {
-                        if (allVersions.isEmpty()) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = "Latest Release ($latestReleaseVersion)",
-                                        color = Color.White,
-                                        fontFamily = MinecraftFontFamily,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                },
-                                onClick = {
-                                    onShowVersionMenuChange(false)
-                                    onManageInstallations()
-                                }
-                            )
-                        } else {
-                                allVersions.forEach { ver ->
-                                    DropdownMenuItem(
-                                        text = {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                CommonVersionInfoLayout(
-                                                    modifier = Modifier.weight(1f),
-                                                    version = ver,
-                                                    iconSize = 22.dp
-                                                )
-                                            }
-                                        },
-                                        onClick = {
-                                            VersionsManager.saveVersion(ver)
-                                            onShowVersionMenuChange(false)
-                                        }
-                                    )
-                                }
-                            }
-
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = "+ Manage Installations",
-                                        color = Color(0xFFFFD600),
-                                        fontFamily = MinecraftFontFamily,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                },
-                                onClick = {
-                                    onShowVersionMenuChange(false)
-                                    onManageInstallations()
-                                }
-                            )
-                        }
-                    }
-
-                    // Right: live 3D player skin preview directly above PLAY
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.width(220.dp)
-                    ) {
-                        SkinPreview3D(
-                            skinFile = currentSkinFile,
-                            capeFile = currentCapeFile,
-                            skinUrl = if (currentSkinFile == null && account != null) {
-                                "https://minotar.net/skin/${account.username}"
-                            } else null,
-                            modelType = skinModel,
-                            azimuth = -25,
-                            pitch = 5,
-                            interactionEnabled = true,
-                            refreshKey = wardrobeRefresh,
-                            modifier = Modifier
-                                .width(156.dp)
-                                .height(184.dp)
-                        )
-                        MinecraftButton(
-                            onClick = {
-                                com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                                onPlayClick()
-                            },
-                            style = MinecraftButtonStyle.GREEN,
-                            isLoading = isRefreshingVersions,
-                            text = "PLAY",
-                            fontSize = 18.sp,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
+                }
+                Box(Modifier.width(54.dp).fillMaxHeight()
+                    .border(BorderStroke(1.dp, Color(0xFF5579B0)))
+                    .clickable { onShowVersionMenuChange(true) }, contentAlignment = Alignment.Center) {
+                    Text("▾", color = Color.White, fontSize = 22.sp)
+                }
+            }
+            DropdownMenu(expanded = showVersionMenu, onDismissRequest = { onShowVersionMenuChange(false) },
+                modifier = Modifier.width(280.dp).background(Color(0xFF12213A))) {
+                if (allVersions.isEmpty()) {
+                    DropdownMenuItem(text = { Text("Install a Minecraft version") },
+                        onClick = { onShowVersionMenuChange(false); onManageInstallations() })
+                } else {
+                    allVersions.forEach { ver ->
+                        DropdownMenuItem(
+                            text = { CommonVersionInfoLayout(Modifier.fillMaxWidth(), ver, iconSize = 22.dp) },
+                            onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }
                         )
                     }
                 }
+                DropdownMenuItem(text = { Text("+ Manage Installations") },
+                    onClick = { onShowVersionMenuChange(false); onManageInstallations() })
             }
+            Spacer(Modifier.height(7.dp))
+            MinecraftButton(onClick = onPlayClick, style = MinecraftButtonStyle.GREEN,
+                isLoading = isRefreshingVersions, text = "LAUNCH", fontSize = 18.sp,
+                modifier = Modifier.fillMaxWidth(0.82f).height(52.dp))
+            Spacer(Modifier.weight(0.10f))
         }
     }
 }
