@@ -20,6 +20,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,6 +56,7 @@ internal fun CrescentModMenu(
     fun moveHud(id: String, delta: Offset) {
         hudOffsets[id] = (hudOffsets[id] ?: Offset.Zero) + delta
     }
+    CompositionLocalProvider(LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = FontFamily.Default)) {
     Box(Modifier.fillMaxSize()) {
         if (editHud && !menuOpen) {
             Box(Modifier.fillMaxSize().border(1.dp, Color(0xAA55C8FF)))
@@ -271,6 +274,7 @@ internal fun CrescentModMenu(
                 }
             }
         }
+    }
     }
 }
 
