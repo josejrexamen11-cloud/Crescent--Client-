@@ -367,6 +367,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     private var keystrokesModuleEnabled by mutableStateOf(false)
     private var fpsBoostEnabled by mutableStateOf(false)
     private var pingModuleEnabled by mutableStateOf(false)
+    private var clockModuleEnabled by mutableStateOf(false)
+    private var batteryModuleEnabled by mutableStateOf(false)
+    private var ramModuleEnabled by mutableStateOf(false)
     private var displayedPingMs by mutableStateOf(-1L)
     private var previousSustainedPerformance: Boolean? = null
 
@@ -672,6 +675,12 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                         pingEnabled = pingModuleEnabled,
                         onPingChanged = { pingModuleEnabled = it },
                         pingMs = displayedPingMs,
+                        clockEnabled = clockModuleEnabled,
+                        onClockChanged = { clockModuleEnabled = it },
+                        batteryEnabled = batteryModuleEnabled,
+                        onBatteryChanged = { batteryModuleEnabled = it },
+                        ramEnabled = ramModuleEnabled,
+                        onRamChanged = { ramModuleEnabled = it },
                         fps = displayedFps,
                         cps = displayedCps,
                         pressedKeys = pressedHudKeys
