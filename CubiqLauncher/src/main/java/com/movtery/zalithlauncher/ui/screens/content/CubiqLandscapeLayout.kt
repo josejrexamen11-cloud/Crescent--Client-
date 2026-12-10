@@ -330,7 +330,7 @@ private fun LandscapeNavButton(
 
         Text(
             text = label,
-            color = if (isActive) Color.White else Color(0xFFAAAAAA),
+            color = if (isActive) Color.White else Color(0xFFB8CBE6),
             fontFamily = MinecraftFontFamily,
             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
             fontSize = 13.sp
@@ -377,7 +377,7 @@ private fun LandscapeBottomNavButton(
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
-            color = if (isActive) Color.White else Color(0xFFAAAAAA),
+            color = if (isActive) Color.White else Color(0xFFB8CBE6),
             fontFamily = MinecraftFontFamily,
             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
             fontSize = 9.sp,
@@ -400,8 +400,8 @@ fun ForkWarningDialog(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .clip(RoundedCornerShape(4.dp))
-                .background(Color(0xFF1E1E20))
-                .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
+                .background(Color(0xFF101F38))
+                .border(BorderStroke(1.5.dp, Color(0xFF35547F)), RoundedCornerShape(4.dp))
                 .padding(18.dp)
         ) {
             Column(
@@ -438,7 +438,7 @@ fun ForkWarningDialog(
                         )
                         Text(
                             text = "GPLv3 Open Source Attribution",
-                            color = Color(0xFFAAAAAA),
+                            color = Color(0xFFB8CBE6),
                             fontFamily = MinecraftFontFamily,
                             fontSize = 10.sp
                         )
@@ -449,7 +449,7 @@ fun ForkWarningDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(1.dp)
-                        .background(Color(0xFF333333))
+                        .background(Color(0xFF29466D))
                 )
 
                 // Body content
@@ -466,8 +466,8 @@ fun ForkWarningDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(3.dp))
-                            .background(Color(0xFF161618))
-                            .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(3.dp))
+                            .background(Color(0xFF0B1728))
+                            .border(BorderStroke(1.dp, Color(0xFF142746)), RoundedCornerShape(3.dp))
                             .padding(10.dp)
                     ) {
                         Text(
@@ -481,7 +481,7 @@ fun ForkWarningDialog(
 
                     Text(
                         text = "All modifications and source code comply with GPLv3. For support or bug reports, please use the official Cubiq Launcher community.",
-                        color = Color(0xFF888888),
+                        color = Color(0xFF9FB7D6),
                         fontFamily = MinecraftFontFamily,
                         fontSize = 10.sp,
                         lineHeight = 14.sp
