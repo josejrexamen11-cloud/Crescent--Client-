@@ -189,7 +189,7 @@ private fun LandscapePlayScreen(currentVersion: Version?, allVersions: List<Vers
             }
             DropdownMenu(expanded = showVersionMenu, onDismissRequest = { onShowVersionMenuChange(false) }, modifier = Modifier.width(280.dp).background(Color(0xFF12213A))) {
                 if (allVersions.isEmpty()) DropdownMenuItem(text = { Text("Install a Minecraft version") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
-                else allVersions.forEach { ver -> DropdownMenuItem(text = { CommonVersionInfoLayout(Modifier.fillMaxWidth(), ver, iconSize = 22.dp) }, onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }) }
+                else allVersions.forEach { ver -> DropdownMenuItem(text = { CommonVersionInfoLayout(ver, Modifier.fillMaxWidth(), iconSize = 22.dp) }, onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }) }
                 DropdownMenuItem(text = { Text("+ Manage Installations") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
             }
             Spacer(Modifier.height(7.dp)); MinecraftButton(onClick = onPlayClick, style = MinecraftButtonStyle.STONE, isLoading = isRefreshingVersions, text = "LAUNCH", fontSize = 18.sp, modifier = Modifier.fillMaxWidth(0.82f).height(52.dp)); Spacer(Modifier.weight(0.10f))
