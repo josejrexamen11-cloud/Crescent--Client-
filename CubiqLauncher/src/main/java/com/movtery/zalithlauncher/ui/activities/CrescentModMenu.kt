@@ -35,6 +35,13 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import android.content.Context
+import android.os.BatteryManager
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 private val accent = Color(0xFF63C7FF)
 private val panel = Color(0xD9101825)
@@ -48,9 +55,28 @@ internal fun CrescentModMenu(
     keysEnabled: Boolean, onKeysChanged: (Boolean) -> Unit,
     boostEnabled: Boolean, onBoostChanged: (Boolean) -> Unit,
     pingEnabled: Boolean, onPingChanged: (Boolean) -> Unit, pingMs: Long,
+    clockEnabled: Boolean, onClockChanged: (Boolean) -> Unit,
+    batteryEnabled: Boolean, onBatteryChanged: (Boolean) -> Unit,
+    ramEnabled: Boolean, onRamChanged: (Boolean) -> Unit,
     fps: Int, cps: Int, pressedKeys: Set<String>
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
+    val context = LocalContext.current
+    var clockText by remember { mutableStateOf("--:--:--") }
+    var batteryPercent by remember { mutableIntStateOf(-1) }
+    var ramText by remember { mutableStateOf("-- / -- MB") }
+    LaunchedEffect(Unit) {
+        val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+        val runtime = Runtime.getRuntime()
+        while (true) {
+            clockText = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+            batteryPercent = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            val used = (runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L)
+            val max = runtime.maxMemory() / (1024L * 1024L)
+            ramText = used.toString() + " / " + max.toString() + " MB"
+            delay(1000)
+        }
+    }
     var filter by remember { mutableStateOf("ALL") }
     val hudOffsets = remember { mutableStateMapOf<String, Offset>() }
     fun moveHud(id: String, delta: Offset) {
@@ -125,7 +151,7 @@ internal fun CrescentModMenu(
                 }
             }
         }
-        if (fpsEnabled || cpsEnabled || boostEnabled || pingEnabled) {
+        if (fpsEnabled || cpsEnabled || boostEnabled || pingEnabled || clockEnabled || batteryEnabled || ramEnabled) {
             HudDraggable(
                 id = "stats", alignment = Alignment.BottomEnd,
                 offset = hudOffsets["stats"] ?: Offset.Zero,
@@ -138,6 +164,9 @@ internal fun CrescentModMenu(
                 ) {
                     if (fpsEnabled) HudStatLine("FPS", fps.toString())
                     if (pingEnabled) HudStatLine("Ping", if (pingMs >= 0) "$pingMs ms" else "--")
+                    if (clockEnabled) HudStatLine("Time", clockText)
+                    if (batteryEnabled) HudStatLine("Battery", if (batteryPercent in 0..100) "$batteryPercent%" else "--")
+                    if (ramEnabled) HudStatLine("RAM", ramText)
                     if (cpsEnabled) HudStatLine("CPS", cps.toString())
                     if (boostEnabled) Text("BOOST ON", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 }
@@ -228,7 +257,10 @@ internal fun CrescentModMenu(
                                         ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", onCpsChanged),
                                         ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", onKeysChanged),
                                         ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Performance mode", onBoostChanged),
-                                        ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged)
+                                        ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged),
+                                        ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", onClockChanged),
+                                        ModuleCardData("Battery", "▰", "HUD", batteryEnabled, "Device battery level", onBatteryChanged),
+                                        ModuleCardData("RAM", "▥", "HUD", ramEnabled, "Launcher memory usage", onRamChanged)
                                     ).filter { (filter == "ALL" || it.group == filter) && it.name.contains(searchText, ignoreCase = true) }
                                     Row(
                                         Modifier.fillMaxWidth().background(Color(0xFF0C1728)).padding(horizontal = 12.dp, vertical = 9.dp),
@@ -352,6 +384,9 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
         "Keystrokes" -> listOf("Show mouse buttons", "Highlight pressed keys")
         "FPS Boost" -> listOf("Cull crowded distant entities", "Keep nearby entities visible")
         "Ping" -> listOf("Show milliseconds (ms)", "Compact display")
+        "Clock" -> listOf("24-hour time", "Show seconds")
+        "Battery" -> listOf("Show percentage", "Compact display")
+        "RAM" -> listOf("Show used / maximum", "Show MB units")
         else -> listOf("Enable module overlay")
     }
     val optionValues = remember(m.name) {
