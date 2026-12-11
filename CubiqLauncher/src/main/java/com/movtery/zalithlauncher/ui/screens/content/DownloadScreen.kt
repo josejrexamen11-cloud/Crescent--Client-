@@ -325,7 +325,7 @@ private fun HorizontalTabMenu(
                     fontSize = 12.sp,
                     style = TextStyle(
                         shadow = Shadow(
-                            color = if (isSelected) Color(0xFF1B3152) else Color.Black,
+                            color = if (isSelected) Color(0xFF1B3152) else Color(0xFF080F1E),
                             offset = Offset(1.5f, 1.5f),
                             blurRadius = 0f
                         )
