@@ -101,7 +101,7 @@ internal fun CrescentModMenu(
         if (editHud && !menuOpen) {
             Box(Modifier.fillMaxSize().border(1.dp, Color(0xAA55C8FF)))
             Text(
-                "EDIT HUD  •  DRAG ELEMENTS TO MOVE",
+                "EDIT HUD  •  DRAG TO MOVE  •  − / + TO RESIZE",
                 color = Color.White,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
@@ -115,7 +115,10 @@ internal fun CrescentModMenu(
             HudDraggable(
                 id = "center", alignment = Alignment.Center,
                 offset = hudOffsets["center"] ?: Offset.Zero,
-                editHud = true, onDrag = { moveHud("center", it) }
+                scale = hudScales["center"] ?: 1f,
+                editHud = true,
+                onDrag = { moveHud("center", it) },
+                onResize = { resizeHud("center", it) }
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Image(
