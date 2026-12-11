@@ -105,7 +105,6 @@ fun LandscapeLauncherLayout(
     backStackViewModel: ScreenBackStackViewModel, navigateToVersions: (Version) -> Unit,
     onLaunchGame: (Version?) -> Unit, onOpenLink: (String) -> Unit, onOpenSettings: () -> Unit
 ) {
-    val context = LocalContext.current
     var showVersionMenu by remember { mutableStateOf(false) }
     var showAccountMenu by remember { mutableStateOf(false) }
     val activeIndex = when {
@@ -116,66 +115,110 @@ fun LandscapeLauncherLayout(
         selectedBottomNav == 1 && activeTab == 1 -> 2
         else -> 0
     }
-    Column(Modifier.fillMaxSize().background(Color(0xFF080F1E))) {
-        Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF0B1528)).border(BorderStroke(1.dp, Color(0xFF263E63))).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column { Row(verticalAlignment = Alignment.CenterVertically) { Text("CRESCENT", color = Color(0xFF0000A8), fontFamily = CrescentTitleFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Black); Text(" CLIENT", color = Color.White, fontFamily = CrescentTitleFontFamily, fontSize = 18.sp, fontWeight = FontWeight.Black) }; Text("MINECRAFT JAVA EDITION", color = Color(0xFF91A9CC), fontSize = 9.sp) }
+    Row(Modifier.fillMaxSize().background(Color(0xFF070E1B))) {
+        Column(
+            Modifier.width(204.dp).fillMaxHeight()
+                .background(Color(0xFF091326))
+                .border(BorderStroke(1.dp, Color(0xFF1D3556)))
+                .padding(horizontal = 12.dp, vertical = 12.dp)
+        ) {
+            Column(
+                Modifier.fillMaxWidth().padding(top = 7.dp, bottom = 17.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text("☾", color = Color(0xFF7DDCFF), fontSize = 43.sp, fontWeight = FontWeight.Light)
+                Text("CRESCENT", color = Color(0xFF83D9FF), fontFamily = CrescentTitleFontFamily, fontSize = 17.sp, fontWeight = FontWeight.Black)
+                Text("CLIENT", color = Color.White, fontFamily = CrescentTitleFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF203653)))
+            Spacer(Modifier.height(14.dp))
+            CrescentSidebarItem("⌂", "Home", activeIndex == 0) { onSelectTab(1, -1) }
+            CrescentSidebarItem("◇", "Versions", activeIndex == 1) { onSelectTab(1, 0) }
+            CrescentSidebarItem("⇩", "Download Hub", activeIndex == 3) { onSelectTab(2, -1) }
+            CrescentSidebarItem("♛", "Skins & Cosmetics", activeIndex == 2) { onSelectTab(1, 1) }
+            CrescentSidebarItem("⚙", "Settings", false, onOpenSettings)
             Spacer(Modifier.weight(1f))
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF203653)))
+            Spacer(Modifier.height(10.dp))
+            Box {
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF101F37))
+                        .clickable { showAccountMenu = true }
+                        .padding(7.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (account != null) PlayerFace(account = account, avatarSize = 38.dp)
+                    else Text("◧", color = Color.White, fontSize = 27.sp)
+                    Spacer(Modifier.width(8.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(account?.username ?: "No account", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(if (account != null) "● Online" else "Not signed in", color = Color(0xFF80CFFF), fontSize = 9.sp)
+                    }
+                    Text("↗", color = Color(0xFFAFC7E5), fontSize = 17.sp)
+                }
+                DropdownMenu(expanded = showAccountMenu, onDismissRequest = { showAccountMenu = false }) {
+                    accountsList.forEach { item ->
+                        DropdownMenuItem(text = { Text(item.username) }, onClick = {
+                            AccountsManager.setCurrentAccount(item)
+                            showAccountMenu = false
+                        })
+                    }
+                }
+            }
+        }
+        Column(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF080F1E))) {
             Row(
-                Modifier
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(Color(0xFF142746))
-                    .border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp))
-                    .clickable { onSelectTab(1, 0) }
-                    .padding(horizontal = 13.dp, vertical = 11.dp),
+                Modifier.fillMaxWidth().height(38.dp)
+                    .background(Color(0xFF0B1629))
+                    .border(BorderStroke(1.dp, Color(0xFF1D3556)))
+                    .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("▣", color = Color(0xFF9FC5FF), fontSize = 13.sp)
-                Spacer(Modifier.width(7.dp))
-                Text("${allVersions.size} INSTANCES", color = Color(0xFFDCE8F8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text("Crescent Client Launcher", color = Color(0xFFB8CBE3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.weight(1f))
+                Text("●", color = Color(0xFF78D7FF), fontSize = 10.sp)
+                Spacer(Modifier.width(10.dp))
+                Text("—   □   ×", color = Color(0xFF8EA4C0), fontSize = 14.sp)
             }
-            Spacer(Modifier.width(9.dp))
-            Box {
-                Row(Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0xFF142746)).border(1.dp, Color(0xFF3B5D8D), RoundedCornerShape(5.dp)).clickable { showAccountMenu = true }.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (account != null) PlayerFace(account = account, avatarSize = 27.dp) else Text("◧", color = Color.White, fontSize = 22.sp)
-                    Spacer(Modifier.width(9.dp)); Text(account?.username ?: "NO ACCOUNT", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold); Text("  ▾", color = Color(0xFFB7C8E0), fontSize = 12.sp)
+            Box(Modifier.weight(1f).fillMaxWidth().padding(14.dp)) {
+                when (activeIndex) {
+                    0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
+                    1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
+                    2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
+                    3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) { onSelectTab(1, -1) }
+                    4 -> MinecraftProfileScreen(account, backStackViewModel) { onSelectTab(1, -1) }
+                    else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(onOpenLink = onOpenLink, onBackClick = { onSelectTab(1, -1) })
                 }
-                DropdownMenu(expanded = showAccountMenu, onDismissRequest = { showAccountMenu = false }) { accountsList.forEach { item -> DropdownMenuItem(text = { Text(item.username) }, onClick = { AccountsManager.setCurrentAccount(item); showAccountMenu = false }) } }
             }
-            Spacer(Modifier.width(12.dp)); Text("●", color = Color(0xFF91A9CC), fontSize = 19.sp); Spacer(Modifier.width(14.dp)); Text("—   □   ✕", color = Color(0xFFB8C7DD), fontSize = 16.sp)
-        }
-        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF080F1E))) {
-            when (activeIndex) {
-                0 -> LandscapePlayScreen(currentVersion, allVersions, account, isRefreshingVersions, showVersionMenu, { showVersionMenu = it }, handlePlayClick, { onSelectTab(1, 0) }, onSelectTab)
-                1 -> MinecraftInstallationsScreen(currentVersion, backStackViewModel, navigateToVersions, onLaunchGame) { onSelectTab(1, -1) }
-                2 -> MinecraftSkinsScreen(account) { onSelectTab(1, -1) }
-                3 -> MinecraftModsScreen(currentVersion, backStackViewModel, navigateToVersions) { onSelectTab(1, -1) }
-                4 -> MinecraftProfileScreen(account, backStackViewModel) { onSelectTab(1, -1) }
-                else -> com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen(onOpenLink = onOpenLink, onBackClick = { onSelectTab(1, -1) })
-            }
-        }
-        Row(Modifier.fillMaxWidth().height(62.dp).background(Color(0xFF101F38)).border(BorderStroke(1.dp, Color(0xFF35547F))).padding(horizontal = 8.dp, vertical = 5.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-            BottomNavItem("▶", "PLAY", activeIndex == 0, Modifier.weight(1f)) { onSelectTab(1, -1) }
-            BottomNavItem("▦", "INSTANCES", activeIndex == 1, Modifier.weight(1f)) { onSelectTab(1, 0) }
-            BottomNavItem("♟", "SKINS", activeIndex == 2, Modifier.weight(1f)) { onSelectTab(1, 1) }
-            BottomNavItem("▤", "MODS", activeIndex == 3, Modifier.weight(1f)) { onSelectTab(2, -1) }
-            BottomNavItem("▣", "PROFILE", activeIndex == 4, Modifier.weight(1f)) { onSelectTab(3, -1) }
-            BottomNavItem("☷", "NEWS", activeIndex == 5, Modifier.weight(1f)) { onSelectTab(0, -1) }
-            BottomNavItem("⚙", "SETTINGS", false, Modifier.weight(1f)) { onOpenSettings() }
         }
     }
 }
 
 @Composable
-private fun BottomNavItem(icon: String, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(6.dp)
-    Column(modifier.fillMaxHeight().padding(horizontal = 3.dp).clip(shape).background(if (selected) Color(0xFF244574) else Color.Transparent).then(if (selected) Modifier.border(1.dp, Color(0xFF5C8CCB), shape) else Modifier).clickable(onClick = onClick).padding(vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text(icon, color = if (selected) Color.White else Color(0xFF9DB3D2), fontSize = 19.sp)
-        Text(label, color = if (selected) Color.White else Color(0xFF9DB3D2), fontSize = 8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+private fun CrescentSidebarItem(icon: String, label: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 3.dp)
+            .clip(RoundedCornerShape(7.dp))
+            .background(if (selected) Color(0xFF172A46) else Color.Transparent)
+            .then(if (selected) Modifier.border(1.dp, Color(0xFF294D79), RoundedCornerShape(7.dp)) else Modifier)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 11.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(icon, color = if (selected) Color(0xFF83D9FF) else Color(0xFFA8BBD4), fontSize = 19.sp)
+        Spacer(Modifier.width(11.dp))
+        Text(label, color = if (selected) Color.White else Color(0xFFB4C4D9), fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
     }
 }
 
 @Composable
-private fun LandscapePlayScreen(currentVersion: Version?, allVersions: List<Version>, account: Account?, isRefreshingVersions: Boolean, showVersionMenu: Boolean, onShowVersionMenuChange: (Boolean) -> Unit, onPlayClick: () -> Unit, onManageInstallations: () -> Unit, onSelectTab: (bottomNav: Int, tab: Int) -> Unit) {
+private fun LandscapePlayScreen(
+    currentVersion: Version?, allVersions: List<Version>, account: Account?,
+    isRefreshingVersions: Boolean, showVersionMenu: Boolean,
+    onShowVersionMenuChange: (Boolean) -> Unit, onPlayClick: () -> Unit,
+    onManageInstallations: () -> Unit, onSelectTab: (bottomNav: Int, tab: Int) -> Unit
+) {
     val wardrobeRefresh by AccountsManager.refreshWardrobe.collectAsStateWithLifecycle()
     val currentSkinFile = remember(account, wardrobeRefresh) { account?.getSkinFile()?.takeIf { it.exists() } }
     val currentCapeFile = remember(account, wardrobeRefresh) { account?.getCapeFile()?.takeIf { it.exists() } }
@@ -183,43 +226,97 @@ private fun LandscapePlayScreen(currentVersion: Version?, allVersions: List<Vers
     val latestReleaseVersion by MinecraftOfficialContentManager.latestReleaseVersion.collectAsStateWithLifecycle()
     val activeVer = currentVersion ?: allVersions.firstOrNull()
     val mcVer = activeVer?.getVersionInfo()?.minecraftVersion
-    val versionName = if (activeVer != null) { if (mcVer != null) "${activeVer.getVersionName()} ($mcVer)" else activeVer.getVersionName() } else latestReleaseVersion
-    Box(Modifier.fillMaxSize().background(Color(0xFF0A1425))) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.weight(0.08f))
-            SkinPreview3D(skinFile = currentSkinFile, capeFile = currentCapeFile, skinUrl = if (currentSkinFile == null && account != null) "https://minotar.net/skin/${account.username}" else null, modelType = skinModel, azimuth = -25, pitch = 5, interactionEnabled = true, refreshKey = wardrobeRefresh, modifier = Modifier.weight(1f).fillMaxWidth(0.72f))
-            Spacer(Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(0.82f).height(58.dp).clip(RoundedCornerShape(5.dp)).background(Color(0xFF172B49)).border(1.5.dp, Color(0xFF456B9E), RoundedCornerShape(5.dp)), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).fillMaxHeight().clickable { onShowVersionMenuChange(true) }.padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) { Column { Text("LAUNCH VERSION", color = Color(0xFFAFC3E0), fontSize = 9.sp); Text(versionName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
-                Box(Modifier.width(54.dp).fillMaxHeight().border(BorderStroke(1.dp, Color(0xFF456B9E))).clickable { onShowVersionMenuChange(true) }, contentAlignment = Alignment.Center) { Text("▾", color = Color.White, fontSize = 22.sp) }
+    val versionName = if (activeVer != null) {
+        if (mcVer != null) "${activeVer.getVersionName()} • $mcVer" else activeVer.getVersionName()
+    } else latestReleaseVersion
+    val runtime = remember { Runtime.getRuntime() }
+    val usedRam = (runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L)
+    val maxRam = runtime.maxMemory() / (1024L * 1024L)
+
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(
+            Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(13.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFF172F50), Color(0xFF0A172A), Color(0xFF101D31))))
+                .border(1.dp, Color(0xFF29496F), RoundedCornerShape(13.dp))
+        ) {
+            Row(Modifier.fillMaxSize().padding(start = 22.dp, top = 18.dp, end = 16.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1.12f).fillMaxHeight(), verticalArrangement = Arrangement.Center) {
+                    Text("CRESCENT CLIENT", color = Color.White, fontFamily = CrescentTitleFontFamily, fontSize = 28.sp, fontWeight = FontWeight.Black, maxLines = 1)
+                    Spacer(Modifier.height(6.dp))
+                    Text("THE ULTIMATE PERFORMANCE & PVP CLIENT", color = Color(0xFF9ADFFF), fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0x442D6BA5)).border(1.dp, Color(0xFF365F8D), RoundedCornerShape(5.dp)).padding(horizontal = 9.dp, vertical = 6.dp))
+                    Spacer(Modifier.height(17.dp))
+                    Text("Your next adventure starts here.", color = Color(0xFFB7C9E0), fontSize = 12.sp)
+                    Spacer(Modifier.height(18.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box {
+                            Row(
+                                Modifier.weight(1f).widthIn(min = 150.dp).height(43.dp)
+                                    .clip(RoundedCornerShape(7.dp)).background(Color(0xFF101F37))
+                                    .border(1.dp, Color(0xFF3B5F89), RoundedCornerShape(7.dp))
+                                    .clickable { onShowVersionMenuChange(true) }.padding(horizontal = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("⚙", color = Color(0xFF9ADFFF), fontSize = 16.sp)
+                                Spacer(Modifier.width(8.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text("MINECRAFT VERSION", color = Color(0xFF8FA9C8), fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                                    Text(versionName, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                                Text("⌄", color = Color(0xFFBBD0E9), fontSize = 16.sp)
+                            }
+                            DropdownMenu(expanded = showVersionMenu, onDismissRequest = { onShowVersionMenuChange(false) }, modifier = Modifier.background(Color(0xFF12213A))) {
+                                if (allVersions.isEmpty()) DropdownMenuItem(text = { Text("Install a Minecraft version") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
+                                else allVersions.forEach { ver ->
+                                    DropdownMenuItem(text = { CommonVersionInfoLayout(ver, Modifier.fillMaxWidth(), iconSize = 22.dp) }, onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) })
+                                }
+                                DropdownMenuItem(text = { Text("+ Manage Installations") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
+                            }
+                        }
+                        Box(
+                            Modifier.widthIn(min = 132.dp).height(43.dp).clip(RoundedCornerShape(7.dp))
+                                .background(Brush.verticalGradient(listOf(Color(0xFF367BD1), Color(0xFF174A91))))
+                                .border(1.dp, Color(0xFF70B8FF), RoundedCornerShape(7.dp))
+                                .clickable(enabled = !isRefreshingVersions, onClick = onPlayClick)
+                                .padding(horizontal = 15.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(if (isRefreshingVersions) "LOADING..." else "🚀  LAUNCH GAME  [▶]", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black)
+                        }
+                    }
+                }
+                Box(Modifier.weight(0.88f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                    SkinPreview3D(
+                        skinFile = currentSkinFile, capeFile = currentCapeFile,
+                        skinUrl = if (currentSkinFile == null && account != null) "https://minotar.net/skin/${account.username}" else null,
+                        modelType = skinModel, azimuth = -25, pitch = 5,
+                        interactionEnabled = true, refreshKey = wardrobeRefresh,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
             }
-            DropdownMenu(expanded = showVersionMenu, onDismissRequest = { onShowVersionMenuChange(false) }, modifier = Modifier.width(280.dp).background(Color(0xFF12213A))) {
-                if (allVersions.isEmpty()) DropdownMenuItem(text = { Text("Install a Minecraft version") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
-                else allVersions.forEach { ver -> DropdownMenuItem(text = { CommonVersionInfoLayout(ver, Modifier.fillMaxWidth(), iconSize = 22.dp) }, onClick = { VersionsManager.saveVersion(ver); onShowVersionMenuChange(false) }) }
-                DropdownMenuItem(text = { Text("+ Manage Installations") }, onClick = { onShowVersionMenuChange(false); onManageInstallations() })
-            }
-            Spacer(Modifier.height(7.dp))
-            Box(
-                Modifier
-                    .fillMaxWidth(0.82f)
-                    .height(52.dp)
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(Brush.verticalGradient(listOf(Color(0xFF2862A8), Color(0xFF173D70))))
-                    .border(1.5.dp, Color(0xFF5C8CCB), RoundedCornerShape(5.dp))
-                    .clickable(enabled = !isRefreshingVersions, onClick = onPlayClick),
-                contentAlignment = Alignment.Center
+            Column(
+                Modifier.align(Alignment.BottomEnd).padding(12.dp).widthIn(min = 160.dp, max = 205.dp)
+                    .clip(RoundedCornerShape(9.dp)).background(Color(0xEE0B172A))
+                    .border(1.dp, Color(0xFF35577F), RoundedCornerShape(9.dp)).padding(11.dp)
             ) {
-                Text(
-                    if (isRefreshingVersions) "LOADING..." else "LAUNCH",
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                Text("QUICK SYSTEM STATUS", color = Color(0xFFD8E8FA), fontSize = 9.sp, fontWeight = FontWeight.Black)
+                Spacer(Modifier.height(8.dp))
+                Text("RAM IN USE", color = Color(0xFF8FA9C8), fontSize = 8.sp)
+                Text("$usedRam MB / $maxRam MB", color = Color(0xFFD4E5F7), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(7.dp))
+                Text(if (account != null) "● Account connected" else "○ Sign in to play", color = Color(0xFF8BD5FF), fontSize = 9.sp)
+                Text(if (activeVer != null) "✓ Version ready" else "＋ Install a version", color = Color(0xFFB7CBE2), fontSize = 9.sp)
             }
-            Spacer(Modifier.weight(0.10f))
+        }
+        Row(Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("CRESCENT CLIENT", color = Color(0xFF83D9FF), fontFamily = CrescentTitleFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.weight(1f))
+            Text("${allVersions.size} INSTALLED VERSION(S)", color = Color(0xFF8FA9C8), fontSize = 9.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
+
 /**
  * Top right action buttons: Rotation lock toggle, FILES & MULTIPLAYER
  */
