@@ -131,13 +131,19 @@ fun LandscapeLauncherLayout(
                 Text("CLIENT", color = Color.White, fontFamily = CrescentTitleFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF203653)))
-            Spacer(Modifier.height(14.dp))
-            CrescentSidebarItem("⌂", "Home", activeIndex == 0) { onSelectTab(1, -1) }
-            CrescentSidebarItem("◇", "Versions", activeIndex == 1, versionBadge = currentVersion?.getVersionInfo()?.minecraftVersion ?: currentVersion?.getVersionName()) { onSelectTab(1, 0) }
-            CrescentSidebarItem("⇩", "Download Hub", activeIndex == 3) { onSelectTab(2, -1) }
-            CrescentSidebarItem("♛", "Skins & Cosmetics", activeIndex == 2) { onSelectTab(1, 1) }
-            CrescentSidebarItem("⚙", "Settings", false, onClick = onOpenSettings)
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(10.dp))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                CrescentSidebarItem("⌂", "Home", activeIndex == 0) { onSelectTab(1, -1) }
+                CrescentSidebarItem("◇", "Versions", activeIndex == 1, versionBadge = currentVersion?.getVersionInfo()?.minecraftVersion ?: currentVersion?.getVersionName()) { onSelectTab(1, 0) }
+                CrescentSidebarItem("⇩", "Download Hub", activeIndex == 3) { onSelectTab(2, -1) }
+                CrescentSidebarItem("♛", "Skins & Cosmetics", activeIndex == 2) { onSelectTab(1, 1) }
+                CrescentSidebarItem("⚙", "Settings", false, onClick = onOpenSettings)
+            }
             Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF203653)))
             Spacer(Modifier.height(10.dp))
             Box {
