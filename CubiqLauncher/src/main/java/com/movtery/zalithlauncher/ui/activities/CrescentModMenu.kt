@@ -88,11 +88,20 @@ internal fun CrescentModMenu(
     var filter by remember { mutableStateOf("ALL") }
     val hudOffsets = remember { mutableStateMapOf<String, Offset>() }
     val hudScales = remember { mutableStateMapOf<String, Float>() }
+    var snapToGrid by remember { mutableStateOf(true) }
+    var globalHudScale by remember { mutableFloatStateOf(1f) }
     val density = androidx.compose.ui.platform.LocalDensity.current
     val statGapPx = with(density) { 34.dp.toPx() }
+    val gridStepPx = with(density) { 8.dp.toPx() }
     fun moveHud(id: String, delta: Offset) {
-        hudOffsets[id] = (hudOffsets[id] ?: Offset.Zero) + delta
+        val next = (hudOffsets[id] ?: Offset.Zero) + delta
+        hudOffsets[id] = if (snapToGrid) Offset(
+            (next.x / gridStepPx).roundToInt() * gridStepPx,
+            (next.y / gridStepPx).roundToInt() * gridStepPx
+        ) else next
     }
+    fun resetHud(id: String) { hudOffsets.remove(id); hudScales.remove(id) }
+    fun resetAllHud() { hudOffsets.clear(); hudScales.clear(); globalHudScale = 1f }
     fun resizeHud(id: String, delta: Float) {
         hudScales[id] = ((hudScales[id] ?: 1f) + delta).coerceIn(0.5f, 2.0f)
     }
