@@ -229,14 +229,9 @@ class MainActivity : BaseAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Apply saved orientation lock, automatically defaulting to landscape on tablets and emulators
-        val savedOrientation = AllSettings.launcherOrientationLock.getValue()
-        val isTabletOrEmu = isTabletOrEmulator(this)
-        if (savedOrientation == "landscape" || (savedOrientation == "unspecified" && isTabletOrEmu)) {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        } else if (savedOrientation == "portrait") {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        }
+        // Crescent Client launcher UI is portrait-first.
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        AllSettings.launcherOrientationLock.save("portrait")
 
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)
