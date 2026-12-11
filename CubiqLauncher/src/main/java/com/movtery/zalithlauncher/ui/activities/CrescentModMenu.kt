@@ -149,7 +149,7 @@ internal fun CrescentModMenu(
         }
         if (keysEnabled) {
             HudDraggable(
-                id = "keystrokes", alignment = Alignment.TopStart,
+                id = "keystrokes", alignment = Alignment.BottomStart,
                 offset = hudOffsets["keystrokes"] ?: Offset.Zero,
                 scale = (hudScales["keystrokes"] ?: 1f) * globalHudScale,
                 editHud = editHud, onDrag = { moveHud("keystrokes", it) },
@@ -184,9 +184,18 @@ internal fun CrescentModMenu(
         statModules.forEachIndexed { index, stat ->
             if (stat.second) {
                 val id = "module_${stat.first.lowercase()}"
+                val hudAlignment = when (stat.first) {
+                    "FPS" -> Alignment.TopStart
+                    "Ping" -> Alignment.TopEnd
+                    else -> Alignment.BottomEnd
+                }
+                val defaultOffset = when (stat.first) {
+                    "FPS", "Ping", "CPS" -> Offset.Zero
+                    else -> Offset(0f, -statGapPx * (index - 2).coerceAtLeast(1))
+                }
                 HudDraggable(
-                    id = id, alignment = Alignment.BottomEnd,
-                    offset = hudOffsets[id] ?: Offset(0f, -statGapPx * index),
+                    id = id, alignment = hudAlignment,
+                    offset = hudOffsets[id] ?: defaultOffset,
                     scale = (hudScales[id] ?: 1f) * globalHudScale,
                     editHud = editHud, onDrag = { moveHud(id, it) },
                     onResize = { resizeHud(id, it) }, onReset = { resetHud(id) }
