@@ -30,6 +30,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.Font
@@ -86,8 +87,14 @@ internal fun CrescentModMenu(
     }
     var filter by remember { mutableStateOf("ALL") }
     val hudOffsets = remember { mutableStateMapOf<String, Offset>() }
+    val hudScales = remember { mutableStateMapOf<String, Float>() }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val statGapPx = with(density) { 34.dp.toPx() }
     fun moveHud(id: String, delta: Offset) {
         hudOffsets[id] = (hudOffsets[id] ?: Offset.Zero) + delta
+    }
+    fun resizeHud(id: String, delta: Float) {
+        hudScales[id] = ((hudScales[id] ?: 1f) + delta).coerceIn(0.5f, 2.0f)
     }
     CompositionLocalProvider(LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = FontFamily.Default)) {
     Box(Modifier.fillMaxSize()) {
@@ -139,7 +146,9 @@ internal fun CrescentModMenu(
             HudDraggable(
                 id = "keystrokes", alignment = Alignment.TopStart,
                 offset = hudOffsets["keystrokes"] ?: Offset.Zero,
-                editHud = editHud, onDrag = { moveHud("keystrokes", it) }
+                scale = hudScales["keystrokes"] ?: 1f,
+                editHud = editHud, onDrag = { moveHud("keystrokes", it) },
+                onResize = { resizeHud("keystrokes", it) }
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -158,24 +167,30 @@ internal fun CrescentModMenu(
                 }
             }
         }
-        if (fpsEnabled || cpsEnabled || boostEnabled || pingEnabled || clockEnabled || batteryEnabled || ramEnabled) {
-            HudDraggable(
-                id = "stats", alignment = Alignment.BottomEnd,
-                offset = hudOffsets["stats"] ?: Offset.Zero,
-                editHud = editHud, onDrag = { moveHud("stats", it) }
-            ) {
-                Column(
-                    Modifier.padding(horizontal = 3.dp, vertical = 2.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                    horizontalAlignment = Alignment.End
+        val statModules = listOf(
+            Triple("FPS", fpsEnabled, fps.toString()),
+            Triple("Ping", pingEnabled, if (pingMs >= 0) "$pingMs ms" else "--"),
+            Triple("Time", clockEnabled, clockText),
+            Triple("Battery", batteryEnabled, if (batteryPercent in 0..100) "$batteryPercent%" else "--"),
+            Triple("RAM", ramEnabled, ramText),
+            Triple("CPS", cpsEnabled, cps.toString()),
+            Triple("BOOST", boostEnabled, "ON")
+        )
+        statModules.forEachIndexed { index, stat ->
+            if (stat.second) {
+                val id = "module_${stat.first.lowercase()}"
+                HudDraggable(
+                    id = id, alignment = Alignment.BottomEnd,
+                    offset = hudOffsets[id] ?: Offset(0f, -statGapPx * index),
+                    scale = hudScales[id] ?: 1f,
+                    editHud = editHud, onDrag = { moveHud(id, it) },
+                    onResize = { resizeHud(id, it) }
                 ) {
-                    if (fpsEnabled) HudStatLine("FPS", fps.toString())
-                    if (pingEnabled) HudStatLine("Ping", if (pingMs >= 0) "$pingMs ms" else "--")
-                    if (clockEnabled) HudStatLine("Time", clockText)
-                    if (batteryEnabled) HudStatLine("Battery", if (batteryPercent in 0..100) "$batteryPercent%" else "--")
-                    if (ramEnabled) HudStatLine("RAM", ramText)
-                    if (cpsEnabled) HudStatLine("CPS", cps.toString())
-                    if (boostEnabled) Text("BOOST ON", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                    if (stat.first == "BOOST") {
+                        Text("BOOST ON", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                    } else {
+                        HudStatLine(stat.first, stat.third)
+                    }
                 }
             }
         }
@@ -340,14 +355,17 @@ private fun BoxScope.HudDraggable(
     id: String,
     alignment: Alignment,
     offset: Offset,
+    scale: Float = 1f,
     editHud: Boolean,
     onDrag: (Offset) -> Unit,
+    onResize: (Float) -> Unit = {},
     content: @Composable () -> Unit
 ) {
-    Box(
+    Column(
         Modifier
             .align(alignment)
             .offset { IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) }
+            .graphicsLayer { scaleX = scale; scaleY = scale }
             .then(
                 if (editHud) Modifier
                     .pointerInput(id, editHud) {
@@ -359,8 +377,23 @@ private fun BoxScope.HudDraggable(
                     .border(1.dp, accent, RoundedCornerShape(5.dp))
                 else Modifier
             )
-            .padding(12.dp)
+            .padding(6.dp),
+        horizontalAlignment = Alignment.End
     ) {
+        if (editHud) {
+            Row(
+                Modifier.background(Color(0xEE10213A), RoundedCornerShape(4.dp))
+                    .border(1.dp, accent, RoundedCornerShape(4.dp))
+                    .padding(horizontal = 3.dp, vertical = 1.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("−", color = Color.White, fontSize = 16.sp,
+                    modifier = Modifier.clickable { onResize(-0.1f) }.padding(horizontal = 7.dp, vertical = 1.dp))
+                Text("${(scale * 100).roundToInt()}%", color = Color.White, fontSize = 9.sp)
+                Text("+", color = Color.White, fontSize = 16.sp,
+                    modifier = Modifier.clickable { onResize(0.1f) }.padding(horizontal = 7.dp, vertical = 1.dp))
+            }
+        }
         content()
     }
 }
