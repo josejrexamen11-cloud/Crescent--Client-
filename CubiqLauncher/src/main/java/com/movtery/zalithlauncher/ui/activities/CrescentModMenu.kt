@@ -415,6 +415,34 @@ internal fun CrescentModMenu(
 }
 
 @Composable
+private fun HudKeyCap(label: String, pressedKeys: Set<String>) {
+    val isPressed = pressedKeys.any { it.equals(label, ignoreCase = true) }
+    val isMouse = label == "LMB" || label == "RMB"
+    Box(
+        Modifier
+            .then(if (isMouse) Modifier.width(43.dp) else Modifier.size(29.dp))
+            .height(29.dp)
+            .background(
+                if (isPressed) Color(0xFF245B91) else Color(0xE6101D30),
+                RoundedCornerShape(5.dp)
+            )
+            .border(
+                1.dp,
+                if (isPressed) accent else Color(0xFF54708E),
+                RoundedCornerShape(5.dp)
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label,
+            color = if (isPressed) Color.White else Color(0xFFDDEBFA),
+            fontSize = if (isMouse) 9.sp else 12.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Composable
 private fun HudStatLine(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = Color.White, fontSize = 11.sp,
