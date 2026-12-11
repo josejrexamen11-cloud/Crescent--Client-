@@ -138,18 +138,18 @@ internal fun CrescentModMenu(
                 editHud = editHud, onDrag = { moveHud("keystrokes", it) }
             ) {
                 Column(
-                    Modifier.background(Color(0xB8202020), RoundedCornerShape(5.dp))
-                        .border(1.dp, if (editHud) accent else Color(0x66555555), RoundedCornerShape(5.dp))
-                        .padding(5.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     HudKeyCap("W", pressedKeys)
                     Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        HudKeyCap("A", pressedKeys); HudKeyCap("S", pressedKeys); HudKeyCap("D", pressedKeys)
+                        HudKeyCap("A", pressedKeys)
+                        HudKeyCap("S", pressedKeys)
+                        HudKeyCap("D", pressedKeys)
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        HudKeyCap("LMB", pressedKeys); HudKeyCap("RMB", pressedKeys)
+                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        HudKeyCap("LMB", pressedKeys)
+                        HudKeyCap("RMB", pressedKeys)
                     }
                 }
             }
@@ -445,25 +445,24 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
 }
 
 @Composable private fun HudKeyCap(key: String, pressedKeys: Set<String>) {
-    val active = key in pressedKeys ||
-        (key == "LSHIFT" && "SHIFT" in pressedKeys)
+    val active = key in pressedKeys || when (key) {
+        "LMB" -> "MOUSE1" in pressedKeys || "LEFT_MOUSE" in pressedKeys
+        "RMB" -> "MOUSE2" in pressedKeys || "RIGHT_MOUSE" in pressedKeys
+        else -> false
+    }
     Box(
-        Modifier.width(if (key == "SPACE") 82.dp else if (key == "LSHIFT") 58.dp else if (key.length > 1) 48.dp else 34.dp)
-            .height(24.dp),
+        Modifier
+            .width(if (key == "LMB" || key == "RMB") 87.dp else 58.dp)
+            .height(58.dp)
+            .background(if (active) Color(0xAA667044) else Color(0x99000000)),
         contentAlignment = Alignment.Center
     ) {
         Text(
             key,
-            color = if (active) accent else Color.White,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            style = androidx.compose.ui.text.TextStyle(
-                shadow = androidx.compose.ui.graphics.Shadow(
-                    color = Color.Black.copy(alpha = 0.9f),
-                    offset = Offset(1.5f, 1.5f),
-                    blurRadius = 2f
-                )
-            )
+            color = Color(0xFFE1E1E1),
+            fontSize = if (key.length > 1) 17.sp else 24.sp,
+            fontWeight = FontWeight.Normal,
+            fontFamily = FontFamily.Monospace
         )
     }
 }
