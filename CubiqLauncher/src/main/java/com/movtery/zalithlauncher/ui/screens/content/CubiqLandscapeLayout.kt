@@ -175,7 +175,6 @@ fun LandscapeLauncherLayout(
                     .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Crescent Client Launcher", color = Color(0xFFB8CBE3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.weight(1f))
                 Text("●", color = Color(0xFF78D7FF), fontSize = 10.sp)
                 Spacer(Modifier.width(10.dp))
