@@ -372,32 +372,56 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     private var ramModuleEnabled by mutableStateOf(false)
     private var displayedPingMs by mutableStateOf(-1L)
     private var previousSustainedPerformance: Boolean? = null
+    private var previousResolutionRule: ResolutionRule? = null
+    private var previousResolutionRatio: Int? = null
+    private var previousCustomResolutionWidth: Int? = null
+    private var previousCustomResolutionHeight: Int? = null
 
     /**
-     * Enables Android's sustained-performance hint only.
-     * Never changes Minecraft's render resolution, resolution rule, or scale.
+     * Lowers Minecraft's render resolution while FPS Boost is enabled.
+     * Original resolution settings are restored when disabled or on activity destroy.
      */
     private fun setFpsBoost(enabled: Boolean, refreshSurface: Boolean = true) {
         if (enabled == fpsBoostEnabled) return
 
         if (enabled) {
             previousSustainedPerformance = AllSettings.sustainedPerformance.getValue()
+            previousResolutionRule = AllSettings.resolutionRule.getValue()
+            previousResolutionRatio = AllSettings.resolutionRatio.getValue()
+            previousCustomResolutionWidth = AllSettings.customResolutionWidth.getValue()
+            previousCustomResolutionHeight = AllSettings.customResolutionHeight.getValue()
+
             AllSettings.sustainedPerformance.save(true)
+            AllSettings.resolutionRule.save(ResolutionRule.PERCENTAGE)
+            AllSettings.resolutionRatio.save(70)
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 runCatching { window.setSustainedPerformanceMode(true) }
             }
         } else {
+            previousResolutionRule?.let { AllSettings.resolutionRule.save(it) }
+            previousResolutionRatio?.let { AllSettings.resolutionRatio.save(it) }
+            previousCustomResolutionWidth?.let { AllSettings.customResolutionWidth.save(it) }
+            previousCustomResolutionHeight?.let { AllSettings.customResolutionHeight.save(it) }
+
             previousSustainedPerformance?.let { previous ->
                 AllSettings.sustainedPerformance.save(previous)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     runCatching { window.setSustainedPerformanceMode(previous) }
                 }
             }
+
             previousSustainedPerformance = null
+            previousResolutionRule = null
+            previousResolutionRatio = null
+            previousCustomResolutionWidth = null
+            previousCustomResolutionHeight = null
         }
 
-        // Intentionally do not refresh the game surface: its dimensions stay unchanged.
         fpsBoostEnabled = enabled
+        if (refreshSurface) {
+            requestRefreshWindowSize(referenceScreenSize(fallback = vmViewModel.screenSize))
+        }
     }
     private var displayedFps by mutableStateOf(0)
     private var displayedCps by mutableStateOf(0)
