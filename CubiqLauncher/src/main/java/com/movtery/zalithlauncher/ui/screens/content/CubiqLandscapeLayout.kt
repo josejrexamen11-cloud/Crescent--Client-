@@ -249,9 +249,9 @@ private fun LandscapePlayScreen(
                     Text("Your next adventure starts here.", color = Color(0xFFB7C9E0), fontSize = 12.sp)
                     Spacer(Modifier.height(18.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box {
+                        Box(Modifier.weight(1f)) {
                             Row(
-                                Modifier.weight(1f).widthIn(min = 150.dp).height(43.dp)
+                                Modifier.fillMaxWidth().widthIn(min = 150.dp).height(43.dp)
                                     .clip(RoundedCornerShape(7.dp)).background(Color(0xFF101F37))
                                     .border(1.dp, Color(0xFF3B5F89), RoundedCornerShape(7.dp))
                                     .clickable { onShowVersionMenuChange(true) }.padding(horizontal = 10.dp),
