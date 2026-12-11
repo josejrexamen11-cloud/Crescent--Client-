@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import android.app.ActivityManager
 import android.content.Context
 import android.os.BatteryManager
 import kotlinx.coroutines.delay
@@ -67,13 +68,15 @@ internal fun CrescentModMenu(
     var ramText by remember { mutableStateOf("-- / -- MB") }
     LaunchedEffect(Unit) {
         val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
-        val runtime = Runtime.getRuntime()
+        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val memoryInfo = ActivityManager.MemoryInfo()
         while (true) {
             clockText = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
             batteryPercent = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-            val used = (runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L)
-            val max = runtime.maxMemory() / (1024L * 1024L)
-            ramText = used.toString() + " / " + max.toString() + " MB"
+            activityManager.getMemoryInfo(memoryInfo)
+            val usedMb = (memoryInfo.totalMem - memoryInfo.availMem).coerceAtLeast(0L) / (1024L * 1024L)
+            val totalMb = memoryInfo.totalMem / (1024L * 1024L)
+            ramText = "$usedMb / $totalMb MB"
             delay(1000)
         }
     }
