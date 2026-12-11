@@ -11,6 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
+import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.AllSettings
 import java.io.File
 
@@ -22,11 +24,12 @@ object FontManager {
     const val FONT_SYSTEM = "system"
     const val FONT_CUSTOM = "custom"
 
-    var currentFontType by mutableStateOf(FONT_SYSTEM)
+    var currentFontType by mutableStateOf(FONT_MINECRAFT)
     var customFontPath by mutableStateOf(AllSettings.customFontPath.getValue())
 
     private fun resolveFontFamily(type: String, path: String): FontFamily {
         return when (type) {
+            FONT_MINECRAFT -> FontFamily(Font(R.font.minecraft))
             FONT_SANS -> FontFamily.SansSerif
             FONT_MONOSPACE -> FontFamily.Monospace
             FONT_SERIF -> FontFamily.Serif
