@@ -249,13 +249,13 @@ fun MinecraftSkinsScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFF24272B),
-                            Color(0xFF181A1C),
-                            Color(0xFF101112)
+                            Color(0xFF0B1728),
+                            Color(0xFF101F38),
+                            Color(0xFF080F1E)
                         )
                     )
                 )
-                .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(4.dp)),
+                .border(BorderStroke(1.5.dp, Color(0xFF35547F)), RoundedCornerShape(4.dp)),
             contentAlignment = Alignment.Center
         ) {
             SkinPreview3D(
@@ -297,7 +297,7 @@ fun MinecraftSkinsScreen(
                     } else {
                         "Waving Cape Physics • Drag 360°"
                     },
-                    color = Color(0xFFFFD600),
+                    color = Color(0xFF60A5FA),
                     fontFamily = MinecraftFontFamily,
                     fontSize = 9.5.sp
                 )
@@ -321,11 +321,11 @@ fun MinecraftSkinsScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(3.dp))
-                        .background(if (selectedWardrobeTab == 0) Color(0xFF3D3200) else Color(0xFF222224))
+                        .background(if (selectedWardrobeTab == 0) Color(0xFF1B3152) else Color(0xFF142746))
                         .border(
                             BorderStroke(
                                 1.5.dp,
-                                if (selectedWardrobeTab == 0) Color(0xFFFFD600) else Color(0xFF383838)
+                                if (selectedWardrobeTab == 0) Color(0xFF60A5FA) else Color(0xFF35547F)
                             ),
                             RoundedCornerShape(3.dp)
                         )
@@ -338,7 +338,7 @@ fun MinecraftSkinsScreen(
                 ) {
                     Text(
                         text = "SKINS",
-                        color = if (selectedWardrobeTab == 0) Color(0xFFFFD600) else Color.White,
+                        color = if (selectedWardrobeTab == 0) Color(0xFF60A5FA) else Color.White,
                         fontFamily = MinecraftFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp
@@ -350,11 +350,11 @@ fun MinecraftSkinsScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(3.dp))
-                        .background(if (selectedWardrobeTab == 1) Color(0xFF3D3200) else Color(0xFF222224))
+                        .background(if (selectedWardrobeTab == 1) Color(0xFF1B3152) else Color(0xFF142746))
                         .border(
                             BorderStroke(
                                 1.5.dp,
-                                if (selectedWardrobeTab == 1) Color(0xFFFFD600) else Color(0xFF383838)
+                                if (selectedWardrobeTab == 1) Color(0xFF60A5FA) else Color(0xFF35547F)
                             ),
                             RoundedCornerShape(3.dp)
                         )
@@ -367,7 +367,7 @@ fun MinecraftSkinsScreen(
                 ) {
                     Text(
                         text = "CAPES",
-                        color = if (selectedWardrobeTab == 1) Color(0xFFFFD600) else Color.White,
+                        color = if (selectedWardrobeTab == 1) Color(0xFF60A5FA) else Color.White,
                         fontFamily = MinecraftFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp
@@ -379,7 +379,7 @@ fun MinecraftSkinsScreen(
                 // ==================== SKINS SUB-TAB ====================
                 Text(
                     text = "PLAYER MODEL",
-                    color = Color(0xFFAAAAAA),
+                    color = Color(0xFF9DB3D2),
                     fontFamily = MinecraftFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp
@@ -394,11 +394,11 @@ fun MinecraftSkinsScreen(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(3.dp))
-                            .background(if (!isSlimModel) Color(0xFF806B00) else Color(0xFF222224))
+                            .background(if (!isSlimModel) Color(0xFF274A78) else Color(0xFF142746))
                             .border(
                                 BorderStroke(
                                     1.5.dp,
-                                    if (!isSlimModel) Color(0xFFFFD600) else Color(0xFF383838)
+                                    if (!isSlimModel) Color(0xFF60A5FA) else Color(0xFF35547F)
                                 ),
                                 RoundedCornerShape(3.dp)
                             )
@@ -427,11 +427,11 @@ fun MinecraftSkinsScreen(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(3.dp))
-                            .background(if (isSlimModel) Color(0xFF806B00) else Color(0xFF222224))
+                            .background(if (isSlimModel) Color(0xFF274A78) else Color(0xFF142746))
                             .border(
                                 BorderStroke(
                                     1.5.dp,
-                                    if (isSlimModel) Color(0xFFFFD600) else Color(0xFF383838)
+                                    if (isSlimModel) Color(0xFF60A5FA) else Color(0xFF35547F)
                                 ),
                                 RoundedCornerShape(3.dp)
                             )
@@ -473,7 +473,7 @@ fun MinecraftSkinsScreen(
                 // Official Character Library
                 Text(
                     text = "OFFICIAL CHARACTERS LIBRARY",
-                    color = Color(0xFFAAAAAA),
+                    color = Color(0xFF9DB3D2),
                     fontFamily = MinecraftFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp
@@ -491,14 +491,14 @@ fun MinecraftSkinsScreen(
                                 .width(84.dp)
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    if (isSelected) Color(0xFF302700)
-                                    else Color(0xFF1E1E20)
+                                    if (isSelected) Color(0xFF1B3152)
+                                    else Color(0xFF101F38)
                                 )
                                 .border(
                                     BorderStroke(
                                         1.5.dp,
-                                        if (isSelected) Color(0xFFFFD600)
-                                        else Color(0xFF383838)
+                                        if (isSelected) Color(0xFF60A5FA)
+                                        else Color(0xFF35547F)
                                     ),
                                     RoundedCornerShape(3.dp)
                                 )
@@ -517,7 +517,7 @@ fun MinecraftSkinsScreen(
                                     modifier = Modifier
                                         .size(42.dp)
                                         .clip(RoundedCornerShape(2.dp))
-                                        .background(Color(0xFF28282A)),
+                                        .background(Color(0xFF142746)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     if (isCurrentSkin) {
@@ -547,7 +547,7 @@ fun MinecraftSkinsScreen(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = if (isCurrentSkin) "CURRENT" else label,
-                                    color = if (isSelected) Color(0xFFFFD600) else Color.White,
+                                    color = if (isSelected) Color(0xFF60A5FA) else Color.White,
                                     fontFamily = MinecraftFontFamily,
                                     fontSize = 10.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
@@ -555,7 +555,7 @@ fun MinecraftSkinsScreen(
                                 if (isSelected) {
                                     Text(
                                         text = "ACTIVE",
-                                        color = Color(0xFFFFD600),
+                                        color = Color(0xFF60A5FA),
                                         fontFamily = MinecraftFontFamily,
                                         fontSize = 8.sp,
                                         fontWeight = FontWeight.Bold
@@ -571,7 +571,7 @@ fun MinecraftSkinsScreen(
                 // ==================== CAPES SUB-TAB ====================
                 Text(
                     text = "CUSTOM CAPES",
-                    color = Color(0xFFAAAAAA),
+                    color = Color(0xFF9DB3D2),
                     fontFamily = MinecraftFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp
@@ -594,7 +594,7 @@ fun MinecraftSkinsScreen(
                 // Official Cape Library
                 Text(
                     text = "OFFICIAL CAPES LIBRARY",
-                    color = Color(0xFFAAAAAA),
+                    color = Color(0xFF9DB3D2),
                     fontFamily = MinecraftFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp
@@ -621,14 +621,14 @@ fun MinecraftSkinsScreen(
                                 .width(88.dp)
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    if (isSelected) Color(0xFF302700)
-                                    else Color(0xFF1E1E20)
+                                    if (isSelected) Color(0xFF1B3152)
+                                    else Color(0xFF101F38)
                                 )
                                 .border(
                                     BorderStroke(
                                         1.5.dp,
-                                        if (isSelected) Color(0xFFFFD600)
-                                        else Color(0xFF383838)
+                                        if (isSelected) Color(0xFF60A5FA)
+                                        else Color(0xFF35547F)
                                     ),
                                     RoundedCornerShape(3.dp)
                                 )
@@ -644,14 +644,14 @@ fun MinecraftSkinsScreen(
                                     modifier = Modifier
                                         .size(width = 36.dp, height = 48.dp)
                                         .clip(RoundedCornerShape(2.dp))
-                                        .background(Color(0xFF28282A))
-                                        .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(2.dp)),
+                                        .background(Color(0xFF142746))
+                                        .border(BorderStroke(1.dp, Color(0xFF1B3152)), RoundedCornerShape(2.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     if (preset.id == "None") {
                                         Text(
                                             text = "NONE",
-                                            color = Color(0xFFAAAAAA),
+                                            color = Color(0xFF9DB3D2),
                                             fontFamily = MinecraftFontFamily,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 9.sp
@@ -670,7 +670,7 @@ fun MinecraftSkinsScreen(
 
                                 Text(
                                     text = preset.name,
-                                    color = if (isSelected) Color(0xFFFFD600) else Color.White,
+                                    color = if (isSelected) Color(0xFF60A5FA) else Color.White,
                                     fontFamily = MinecraftFontFamily,
                                     fontSize = 9.5.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
@@ -680,7 +680,7 @@ fun MinecraftSkinsScreen(
                                 if (isSelected) {
                                     Text(
                                         text = "ACTIVE",
-                                        color = Color(0xFFFFD600),
+                                        color = Color(0xFF60A5FA),
                                         fontFamily = MinecraftFontFamily,
                                         fontSize = 8.sp,
                                         fontWeight = FontWeight.Bold
@@ -701,7 +701,7 @@ fun MinecraftSkinsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF141414))
+            .background(Color(0xFF080F1E))
             .padding(horizontal = 14.dp, vertical = 8.dp)
     ) {
         if (isLandscape) {
@@ -757,7 +757,7 @@ fun MinecraftSkinsScreen(
                 )
                 Text(
                     text = "Full body 3D preview & official Minecraft skins & capes",
-                    color = Color(0xFF888888),
+                    color = Color(0xFF91A9CC),
                     fontFamily = MinecraftFontFamily,
                     fontSize = 11.sp
                 )
