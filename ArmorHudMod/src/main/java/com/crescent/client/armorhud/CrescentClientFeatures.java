@@ -18,6 +18,7 @@ public final class CrescentClientFeatures implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         CrescentTntMinecartCulling.register();
+        new CrescentDynamicFps().onInitializeClient();
         freelookKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.crescent.freelook",
                 InputConstants.Type.KEYSYM,
