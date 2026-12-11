@@ -1,13 +1,13 @@
 /*
- * Cubiq Launcher
- * Minecraft PC Launcher Initial Unpack & Dependencies Screen
+ * Crescent Client - setup and dependency unpack screen
  */
-
 package com.movtery.zalithlauncher.ui.screens.splash
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -31,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -43,12 +46,16 @@ import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.components.InstallableItem
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.MinecraftBlockCard
-import com.movtery.zalithlauncher.ui.components.MinecraftButton
-import com.movtery.zalithlauncher.ui.components.MinecraftButtonStyle
 import com.movtery.zalithlauncher.ui.components.MinecraftPixelDonutSpinner
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily
 import com.movtery.zalithlauncher.viewmodel.SplashBackStackViewModel
+
+private val SetupNavy = Color(0xFF081326)
+private val SetupPanel = Color(0xFF111F38)
+private val SetupBorder = Color(0xFF293F63)
+private val SetupBlue = Color(0xFF2563EB)
+private val SetupCyan = Color(0xFF62D5FF)
 
 @Composable
 fun UnpackScreen(
@@ -65,91 +72,114 @@ fun UnpackScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF141414))
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF070E1C), SetupNavy, Color(0xFF080F1E))
+                    )
+                )
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 24.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Top Centered Large Minecraft Logo
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "CRESCENT",
+                        color = Color(0xFF38BDF8),
+                        fontFamily = MinecraftFontFamily,
+                        fontSize = 34.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 0.5.sp
+                    )
+                    Text(
+                        text = " CLIENT",
+                        color = Color.White,
+                        fontFamily = MinecraftFontFamily,
+                        fontSize = 34.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 0.5.sp
+                    )
+                }
+                Text(
+                    text = "SETUP",
+                    color = SetupCyan,
+                    fontFamily = MinecraftFontFamily,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.5.sp
+                )
+
+                Spacer(Modifier.height(22.dp))
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 16.dp, bottom = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.img_mc_java_logo),
-                        contentDescription = "Minecraft",
-                        modifier = Modifier
-                            .fillMaxWidth(0.90f)
-                            .height(64.dp),
-                        contentScale = ContentScale.Fit
-                    )
-                }
-
-                Text(
-                    text = "CRESCENT SETUP",
-                    color = Color(0xFFFFD600),
-                    fontFamily = MinecraftFontFamily,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp,
-                    textAlign = TextAlign.Center
-                )
-
-                // Info banner explaining runtime dependencies
-                MinecraftBlockCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp, bottom = 10.dp),
-                    backgroundColor = Color(0xFF1C1C1E),
-                    borderColor = Color(0xFF383838)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(SetupPanel)
+                        .border(1.dp, SetupBorder, RoundedCornerShape(18.dp))
+                        .padding(horizontal = 20.dp, vertical = 18.dp)
                 ) {
                     Text(
-                        modifier = Modifier.padding(10.dp),
                         text = if (installing) {
-                            "Extracting Minecraft Java runtimes, LWJGL libraries, and native assets..."
+                            "Preparing Crescent Client: unpacking Java runtimes, LWJGL libraries, and native assets..."
                         } else {
                             "Crescent Client requires unpacking internal Java runtimes (Java 8, 17, 21), LWJGL libraries, and native assets to run Java Edition."
                         },
-                        color = Color(0xFFC0C0C0),
-                        fontFamily = MinecraftFontFamily,
-                        fontSize = 11.5.sp,
-                        lineHeight = 16.sp
+                        color = Color(0xFFD2DDED),
+                        fontSize = 16.sp,
+                        lineHeight = 23.sp
                     )
                 }
 
-                // Component List in Portrait Mode
+                Spacer(Modifier.height(18.dp))
+
                 LazyColumn(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(items) { item ->
                         MinecraftTaskItem(item = item)
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(Modifier.height(14.dp))
 
-                // Bottom Minecraft Green Action Button
-                MinecraftButton(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp),
-                    style = MinecraftButtonStyle.GREEN,
-                    enabled = !installing,
-                    isLoading = installing,
-                    text = if (installing) "EXTRACTING..." else "INSTALL & PLAY",
-                    onClick = {
-                        installing = true
-                        onAgreeClick()
-                    }
-                )
+                        .height(66.dp)
+                        .clip(RoundedCornerShape(17.dp))
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Color(0xFF2563EB), Color(0xFF1D4ED8), Color(0xFF2563EB))
+                            )
+                        )
+                        .border(1.dp, Color(0xFF4B8BFF), RoundedCornerShape(17.dp))
+                        .clickable(enabled = !installing) {
+                            installing = true
+                            onAgreeClick()
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (installing) "PREPARING..." else "INSTALL & PLAY",
+                        color = Color.White,
+                        fontFamily = MinecraftFontFamily,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.7.sp
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
             }
         }
     }
@@ -164,17 +194,11 @@ private fun MinecraftTaskItem(
     val message by item.task.taskMessage.collectAsStateWithLifecycle()
 
     val borderColor = when (state) {
-        InstallableItem.State.FINISHED -> Color(0xFF806B00)
-        InstallableItem.State.RUNNING -> Color(0xFFFFD600)
-        else -> Color(0xFF333333)
+        InstallableItem.State.FINISHED -> Color(0xFF2878C8)
+        InstallableItem.State.RUNNING -> SetupCyan
+        else -> SetupBorder
     }
 
-    // Pick appropriate icon based on the library name:
-    // Java runtimes -> Java Coffee Cup
-    // authlib-injector -> Security Shield
-    // caciocavallo -> Monitor GUI
-    // jna / native -> Microchip
-    // assets / other -> Grass block
     val itemNameLower = item.name.lowercase()
     val iconRes = when {
         itemNameLower.contains("internal") || itemNameLower.contains("java") || itemNameLower.contains("jre") -> R.drawable.ic_java
@@ -186,23 +210,22 @@ private fun MinecraftTaskItem(
 
     MinecraftBlockCard(
         modifier = modifier.fillMaxWidth(),
-        backgroundColor = Color(0xFF141414),
+        backgroundColor = SetupPanel,
         borderColor = borderColor
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = 18.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
                 painter = painterResource(iconRes),
                 contentDescription = item.name,
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(42.dp),
+                contentScale = ContentScale.Fit
             )
-
-            Spacer(modifier = Modifier.width(12.dp))
-
+            Spacer(Modifier.width(16.dp))
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -211,74 +234,61 @@ private fun MinecraftTaskItem(
                 Text(
                     text = item.name,
                     color = Color.White,
-                    fontFamily = MinecraftFontFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp
+                    fontSize = 17.sp
                 )
                 item.summary?.let {
                     Text(
                         text = it,
-                        color = Color(0xFF9E9E9E),
-                        fontFamily = MinecraftFontFamily,
-                        fontSize = 11.sp,
-                        maxLines = 1
+                        color = Color(0xFF9EACC2),
+                        fontSize = 13.sp,
+                        maxLines = 2
                     )
                 }
                 if (state == InstallableItem.State.RUNNING) {
                     message?.let { taskMsg ->
                         Text(
                             text = taskMsg,
-                            color = Color(0xFFFFD600),
-                            fontFamily = MinecraftFontFamily,
-                            fontSize = 10.5.sp,
+                            color = SetupCyan,
+                            fontSize = 12.sp,
                             maxLines = 1
                         )
                     }
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(Modifier.height(5.dp))
                     LinearProgressIndicator(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(3.dp),
-                        color = Color(0xFFFFD600),
-                        trackColor = Color(0xFF3D3200)
+                        color = SetupCyan,
+                        trackColor = Color(0xFF263B5C)
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
+            Spacer(Modifier.width(12.dp))
             when (state) {
-                InstallableItem.State.NOT_STARTED -> {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_folder_zip_outlined),
-                        contentDescription = null,
-                        tint = Color(0xFF888888),
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                InstallableItem.State.PENDING -> {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_update),
-                        contentDescription = null,
-                        tint = Color(0xFFFFAA00),
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                InstallableItem.State.RUNNING -> {
-                    MinecraftPixelDonutSpinner(
-                        size = 20.dp,
-                        baseColor = Color(0xFFFFD600)
-                    )
-                }
-                InstallableItem.State.FINISHED -> {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_check),
-                        contentDescription = null,
-                        tint = Color(0xFFFFD600),
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-                else -> {}
+                InstallableItem.State.NOT_STARTED -> Icon(
+                    painter = painterResource(R.drawable.ic_folder_zip_outlined),
+                    contentDescription = null,
+                    tint = Color(0xFF9AAAC0),
+                    modifier = Modifier.size(25.dp)
+                )
+                InstallableItem.State.PENDING -> Icon(
+                    painter = painterResource(R.drawable.ic_update),
+                    contentDescription = null,
+                    tint = SetupCyan,
+                    modifier = Modifier.size(25.dp)
+                )
+                InstallableItem.State.RUNNING -> MinecraftPixelDonutSpinner(
+                    size = 25.dp,
+                    baseColor = SetupCyan
+                )
+                InstallableItem.State.FINISHED -> Icon(
+                    painter = painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = SetupCyan,
+                    modifier = Modifier.size(27.dp)
+                )
+                else -> Unit
             }
         }
     }
