@@ -428,6 +428,7 @@ private fun BoxScope.HudDraggable(
     editHud: Boolean,
     onDrag: (Offset) -> Unit,
     onResize: (Float) -> Unit = {},
+    onReset: () -> Unit = {},
     content: @Composable () -> Unit
 ) {
     Column(
@@ -451,16 +452,17 @@ private fun BoxScope.HudDraggable(
     ) {
         if (editHud) {
             Row(
-                Modifier.background(Color(0xEE10213A), RoundedCornerShape(4.dp))
+                Modifier.background(Color(0xEE101D30), RoundedCornerShape(4.dp))
                     .border(1.dp, accent, RoundedCornerShape(4.dp))
                     .padding(horizontal = 3.dp, vertical = 1.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("−", color = Color.White, fontSize = 16.sp,
-                    modifier = Modifier.clickable { onResize(-0.1f) }.padding(horizontal = 7.dp, vertical = 1.dp))
-                Text("${(scale * 100).roundToInt()}%", color = Color.White, fontSize = 9.sp)
-                Text("+", color = Color.White, fontSize = 16.sp,
-                    modifier = Modifier.clickable { onResize(0.1f) }.padding(horizontal = 7.dp, vertical = 1.dp))
+                Text("✥ Drag", color = Color.White, fontSize = 8.sp,
+                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 4.dp))
+                Text("⚙ Edit", color = Color.White, fontSize = 8.sp,
+                    modifier = Modifier.clickable { onResize(0.1f) }.padding(horizontal = 5.dp, vertical = 4.dp))
+                Text("↶ Reset", color = Color.White, fontSize = 8.sp,
+                    modifier = Modifier.clickable { onReset() }.padding(horizontal = 5.dp, vertical = 4.dp))
             }
         }
         content()
