@@ -108,26 +108,19 @@ internal fun CrescentModMenu(
     CompositionLocalProvider(LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = FontFamily.Default)) {
     Box(Modifier.fillMaxSize()) {
         if (editHud && !menuOpen) {
-            Box(Modifier.fillMaxSize().border(1.dp, Color(0xAA55C8FF)))
-            Text(
-                "EDIT HUD  •  DRAG TO MOVE  •  − / + TO RESIZE",
-                color = Color.White,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
-                    .background(Color(0xCC0B1724), RoundedCornerShape(4.dp))
-                    .border(1.dp, accent, RoundedCornerShape(4.dp))
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
-            )
+            Box(Modifier.fillMaxSize().border(1.dp, Color(0x6655C8FF)))
+            Box(Modifier.fillMaxWidth().height(1.dp).align(Alignment.Center).background(Color(0x557BCFFF)))
+            Box(Modifier.fillMaxHeight().width(1.dp).align(Alignment.Center).background(Color(0x557BCFFF)))
+            Box(Modifier.size(7.dp).align(Alignment.Center).background(accent, RoundedCornerShape(50)))
         }
         if (editHud && !menuOpen) {
             HudDraggable(
                 id = "center", alignment = Alignment.Center,
                 offset = hudOffsets["center"] ?: Offset.Zero,
-                scale = hudScales["center"] ?: 1f,
+                scale = (hudScales["center"] ?: 1f) * globalHudScale,
                 editHud = true,
                 onDrag = { moveHud("center", it) },
-                onResize = { resizeHud("center", it) }
+                onResize = { resizeHud("center", it) }, onReset = { resetHud("center") }
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Image(
@@ -158,9 +151,9 @@ internal fun CrescentModMenu(
             HudDraggable(
                 id = "keystrokes", alignment = Alignment.TopStart,
                 offset = hudOffsets["keystrokes"] ?: Offset.Zero,
-                scale = hudScales["keystrokes"] ?: 1f,
+                scale = (hudScales["keystrokes"] ?: 1f) * globalHudScale,
                 editHud = editHud, onDrag = { moveHud("keystrokes", it) },
-                onResize = { resizeHud("keystrokes", it) }
+                onResize = { resizeHud("keystrokes", it) }, onReset = { resetHud("keystrokes") }
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -194,9 +187,9 @@ internal fun CrescentModMenu(
                 HudDraggable(
                     id = id, alignment = Alignment.BottomEnd,
                     offset = hudOffsets[id] ?: Offset(0f, -statGapPx * index),
-                    scale = hudScales[id] ?: 1f,
+                    scale = (hudScales[id] ?: 1f) * globalHudScale,
                     editHud = editHud, onDrag = { moveHud(id, it) },
-                    onResize = { resizeHud(id, it) }
+                    onResize = { resizeHud(id, it) }, onReset = { resetHud(id) }
                 ) {
                     if (stat.first == "BOOST") {
                         Text("BOOST ON", color = accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
