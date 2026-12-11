@@ -199,6 +199,41 @@ internal fun CrescentModMenu(
                 }
             }
         }
+        if (editHud && !menuOpen) {
+            Row(
+                Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)
+                    .background(Color(0xF20B1728), RoundedCornerShape(10.dp))
+                    .border(1.dp, Color(0xFF365D87), RoundedCornerShape(10.dp))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Column {
+                    Text("CRESCENT CLIENT", color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("HUD EDITOR v2.4.0", color = muted, fontSize = 8.sp)
+                }
+                Box(Modifier.width(1.dp).height(28.dp).background(Color(0xFF36506D)))
+                Text(if (snapToGrid) "▦ Snap to Grid [ON]" else "▦ Snap to Grid [OFF]",
+                    color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.background(Color(0xFF172D49), RoundedCornerShape(5.dp))
+                        .clickable { snapToGrid = !snapToGrid }.padding(horizontal = 9.dp, vertical = 8.dp))
+                Column(Modifier.width(132.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("HUD Scale", color = muted, fontSize = 9.sp)
+                        Spacer(Modifier.weight(1f))
+                        Text("${(globalHudScale * 100).roundToInt()}%", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                    }
+                    androidx.compose.material3.Slider(value = globalHudScale,
+                        onValueChange = { globalHudScale = it }, valueRange = 0.5f..1.5f)
+                }
+                Text("↶ Reset All", color = Color.White, fontSize = 9.sp,
+                    modifier = Modifier.clickable { resetAllHud() }
+                        .background(Color(0xFF172D49), RoundedCornerShape(5.dp)).padding(horizontal = 9.dp, vertical = 8.dp))
+                Text("✓ Save & Exit", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.background(Color(0xFF2858B4), RoundedCornerShape(5.dp))
+                        .clickable { onClose() }.padding(horizontal = 10.dp, vertical = 8.dp))
+            }
+        }
         if (menuOpen) {
             Box(Modifier.fillMaxSize().background(Color(0x99000000)), contentAlignment = Alignment.Center) {
                 Surface(
