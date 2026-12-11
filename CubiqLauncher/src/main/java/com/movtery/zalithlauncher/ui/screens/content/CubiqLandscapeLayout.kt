@@ -136,7 +136,7 @@ fun LandscapeLauncherLayout(
             CrescentSidebarItem("◇", "Versions", activeIndex == 1, versionBadge = currentVersion?.getVersionInfo()?.minecraftVersion ?: currentVersion?.getVersionName()) { onSelectTab(1, 0) }
             CrescentSidebarItem("⇩", "Download Hub", activeIndex == 3) { onSelectTab(2, -1) }
             CrescentSidebarItem("♛", "Skins & Cosmetics", activeIndex == 2) { onSelectTab(1, 1) }
-            CrescentSidebarItem("⚙", "Settings", false, onOpenSettings)
+            CrescentSidebarItem("⚙", "Settings", false, onClick = onOpenSettings)
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF203653)))
             Spacer(Modifier.height(10.dp))
