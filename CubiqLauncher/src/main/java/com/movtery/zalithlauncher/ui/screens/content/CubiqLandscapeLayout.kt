@@ -133,7 +133,7 @@ fun LandscapeLauncherLayout(
             Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF203653)))
             Spacer(Modifier.height(14.dp))
             CrescentSidebarItem("⌂", "Home", activeIndex == 0) { onSelectTab(1, -1) }
-            CrescentSidebarItem("◇", "Versions", activeIndex == 1) { onSelectTab(1, 0) }
+            CrescentSidebarItem("◇", "Versions", activeIndex == 1, versionBadge = currentVersion?.getVersionInfo()?.minecraftVersion ?: currentVersion?.getVersionName()) { onSelectTab(1, 0) }
             CrescentSidebarItem("⇩", "Download Hub", activeIndex == 3) { onSelectTab(2, -1) }
             CrescentSidebarItem("♛", "Skins & Cosmetics", activeIndex == 2) { onSelectTab(1, 1) }
             CrescentSidebarItem("⚙", "Settings", false, onOpenSettings)
@@ -195,7 +195,7 @@ fun LandscapeLauncherLayout(
 }
 
 @Composable
-private fun CrescentSidebarItem(icon: String, label: String, selected: Boolean, onClick: () -> Unit) {
+private fun CrescentSidebarItem(icon: String, label: String, selected: Boolean, versionBadge: String? = null, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 3.dp)
             .clip(RoundedCornerShape(7.dp))
@@ -207,7 +207,22 @@ private fun CrescentSidebarItem(icon: String, label: String, selected: Boolean, 
     ) {
         Text(icon, color = if (selected) Color(0xFF83D9FF) else Color(0xFFA8BBD4), fontSize = 19.sp)
         Spacer(Modifier.width(11.dp))
-        Text(label, color = if (selected) Color.White else Color(0xFFB4C4D9), fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+        Text(label, color = if (selected) Color.White else Color(0xFFB4C4D9), fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, modifier = Modifier.weight(1f))
+        if (!versionBadge.isNullOrBlank()) {
+            Spacer(Modifier.width(6.dp))
+            Text(
+                versionBadge,
+                color = Color(0xFF8DDBFF),
+                fontSize = 9.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(Color(0xFF102A49))
+                    .border(1.dp, Color(0xFF35658F), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 6.dp, vertical = 4.dp)
+            )
+        }
     }
 }
 
