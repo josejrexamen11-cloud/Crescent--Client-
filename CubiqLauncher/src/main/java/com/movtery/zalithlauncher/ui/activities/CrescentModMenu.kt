@@ -277,7 +277,7 @@ internal fun CrescentModMenu(
                                     Text("⛶  EDIT HUD", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
                                         modifier = Modifier.background(Color(0xFF294F9A), RoundedCornerShape(6.dp))
                                             .border(1.dp, Color(0xFF6C9EFF), RoundedCornerShape(6.dp))
-                                            .clickable { onClose() }.padding(horizontal = 10.dp, vertical = 9.dp))
+                                            .padding(horizontal = 10.dp, vertical = 9.dp))
                                     Spacer(Modifier.width(9.dp))
                                 }
                                 if (selectedSection == "MODS") {
@@ -351,6 +351,9 @@ internal fun CrescentModMenu(
                                 "COSMETICS" -> Column(Modifier.fillMaxSize().padding(16.dp)) {
                                     SettingInfoCard("Dark Navy", "Crescent's dark navy panels with blue highlights — current theme.")
                                     SettingInfoCard("HUD Style", "Lunar-inspired compact HUD indicators.")
+                                }
+                                "PROFILES" -> Column(Modifier.fillMaxSize().padding(16.dp)) {
+                                    SettingInfoCard("Profiles", "Profile presets are not connected yet.")
                                 }
                                 else -> Column(Modifier.fillMaxSize().padding(16.dp)) {
                                     SettingInfoCard("Emotes", "Emote support can be added here.")
