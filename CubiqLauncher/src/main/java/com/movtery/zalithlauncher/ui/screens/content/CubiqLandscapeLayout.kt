@@ -311,7 +311,6 @@ private fun LandscapePlayScreen(
             }
         }
         Row(Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("CRESCENT CLIENT", color = Color(0xFF83D9FF), fontFamily = CrescentTitleFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.weight(1f))
             Text("${allVersions.size} INSTALLED VERSION(S)", color = Color(0xFF8FA9C8), fontSize = 9.sp, fontWeight = FontWeight.Bold)
         }
