@@ -256,6 +256,7 @@ internal fun CrescentModMenu(
                             Modifier.width(172.dp).fillMaxHeight()
                                 .background(Color(0xFF101D32))
                                 .border(1.dp, Color(0xFF263E5D))
+                                .verticalScroll(rememberScrollState())
                                 .padding(horizontal = 12.dp, vertical = 16.dp)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -282,7 +283,7 @@ internal fun CrescentModMenu(
                                 }
                                 Spacer(Modifier.height(5.dp))
                             }
-                            Spacer(Modifier.weight(1f))
+                            Spacer(Modifier.height(16.dp))
                             Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF263E5D)))
                             Spacer(Modifier.height(10.dp))
                             listOf("Settings" to "⚙", "Profiles" to "♟").forEach { (name, icon) ->
