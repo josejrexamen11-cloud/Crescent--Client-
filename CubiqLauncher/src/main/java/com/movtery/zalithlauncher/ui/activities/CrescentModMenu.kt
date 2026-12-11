@@ -285,7 +285,7 @@ internal fun CrescentModMenu(
                                             localFreelookEnabled = enabled
                                             onFreelookChanged(enabled)
                                         },
-                                        ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Performance mode", onBoostChanged),
+                                        ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Dynamic FPS: lowers FPS while unfocused or idle", onBoostChanged),
                                         ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged),
                                         ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", onClockChanged),
                                         ModuleCardData("Battery", "▰", "HUD", batteryEnabled, "Device battery level", onBatteryChanged),
@@ -430,7 +430,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
         "CPS" -> listOf("Show left-click count", "Show right-click count")
         "Keystrokes" -> listOf("Show mouse buttons", "Highlight pressed keys")
         "Freelook" -> listOf("Hold V to activate", "Keep player movement direction")
-        "FPS Boost" -> listOf("Cull crowded distant entities", "Keep nearby entities visible")
+        "FPS Boost" -> listOf("15 FPS when unfocused", "30 FPS after 60 seconds idle", "Restore your FPS cap when active")
         "Ping" -> listOf("Show milliseconds (ms)", "Compact display")
         "Clock" -> listOf("24-hour time", "Show seconds")
         "Battery" -> listOf("Show percentage", "Compact display")
