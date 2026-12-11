@@ -255,7 +255,11 @@ private fun LandscapePlayScreen(
         ) {
             Row(Modifier.fillMaxSize().padding(start = 22.dp, top = 18.dp, end = 16.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1.12f).fillMaxHeight(), verticalArrangement = Arrangement.Center) {
-                    Text("CRESCENT CLIENT", color = Color.White, fontFamily = CrescentTitleFontFamily, fontSize = 28.sp, fontWeight = FontWeight.Black, maxLines = 1)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("CRESCENT", color = Color(0xFF244F91), fontFamily = CrescentTitleFontFamily, fontSize = 28.sp, fontWeight = FontWeight.Black, maxLines = 1)
+                        Spacer(Modifier.width(8.dp))
+                        Text("CLIENT", color = Color.White, fontFamily = CrescentTitleFontFamily, fontSize = 28.sp, fontWeight = FontWeight.Black, maxLines = 1)
+                    }
                     Spacer(Modifier.height(6.dp))
                     Text("THE ULTIMATE PERFORMANCE & PVP CLIENT", color = Color(0xFF9ADFFF), fontSize = 10.sp, fontWeight = FontWeight.Bold,
                         modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color(0x442D6BA5)).border(1.dp, Color(0xFF365F8D), RoundedCornerShape(5.dp)).padding(horizontal = 9.dp, vertical = 6.dp))
