@@ -295,19 +295,6 @@ private fun LandscapePlayScreen(
                     )
                 }
             }
-            Column(
-                Modifier.align(Alignment.BottomEnd).padding(12.dp).widthIn(min = 160.dp, max = 205.dp)
-                    .clip(RoundedCornerShape(9.dp)).background(Color(0xEE0B172A))
-                    .border(1.dp, Color(0xFF35577F), RoundedCornerShape(9.dp)).padding(11.dp)
-            ) {
-                Text("QUICK SYSTEM STATUS", color = Color(0xFFD8E8FA), fontSize = 9.sp, fontWeight = FontWeight.Black)
-                Spacer(Modifier.height(8.dp))
-                Text("RAM IN USE", color = Color(0xFF8FA9C8), fontSize = 8.sp)
-                Text("$usedRam MB / $maxRam MB", color = Color(0xFFD4E5F7), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(7.dp))
-                Text(if (account != null) "● Account connected" else "○ Sign in to play", color = Color(0xFF8BD5FF), fontSize = 9.sp)
-                Text(if (activeVer != null) "✓ Version ready" else "＋ Install a version", color = Color(0xFFB7CBE2), fontSize = 9.sp)
-            }
         }
         Row(Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("CRESCENT CLIENT", color = Color(0xFF83D9FF), fontFamily = CrescentTitleFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold)
