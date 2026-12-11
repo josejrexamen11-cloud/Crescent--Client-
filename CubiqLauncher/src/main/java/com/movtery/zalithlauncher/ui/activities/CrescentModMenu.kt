@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,6 +48,7 @@ import java.util.Locale
 private val accent = Color(0xFF63C7FF)
 private val panel = Color(0xD9101825)
 private val muted = Color(0xFFAFC5D9)
+private val MinecraftSmallCaps = FontFamily(Font(com.movtery.zalithlauncher.R.font.minecraft))
 
 @Composable
 internal fun CrescentModMenu(
@@ -407,18 +409,18 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
         .border(1.dp, if (m.enabled) Color(0xFF477DBA) else Color(0xFF2C3C52), RoundedCornerShape(2.dp))) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 9.dp, vertical = 7.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text(m.name, color = Color(0xFFE0E9F5), fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.align(Alignment.Start), maxLines = 1)
+            Text(m.name, color = Color(0xFFE0E9F5), fontFamily = MinecraftSmallCaps, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.align(Alignment.Start), maxLines = 1)
             Spacer(Modifier.weight(1f))
             Text(m.icon, color = if (m.enabled) Color.White else Color(0xFF8294AD), fontSize = 29.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.weight(1f))
-            Text(m.group, color = Color(0xFF8298B5), fontSize = 8.sp)
+            Text(m.group, color = Color(0xFF8298B5), fontFamily = MinecraftSmallCaps, fontSize = 8.sp)
         }
         Row(Modifier.fillMaxWidth().height(34.dp).background(Color(0xFF0C1625)), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(0.34f).fillMaxHeight().clickable { optionsOpen = true }, contentAlignment = Alignment.Center) {
                 Text("⚙", color = Color(0xFFAFC1D9), fontSize = 15.sp)
             }
             Box(Modifier.weight(1f).fillMaxHeight().background(if (m.enabled) Color(0xFF155B35) else Color(0xFF17263B)).clickable { m.toggle(!m.enabled) }, contentAlignment = Alignment.Center) {
-                Text(if (m.enabled) "Enabled" else "Disabled", color = if (m.enabled) Color(0xFF8EF0AC) else Color(0xFFB8C7DA), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (m.enabled) "Enabled" else "Disabled", color = if (m.enabled) Color(0xFF8EF0AC) else Color(0xFFB8C7DA), fontFamily = MinecraftSmallCaps, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
