@@ -59,7 +59,8 @@ internal fun CrescentModMenu(
     clockEnabled: Boolean, onClockChanged: (Boolean) -> Unit,
     batteryEnabled: Boolean, onBatteryChanged: (Boolean) -> Unit,
     ramEnabled: Boolean, onRamChanged: (Boolean) -> Unit,
-    fps: Int, cps: Int, pressedKeys: Set<String>
+    fps: Int, cps: Int, pressedKeys: Set<String>,
+    freelookEnabled: Boolean = true, onFreelookChanged: (Boolean) -> Unit = {}
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
     val context = LocalContext.current
@@ -259,6 +260,7 @@ internal fun CrescentModMenu(
                                         ModuleCardData("FPS", "▣", "HUD", fpsEnabled, "Frame rate counter", onFpsChanged),
                                         ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", onCpsChanged),
                                         ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", onKeysChanged),
+                                        ModuleCardData("Freelook", "◎", "MOVEMENT", freelookEnabled, "Hold V to look around independently", onFreelookChanged),
                                         ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Performance mode", onBoostChanged),
                                         ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged),
                                         ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", onClockChanged),
@@ -385,6 +387,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
         "FPS" -> listOf("Show FPS label", "Compact display")
         "CPS" -> listOf("Show left-click count", "Show right-click count")
         "Keystrokes" -> listOf("Show mouse buttons", "Highlight pressed keys")
+        "Freelook" -> listOf("Hold V to activate", "Keep player movement direction")
         "FPS Boost" -> listOf("Cull crowded distant entities", "Keep nearby entities visible")
         "Ping" -> listOf("Show milliseconds (ms)", "Compact display")
         "Clock" -> listOf("24-hour time", "Show seconds")
@@ -431,8 +434,11 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
                             )
                         }
                     }
-                    Text(if (m.name == "Freelook") "Keybind is a menu setting only; camera activation is not connected yet." else "These preferences are currently menu-only; gameplay behavior is not wired yet.",
-                        color = muted, fontSize = 10.sp)
+                    Text(
+                        if (m.name == "Freelook") "Hold V in-game to rotate the camera without turning your player. Release V to return." 
+                        else "These preferences are currently menu-only.",
+                        color = muted, fontSize = 10.sp
+                    )
                 }
             },
             confirmButton = {
