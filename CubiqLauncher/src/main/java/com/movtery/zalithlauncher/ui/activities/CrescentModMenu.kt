@@ -63,6 +63,7 @@ internal fun CrescentModMenu(
     freelookEnabled: Boolean = true, onFreelookChanged: (Boolean) -> Unit = {}
 ) {
     var selectedSection by remember { mutableStateOf("MODS") }
+    var localFreelookEnabled by remember(freelookEnabled) { mutableStateOf(freelookEnabled) }
     val context = LocalContext.current
     var clockText by remember { mutableStateOf("--:--:--") }
     var batteryPercent by remember { mutableIntStateOf(-1) }
@@ -260,7 +261,10 @@ internal fun CrescentModMenu(
                                         ModuleCardData("FPS", "▣", "HUD", fpsEnabled, "Frame rate counter", onFpsChanged),
                                         ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", onCpsChanged),
                                         ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", onKeysChanged),
-                                        ModuleCardData("Freelook", "◎", "MOVEMENT", freelookEnabled, "Hold V to look around independently", onFreelookChanged),
+                                        ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Hold V to look around independently") { enabled ->
+                                            localFreelookEnabled = enabled
+                                            onFreelookChanged(enabled)
+                                        },
                                         ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Performance mode", onBoostChanged),
                                         ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged),
                                         ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", onClockChanged),
