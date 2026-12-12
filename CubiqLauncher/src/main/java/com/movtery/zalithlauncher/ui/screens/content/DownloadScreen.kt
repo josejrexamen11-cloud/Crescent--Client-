@@ -174,7 +174,8 @@ fun DownloadScreen(
             ) {
                 com.movtery.zalithlauncher.ui.components.MinecraftButton(
                     onClick = {
-                        backScreenViewModel.mainScreen.navigateTo(NormalNavKey.LauncherMain)
+                        // Keep the user inside Download Hub and return to its main category.
+                        key.backStack.navigateOnce(backScreenViewModel.downloadGameScreen)
                     },
                     style = com.movtery.zalithlauncher.ui.components.MinecraftButtonStyle.STONE,
                     text = "< BACK",
