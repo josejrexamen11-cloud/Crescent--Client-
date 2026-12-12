@@ -1,3 +1,7 @@
 {
-  "key.crescent.freelook": "Crescent Freelook"
+  "key.crescent.freelook": "Crescent Freelook (Hold / Toggle)",
+  "key.crescent.freelook_first_person": "Freelook: First Person",
+  "key.crescent.freelook_second_person": "Freelook: Third Person Front",
+  "key.crescent.freelook_third_person": "Freelook: Third Person Back",
+  "key.crescent.freelook_menu": "Open Freelook Settings"
 }
