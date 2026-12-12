@@ -529,84 +529,49 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
     }
 }
 
-@Composable private fun ModuleTile(m: ModuleCardData) {
-    var optionsOpen by remember(m.name) { mutableStateOf(false) }
-    val optionLabels = when (m.name) {
-        "FPS" -> listOf("Show FPS label", "Compact display")
-        "CPS" -> listOf("Show left-click count", "Show right-click count")
-        "Keystrokes" -> listOf("Show mouse buttons", "Highlight pressed keys")
-        "Freelook" -> listOf("Hold V to activate", "Keep player movement direction")
-        "FPS Boost" -> listOf("15 FPS when unfocused", "30 FPS after 60 seconds idle", "Restore your FPS cap when active")
-        "Ping" -> listOf("Show milliseconds (ms)", "Compact display")
-        "Clock" -> listOf("24-hour time", "Show seconds")
-        "Battery" -> listOf("Show percentage", "Compact display")
-        "RAM" -> listOf("Show used / maximum", "Show MB units")
-        else -> listOf("Enable module overlay")
-    }
-    val optionValues = remember(m.name) {
-        mutableStateMapOf<String, Boolean>().apply { optionLabels.forEach { this[it] = true } }
-    }
-    val valueText = m.preview
+@Composable
+private fun ModuleTile(m: ModuleCardData) {
     Column(
-        Modifier.fillMaxWidth().height(126.dp)
-            .background(Color(0xFF172438), RoundedCornerShape(9.dp))
-            .border(1.dp, Color(0xFF304967), RoundedCornerShape(9.dp))
+        Modifier.fillMaxWidth().height(132.dp)
+            .background(Color(0xFF151D2A), RoundedCornerShape(8.dp))
+            .border(1.dp, if (m.enabled) Color(0xFF3D75B8) else Color(0xFF29384C), RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
-        Row(
-            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 11.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(46.dp).background(Color(0xFF223B59), RoundedCornerShape(7.dp))
-                    .border(1.dp, Color(0xFF3B5E83), RoundedCornerShape(7.dp)),
+                Modifier.size(38.dp)
+                    .background(Color(0xFF203650), RoundedCornerShape(7.dp))
+                    .border(1.dp, Color(0xFF345B82), RoundedCornerShape(7.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(m.icon, color = Color(0xFF8BDFFF), fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                Text(m.icon, color = Color(0xFF8CCBFF), fontSize = 21.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text(m.name, color = Color(0xFFF0F5FC), fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Spacer(Modifier.height(4.dp))
-                Text(valueText, color = Color(0xFF8FD9FF), fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text(m.name, color = Color(0xFFF2F6FC), fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text(m.group, color = Color(0xFF86A8CC), fontSize = 8.sp, fontWeight = FontWeight.Bold)
             }
-            Text("⚙", color = muted, fontSize = 16.sp,
-                modifier = Modifier.clickable { optionsOpen = true }.padding(4.dp))
-        }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF2B405C)))
-        Row(
-            Modifier.fillMaxWidth().height(42.dp).padding(horizontal = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(m.details, color = Color(0xFFB0C0D4), fontSize = 9.sp, maxLines = 2,
-                modifier = Modifier.weight(1f))
             Switch(checked = m.enabled, onCheckedChange = m.toggle)
         }
-    }
-    if (optionsOpen) {
-        AlertDialog(
-            onDismissRequest = { optionsOpen = false },
-            containerColor = Color(0xFF101D30),
-            title = { Text("${m.name} OPTIONS", color = accent, fontWeight = FontWeight.Bold) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    optionLabels.forEach { label ->
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(label, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                            Switch(checked = optionValues[label] ?: true, onCheckedChange = { optionValues[label] = it })
-                        }
-                    }
-                    Text(
-                        if (m.name == "Freelook") "Hold V in-game to rotate the camera without turning your player. Release V to return."
-                        else "Options are currently menu-only unless supported by the module.",
-                        color = muted, fontSize = 10.sp
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { optionsOpen = false }) {
-                    Text("DONE", color = accent, fontWeight = FontWeight.Bold)
-                }
-            }
-        )
+        Spacer(Modifier.height(8.dp))
+        Text(m.details, color = Color(0xFFACBBD0), fontSize = 9.sp, maxLines = 1)
+        Spacer(Modifier.weight(1f))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(6.dp).background(
+                    if (m.enabled) Color(0xFF65B8FF) else Color(0xFF627084),
+                    RoundedCornerShape(50)
+                )
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                if (m.enabled) "ENABLED" else "DISABLED",
+                color = if (m.enabled) Color(0xFF8CCBFF) else Color(0xFF8795A8),
+                fontSize = 8.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.weight(1f))
+            Text(m.preview, color = Color(0xFFE2EBF7), fontSize = 9.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
     }
 }
