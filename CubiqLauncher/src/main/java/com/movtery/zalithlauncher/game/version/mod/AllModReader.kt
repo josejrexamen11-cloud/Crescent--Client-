@@ -70,11 +70,13 @@ class AllModReader(val modsDir: File) {
     ): List<T> = withContext(Dispatchers.IO) {
         //扫描文件，封装任务
         val tasks = scanFiles(pack)
+        if (tasks.isEmpty()) return@withContext emptyList()
 
         buildList {
             val taskChannel = Channel<ReadTask<T>>(Channel.UNLIMITED)
 
-            val workers = List(READER_PARALLELISM) {
+            // Avoid starting eight IO workers when a version has only a few mods.
+            val workers = List(minOf(READER_PARALLELISM, tasks.size)) {
                 launch(Dispatchers.IO) {
                     for (task in taskChannel) {
                         val mod = task.execute()
