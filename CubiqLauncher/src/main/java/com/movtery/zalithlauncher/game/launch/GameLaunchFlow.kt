@@ -312,10 +312,16 @@ class GameLaunchFlow(scope: CoroutineScope) {
      */
     private suspend fun checkMods(version: Version): GameManifest? {
         val modsDir = VersionFolders.MOD.getDir(version.getGameDir())
-        val mods = AllModReader(modsDir).readAllLocals()
+        // Most installations have no mods directory (or an empty one). Skip the
+        // mod-reader setup entirely in that common case to shorten vanilla launch.
+        if (!modsDir.isDirectory || modsDir.listFiles()?.none { it.isFile } != false) {
+            version.enableTouchProxy = false
+            return null
+        }
 
-        if (mods.any { it.id == "touchcontroller" && it.file.isEnabled() }) {
-            version.enableTouchProxy = true
+        val mods = AllModReader(modsDir).readAllLocals()
+        version.enableTouchProxy = mods.any {
+            it.id == "touchcontroller" && it.file.isEnabled()
         }
 
         val patched = patchLwjgl3ifyIfNeeded(version, mods)
