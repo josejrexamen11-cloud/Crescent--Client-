@@ -244,171 +244,219 @@ internal fun CrescentModMenu(
             }
         }
         if (menuOpen) {
-            Box(Modifier.fillMaxSize().background(Color(0x99000000)), contentAlignment = Alignment.Center) {
-                Surface(
-                    Modifier.fillMaxWidth(0.985f).fillMaxHeight(0.97f)
-                        .border(1.dp, Color(0xFF38577F), RoundedCornerShape(12.dp)),
-                    color = Color(0xF20A1220), shape = RoundedCornerShape(12.dp), shadowElevation = 24.dp
-                ) {
-                    Row(Modifier.fillMaxSize()) {
-                        // Left navigation rail — intentionally no Edit HUD item.
-                        Column(
-                            Modifier.width(172.dp).fillMaxHeight()
-                                .background(Color(0xFF101D32))
-                                .border(1.dp, Color(0xFF263E5D))
-                                .verticalScroll(rememberScrollState())
-                                .padding(horizontal = 12.dp, vertical = 16.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("☾", color = accent, fontSize = 29.sp)
-                                Spacer(Modifier.width(8.dp))
-                                Column {
-                                    Text("CRESCENT", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
-                                    Text("CLIENT", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                            Spacer(Modifier.height(24.dp))
-                            listOf("Mods" to "▦", "Emotes" to "♨", "Cosmetics" to "✦").forEach { (name, icon) ->
-                                Row(
-                                    Modifier.fillMaxWidth()
-                                        .background(if (selectedSection == name.uppercase()) Color(0xFF203D64) else Color.Transparent, RoundedCornerShape(8.dp))
-                                        .then(if (selectedSection == name.uppercase()) Modifier.border(1.dp, accent, RoundedCornerShape(8.dp)) else Modifier)
-                                        .clickable { selectedSection = name.uppercase() }
-                                        .padding(horizontal = 10.dp, vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(icon, color = accent, fontSize = 19.sp)
-                                    Spacer(Modifier.width(12.dp))
-                                    Text(name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                                }
-                                Spacer(Modifier.height(5.dp))
-                            }
-                            Spacer(Modifier.height(16.dp))
-                            Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF263E5D)))
-                            Spacer(Modifier.height(10.dp))
-                            listOf("Settings" to "⚙", "Profiles" to "♟").forEach { (name, icon) ->
-                                Row(
-                                    Modifier.fillMaxWidth().clickable { selectedSection = name.uppercase() }
-                                        .padding(horizontal = 10.dp, vertical = 11.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(icon, color = muted, fontSize = 18.sp)
-                                    Spacer(Modifier.width(12.dp))
-                                    Text(name, color = muted, fontSize = 13.sp)
-                                }
-                            }
-                        }
-                        Column(Modifier.weight(1f).fillMaxHeight()) {
-                            var searchText by remember { mutableStateOf("") }
-                            Row(
-                                Modifier.fillMaxWidth().height(64.dp)
-                                    .background(Color(0xFF101D32))
-                                    .padding(horizontal = 16.dp),
-                                verticalAlignment = Alignment.CenterVertically
+            var searchText by remember { mutableStateOf("") }
+            var selectedModuleSettings by remember { mutableStateOf<ModuleCardData?>(null) }
+            var selectedEmoteSlot by remember { mutableIntStateOf(1) }
+            val emoteSlots = remember {
+                mutableStateListOf("Floss", "Facepalm", "Cry", "Sit", "Clap", "Twerk", "Backflip", "Dance")
+            }
+            val modules = listOf(
+                ModuleCardData("FPS Counter", "▣", "HUD", fpsEnabled, "Live frames per second", "$fps FPS", onFpsChanged),
+                ModuleCardData("CPS Counter", "◉", "HUD", cpsEnabled, "Clicks per second", "$cps CPS", onCpsChanged),
+                ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse input", if (pressedKeys.isEmpty()) "IDLE" else pressedKeys.joinToString(" "), onKeysChanged),
+                ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Independent camera rotation", "V · \${if (localFreelookEnabled) "ON" else "OFF"}") { enabled ->
+                    localFreelookEnabled = enabled
+                    onFreelookChanged(enabled)
+                },
+                ModuleCardData("FPS Boost", "ϟ", "PERFORMANCE", boostEnabled, "Dynamic FPS while idle or unfocused", if (boostEnabled) "ACTIVE" else "INACTIVE", onBoostChanged),
+                ModuleCardData("Ping", "⌖", "UTILITY", pingEnabled, "Server latency", if (pingMs >= 0) "$pingMs ms" else "-- ms", onPingChanged),
+                ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", clockText, onClockChanged),
+                ModuleCardData("Battery", "▰", "HUD", batteryEnabled, "Device battery level", if (batteryPercent in 0..100) "$batteryPercent%" else "--", onBatteryChanged),
+                ModuleCardData("RAM", "▥", "HUD", ramEnabled, "Device memory usage", ramText, onRamChanged)
+            )
+            Box(Modifier.fillMaxSize().background(Color(0x88030A14)), contentAlignment = Alignment.Center) {
+                BoxWithConstraints(Modifier.fillMaxSize(0.985f)) {
+                    val compact = maxWidth < 620.dp
+                    val railWidth = if (compact) 112.dp else 178.dp
+                    Surface(
+                        Modifier.fillMaxSize().border(1.dp, Color(0x667F91A8), RoundedCornerShape(12.dp)),
+                        color = Color(0xD30A1422),
+                        shape = RoundedCornerShape(12.dp),
+                        shadowElevation = 22.dp
+                    ) {
+                        Row(Modifier.fillMaxSize()) {
+                            Column(
+                                Modifier.width(railWidth).fillMaxHeight()
+                                    .background(Color(0xB90B1523))
+                                    .border(1.dp, Color(0x332E4865))
                             ) {
+                                Column(
+                                    Modifier.weight(1f).fillMaxWidth()
+                                        .verticalScroll(rememberScrollState())
+                                        .padding(horizontal = if (compact) 7.dp else 12.dp, vertical = 12.dp)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("CRESCENT", color = accent, fontSize = if (compact) 12.sp else 16.sp, fontWeight = FontWeight.Black)
+                                        Spacer(Modifier.width(4.dp))
+                                        Text("CLIENT", color = Color.White, fontSize = if (compact) 11.sp else 15.sp, fontWeight = FontWeight.Medium)
+                                    }
+                                    Spacer(Modifier.height(23.dp))
+                                    Text("HUD", color = Color(0xFF8294A9), fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.5.sp, modifier = Modifier.padding(start = 7.dp, bottom = 7.dp))
+                                    CrescentSidebarItem("Edit HUD", "▣", false, compact) { selectedSection = "EDIT HUD" }
+                                    Spacer(Modifier.height(17.dp))
+                                    Text("MENU", color = Color(0xFF8294A9), fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.5.sp, modifier = Modifier.padding(start = 7.dp, bottom = 7.dp))
+                                    CrescentSidebarItem("Mods", "⇄", selectedSection == "MODS", compact) { selectedSection = "MODS" }
+                                    CrescentSidebarItem("Settings", "⚙", selectedSection == "SETTINGS", compact) { selectedSection = "SETTINGS" }
+                                    CrescentSidebarItem("Cosmetics", "♟", selectedSection == "COSMETICS", compact) { selectedSection = "COSMETICS" }
+                                    CrescentSidebarItem("Emotes", "⚝", selectedSection == "EMOTES", compact) { selectedSection = "EMOTES" }
+                                }
                                 Column {
+                                    CrescentSidebarItem("Configs", "⇧", selectedSection == "CONFIGS", compact) { selectedSection = "CONFIGS" }
+                                    Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x443D536B)))
+                                    Row(
+                                        Modifier.fillMaxWidth().padding(horizontal = if (compact) 7.dp else 13.dp, vertical = 10.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Image(
+                                            painter = painterResource(id = com.movtery.zalithlauncher.R.drawable.ic_crescent_client),
+                                            contentDescription = "Crescent Client profile",
+                                            modifier = Modifier.size(if (compact) 28.dp else 38.dp)
+                                        )
+                                        if (!compact) {
+                                            Spacer(Modifier.width(9.dp))
+                                            Column {
+                                                Text("Crescent", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                                Text("Fabric 1.21.11", color = muted, fontSize = 9.sp)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Column(Modifier.weight(1f).fillMaxHeight().background(Color(0x5207121F))) {
+                                Row(
+                                    Modifier.fillMaxWidth().height(54.dp)
+                                        .background(Color(0x48101B2B))
+                                        .padding(horizontal = if (compact) 10.dp else 17.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
                                     Text(
                                         when (selectedSection) {
-                                            "MODS" -> "CRESCENT CLIENT"
+                                            "MODS" -> "Mods"
                                             "SETTINGS" -> "Settings"
-                                            "PROFILES" -> "Profiles"
                                             "COSMETICS" -> "Cosmetics"
-                                            else -> "Emotes"
+                                            "EMOTES" -> "Emotes"
+                                            "CONFIGS" -> "Configs"
+                                            else -> "Edit HUD"
                                         },
-                                        color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold
+                                        color = Color.White, fontSize = if (compact) 16.sp else 21.sp, fontWeight = FontWeight.Bold
                                     )
-                                    if (selectedSection == "MODS") Text("v2.4.0  •  MOD & PERFORMANCE SUITE", color = muted, fontSize = 8.sp)
-                                }
-                                Spacer(Modifier.weight(1f))
-                                if (selectedSection == "MODS") {
-                                    Text("⛶  EDIT HUD", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.background(Color(0xFF294F9A), RoundedCornerShape(6.dp))
-                                            .border(1.dp, Color(0xFF6C9EFF), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 10.dp, vertical = 9.dp))
-                                    Spacer(Modifier.width(9.dp))
-                                }
-                                if (selectedSection == "MODS") {
-                                    Box(
-                                        Modifier.width(220.dp).height(40.dp)
-                                            .background(Color(0xFF0B1525), RoundedCornerShape(8.dp))
-                                            .border(1.dp, Color(0xFF38577F), RoundedCornerShape(8.dp))
-                                            .padding(horizontal = 12.dp),
-                                        contentAlignment = Alignment.CenterStart
-                                    ) {
-                                        if (searchText.isEmpty()) Text("⌕  Search...", color = muted, fontSize = 14.sp)
-                                        androidx.compose.foundation.text.BasicTextField(
-                                            value = searchText, onValueChange = { searchText = it },
-                                            singleLine = true, textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 14.sp),
-                                            modifier = Modifier.fillMaxWidth()
+                                    Spacer(Modifier.weight(1f))
+                                    if (selectedSection != "EDIT HUD") {
+                                        CrescentSearchBar(
+                                            value = searchText,
+                                            onValueChange = { searchText = it },
+                                            placeholder = if (selectedSection == "EMOTES") "Search emotes" else "Search..."
                                         )
+                                        Spacer(Modifier.width(10.dp))
                                     }
+                                    Text("×", color = Color(0xFFD7E1EC), fontSize = 25.sp,
+                                        modifier = Modifier.clickable { onClose() }.padding(horizontal = 3.dp))
                                 }
-                                Spacer(Modifier.width(14.dp))
-                                Text("✕", color = Color.White, fontSize = 24.sp,
-                                    modifier = Modifier.clickable { onClose() }.padding(4.dp))
-                            }
-                            when (selectedSection) {
-                                "MODS" -> {
-                                    val categories = listOf("ALL", "HUD", "RENDER", "MOVEMENT", "PLAYER", "UTILITY")
-                                    val modules = listOf(
-                                        ModuleCardData("FPS", "▣", "HUD", fpsEnabled, "Frame rate counter", "[$fps FPS]", onFpsChanged),
-                                        ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", "[$cps CPS]", onCpsChanged),
-                                        ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", if (pressedKeys.isEmpty()) "[ IDLE ]" else "[ ${pressedKeys.joinToString(" ")} ]", onKeysChanged),
-                                        ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Hold V to look around independently", if (localFreelookEnabled) "[ ENABLED ]" else "[ DISABLED ]") { enabled ->
-                                            localFreelookEnabled = enabled
-                                            onFreelookChanged(enabled)
-                                        },
-                                        ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Dynamic FPS: lowers FPS while unfocused or idle", if (boostEnabled) "[ ENABLED ]" else "[ DISABLED ]", onBoostChanged),
-                                        ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", if (pingMs >= 0) "[$pingMs ms]" else "[ -- ms ]", onPingChanged),
-                                        ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", "[$clockText]", onClockChanged),
-                                        ModuleCardData("Battery", "▰", "HUD", batteryEnabled, "Device battery level", if (batteryPercent in 0..100) "[$batteryPercent%]" else "[ -- ]", onBatteryChanged),
-                                        ModuleCardData("RAM", "▥", "HUD", ramEnabled, "Launcher memory usage", "[$ramText]", onRamChanged)
-                                    ).filter { (filter == "ALL" || it.group == filter) && it.name.contains(searchText, ignoreCase = true) }
-                                    Row(
-                                        Modifier.fillMaxWidth().background(Color(0xFF0C1728)).padding(horizontal = 12.dp, vertical = 9.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        categories.forEach { category ->
-                                            val selected = filter == category
-                                            Text(category, color = if (selected) Color.White else Color(0xFFA7B9D2),
-                                                fontSize = 9.sp, fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.background(if (selected) Color(0xFF285184) else Color(0xFF111E31), RoundedCornerShape(3.dp))
-                                                    .border(1.dp, if (selected) Color(0xFF6597D2) else Color(0xFF2B405E), RoundedCornerShape(3.dp))
-                                                    .clickable { filter = category }.padding(horizontal = 8.dp, vertical = 8.dp))
+                                when (selectedSection) {
+                                    "MODS" -> {
+                                        val visibleModules = modules.filter {
+                                            searchText.isBlank() ||
+                                                it.name.contains(searchText, ignoreCase = true) ||
+                                                it.details.contains(searchText, ignoreCase = true) ||
+                                                it.group.contains(searchText, ignoreCase = true)
                                         }
-                                        Spacer(Modifier.weight(1f))
-                                        Text("RESET", color = Color(0xFFB8C9DF), fontSize = 9.sp,
-                                            modifier = Modifier.clickable { filter = "ALL"; searchText = "" }.padding(6.dp))
+                                        androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                                            columns = GridCells.Adaptive(minSize = if (compact) 112.dp else 158.dp),
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentPadding = PaddingValues(if (compact) 7.dp else 13.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(if (compact) 7.dp else 10.dp),
+                                            verticalArrangement = Arrangement.spacedBy(if (compact) 7.dp else 10.dp)
+                                        ) {
+                                            items(visibleModules, key = { it.name }) { module ->
+                                                ModuleTile(module) { selectedModuleSettings = module }
+                                            }
+                                        }
                                     }
-                                    androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
-                                        columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(2),
-                                        modifier = Modifier.fillMaxSize(),
-                                        contentPadding = PaddingValues(12.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    "SETTINGS" -> CrescentSettingsPage(
+                                        searchText = searchText,
+                                        fpsEnabled = fpsEnabled, onFpsChanged = onFpsChanged,
+                                        cpsEnabled = cpsEnabled, onCpsChanged = onCpsChanged,
+                                        keysEnabled = keysEnabled, onKeysChanged = onKeysChanged,
+                                        boostEnabled = boostEnabled, onBoostChanged = onBoostChanged,
+                                        pingEnabled = pingEnabled, onPingChanged = onPingChanged,
+                                        clockEnabled = clockEnabled, onClockChanged = onClockChanged,
+                                        batteryEnabled = batteryEnabled, onBatteryChanged = onBatteryChanged,
+                                        ramEnabled = ramEnabled, onRamChanged = onRamChanged,
+                                        freelookEnabled = localFreelookEnabled,
+                                        onFreelookChanged = {
+                                            localFreelookEnabled = it
+                                            onFreelookChanged(it)
+                                        }
+                                    )
+                                    "EMOTES" -> CrescentEmotesPage(
+                                        slots = emoteSlots,
+                                        selectedSlot = selectedEmoteSlot,
+                                        onSlotSelected = { selectedEmoteSlot = it },
+                                        searchText = searchText,
+                                        onEmoteSelected = { emoteSlots[selectedEmoteSlot - 1] = it }
+                                    )
+                                    "COSMETICS" -> Column(
+                                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
-                                        items(modules.size) { index -> ModuleTile(modules[index]) }
+                                        Text("APPEARANCE", color = muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            CosmeticPreviewCard("Skin", "♟", Modifier.weight(1f))
+                                            CosmeticPreviewCard("Cape", "◈", Modifier.weight(1f))
+                                            CosmeticPreviewCard("Wings", "✦", Modifier.weight(1f))
+                                        }
+                                        SettingInfoCard("Crescent Theme", "Dark navy glass interface with blue accents.")
                                     }
-                                }
-                                "SETTINGS" -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-                                    SettingInfoCard("HUD", "Toggle the on-screen indicators from Mods.")
-                                    SettingInfoCard("Performance", "Manage FPS Boost from the Mods section.")
-                                    SettingInfoCard("Controls", "Right Shift opens or closes the Crescent menu.")
-                                }
-                                "COSMETICS" -> Column(Modifier.fillMaxSize().padding(16.dp)) {
-                                    SettingInfoCard("Dark Navy", "Crescent's dark navy panels with blue highlights — current theme.")
-                                    SettingInfoCard("HUD Style", "Lunar-inspired compact HUD indicators.")
-                                }
-                                "PROFILES" -> Column(Modifier.fillMaxSize().padding(16.dp)) {
-                                    SettingInfoCard("Profiles", "Profile presets are not connected yet.")
-                                }
-                                else -> Column(Modifier.fillMaxSize().padding(16.dp)) {
-                                    SettingInfoCard("Emotes", "Emote support can be added here.")
+                                    "CONFIGS" -> Column(
+                                        Modifier.fillMaxSize().padding(18.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        SettingInfoCard("No saved configs", "Configuration import and export are not connected yet.")
+                                    }
+                                    "EDIT HUD" -> Column(
+                                        Modifier.fillMaxSize().padding(18.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        SettingInfoCard("HUD Editor", "Close this menu, then press Right Shift in-game to enter Edit HUD and move or resize your modules.")
+                                        Text("CLOSE MENU", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.background(Color(0xFF1C4772), RoundedCornerShape(6.dp))
+                                                .clickable { onClose() }.padding(horizontal = 14.dp, vertical = 10.dp))
+                                    }
                                 }
                             }
                         }
                     }
                 }
+            }
+            if (selectedModuleSettings != null) {
+                val selected = selectedModuleSettings!!
+                AlertDialog(
+                    onDismissRequest = { selectedModuleSettings = null },
+                    title = { Text(selected.name, color = Color.White) },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text(selected.details, color = muted)
+                            Text("Current value: \${selected.preview}", color = Color(0xFFDCE8F5), fontSize = 12.sp)
+                            Text("Category: \${selected.group}", color = muted, fontSize = 11.sp)
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            selected.toggle(!selected.enabled)
+                            selectedModuleSettings = null
+                        }) {
+                            Text(if (selected.enabled) "Disable" else "Enable", color = accent)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { selectedModuleSettings = null }) {
+                            Text("Close", color = Color.White)
+                        }
+                    },
+                    containerColor = Color(0xF20D1929)
+                )
             }
         }
     }
