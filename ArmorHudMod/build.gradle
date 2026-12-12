@@ -26,6 +26,7 @@ dependencies {
 loom {
     mixin {
         defaultRefmapName = "crescent_armor_hud.refmap.json"
+        useLegacyMixinAp = true
     }
 }
 
