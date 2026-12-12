@@ -351,18 +351,18 @@ internal fun CrescentModMenu(
                                 "MODS" -> {
                                     val categories = listOf("ALL", "HUD", "RENDER", "MOVEMENT", "PLAYER", "UTILITY")
                                     val modules = listOf(
-                                        ModuleCardData("FPS", "▣", "HUD", fpsEnabled, "Frame rate counter", onFpsChanged),
-                                        ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", onCpsChanged),
-                                        ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", onKeysChanged),
-                                        ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Hold V to look around independently") { enabled ->
+                                        ModuleCardData("FPS", "▣", "HUD", fpsEnabled, "Frame rate counter", "[$fps FPS]", onFpsChanged),
+                                        ModuleCardData("CPS", "◉", "HUD", cpsEnabled, "Clicks per second", "[$cps CPS]", onCpsChanged),
+                                        ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "Keyboard and mouse", if (pressedKeys.isEmpty()) "[ IDLE ]" else "[ ${pressedKeys.joinToString(" ")} ]", onKeysChanged),
+                                        ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Hold V to look around independently", if (localFreelookEnabled) "[ ENABLED ]" else "[ DISABLED ]") { enabled ->
                                             localFreelookEnabled = enabled
                                             onFreelookChanged(enabled)
                                         },
-                                        ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Dynamic FPS: lowers FPS while unfocused or idle", onBoostChanged),
-                                        ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", onPingChanged),
-                                        ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", onClockChanged),
-                                        ModuleCardData("Battery", "▰", "HUD", batteryEnabled, "Device battery level", onBatteryChanged),
-                                        ModuleCardData("RAM", "▥", "HUD", ramEnabled, "Launcher memory usage", onRamChanged)
+                                        ModuleCardData("FPS Boost", "ϟ", "RENDER", boostEnabled, "Dynamic FPS: lowers FPS while unfocused or idle", if (boostEnabled) "[ ENABLED ]" else "[ DISABLED ]", onBoostChanged),
+                                        ModuleCardData("Ping", "▤", "UTILITY", pingEnabled, "Server latency", if (pingMs >= 0) "[$pingMs ms]" else "[ -- ms ]", onPingChanged),
+                                        ModuleCardData("Clock", "◷", "HUD", clockEnabled, "Current device time", "[$clockText]", onClockChanged),
+                                        ModuleCardData("Battery", "▰", "HUD", batteryEnabled, "Device battery level", if (batteryPercent in 0..100) "[$batteryPercent%]" else "[ -- ]", onBatteryChanged),
+                                        ModuleCardData("RAM", "▥", "HUD", ramEnabled, "Launcher memory usage", "[$ramText]", onRamChanged)
                                     ).filter { (filter == "ALL" || it.group == filter) && it.name.contains(searchText, ignoreCase = true) }
                                     Row(
                                         Modifier.fillMaxWidth().background(Color(0xFF0C1728)).padding(horizontal = 12.dp, vertical = 9.dp),
@@ -507,7 +507,7 @@ private fun BoxScope.HudDraggable(
     }
 }
 
-private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String,val toggle:(Boolean)->Unit)
+private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String,val preview:String,val toggle:(Boolean)->Unit)
 
 @Composable private fun MenuCategory(label: String, icon: String, selected: Boolean, onClick: () -> Unit) {
     Row(Modifier.background(if (selected) Color(0xFF3D3200) else Color(0xFF14243A), RoundedCornerShape(6.dp))
@@ -546,15 +546,7 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
     val optionValues = remember(m.name) {
         mutableStateMapOf<String, Boolean>().apply { optionLabels.forEach { this[it] = true } }
     }
-    val valueText = when (m.name) {
-        "FPS" -> "[ 240 FPS ]"
-        "CPS" -> "[ 14.5 CPS ]"
-        "Keystrokes" -> "[ W A S D + ON ]"
-        "Ping" -> "[ 18 ms ]"
-        "FPS Boost" -> if (m.enabled) "[ ACTIVE ]" else "[ READY ]"
-        "Freelook" -> "[ HOLD V ]"
-        else -> if (m.enabled) "[ ACTIVE ]" else "[ OFF ]"
-    }
+    val valueText = m.preview
     Column(
         Modifier.fillMaxWidth().height(126.dp)
             .background(Color(0xFF172438), RoundedCornerShape(9.dp))
