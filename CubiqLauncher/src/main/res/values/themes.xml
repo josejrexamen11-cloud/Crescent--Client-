@@ -2,26 +2,28 @@
 <resources>
     <style name="AppTheme.CrescentClient" parent="Theme.Material3.Light.NoActionBar">
         <item name="android:windowFullscreen">false</item>
-        <item name="android:statusBarColor">#141414</item>
+        <item name="android:statusBarColor">#080F1E</item>
+        <item name="android:navigationBarColor">#080F1E</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowContentOverlay">@null</item>
     </style>
     <style name="AppTheme.SplashScreen" parent="@style/Theme.SplashScreen">
         <item name="postSplashScreenTheme">@style/AppTheme.CrescentClient</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_launcher</item>
-        <item name="windowSplashScreenBackground">#141414</item>
+        <item name="windowSplashScreenBackground">#080F1E</item>
         <item name="windowSplashScreenAnimationDuration">200</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowFullscreen">false</item>
-        <item name="android:statusBarColor">#141414</item>
+        <item name="android:statusBarColor">#080F1E</item>
+        <item name="android:navigationBarColor">#080F1E</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowContentOverlay">@null</item>
     </style>
     <style name="AppTheme.Fullscreen" parent="AppTheme.CrescentClient">
         <item name="android:windowFullscreen">true</item>
-        <item name="android:windowBackground">#000000</item>
-        <item name="android:colorBackground">#000000</item>
+        <item name="android:windowBackground">#080F1E</item>
+        <item name="android:colorBackground">#080F1E</item>
         <item name="android:windowContentOverlay">@null</item>
     </style>
 </resources>
