@@ -53,7 +53,7 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
-            android:screenOrientation="sensorLandscape">
+            android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -113,25 +113,26 @@
             android:name=".ui.activities.MainActivity"
             android:launchMode="singleTop"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
-            android:screenOrientation="sensorLandscape" />
+            android:screenOrientation="landscape" />
         <activity
             android:name=".ui.activities.ControlEditorActivity"
             android:theme="@style/AppTheme.Fullscreen"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
-            android:screenOrientation="sensorLandscape" />
+            android:screenOrientation="landscape" />
         <activity
             android:name=".ui.activities.VMActivity"
             android:theme="@style/AppTheme.Fullscreen"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
             android:process=":game"
             android:launchMode="standard"
-            android:screenOrientation="sensorLandscape" />
+            android:screenOrientation="landscape" />
         <activity android:name=".ui.activities.ErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
-            android:screenOrientation="unspecified" />
+            android:screenOrientation="landscape" />
         <activity android:name=".ui.activities.FatalErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|keyboard|navigation"
-            android:theme="@style/Theme.Material3.DayNight.Dialog.Alert" />
+            android:theme="@style/Theme.Material3.DayNight.Dialog.Alert" 
+            android:screenOrientation="landscape"/>
 
         <activity
             android:name=".filemanager.ui.FileManagerActivity"
@@ -139,7 +140,7 @@
             android:taskAffinity=":filemanager"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation|uiMode|locale|layoutDirection"
             android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="unspecified"
+            android:screenOrientation="landscape"
             android:enableOnBackInvokedCallback="true"
             android:exported="false" />
 
