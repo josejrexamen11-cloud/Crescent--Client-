@@ -21,6 +21,7 @@ package com.movtery.zalithlauncher.ui.activities
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
@@ -82,6 +83,11 @@ class ControlEditorActivity : BaseAppCompatActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
+            // The game may leave mouse pointer capture active when opening the HUD editor.
+            // Release it so Android can display the normal mouse cursor over the editor.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                window.decorView.releasePointerCapture()
+            }
             setImmersiveFullscreen()
         }
     }
@@ -89,6 +95,10 @@ class ControlEditorActivity : BaseAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setImmersiveFullscreen()
+        // Ensure the editor receives a visible system mouse pointer instead of a captured one.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            window.decorView.releasePointerCapture()
+        }
 
         val controlPath: String? = intent.extras?.getString(BUNDLE_CONTROL)
         var controlFile: File? = controlPath?.let { File(it) }?.takeIf { it.isFile && it.exists() }
