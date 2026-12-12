@@ -254,7 +254,7 @@ internal fun CrescentModMenu(
                 ModuleCardData("FPS Counter", "▣", "HUD", fpsEnabled, "Live frames per second", "$fps FPS", onFpsChanged),
                 ModuleCardData("CPS Counter", "◉", "HUD", cpsEnabled, "Clicks per second", "$cps CPS", onCpsChanged),
                 ModuleCardData("Keystrokes", "⌨", "HUD", keysEnabled, "WASD and mouse input", if (pressedKeys.isEmpty()) "IDLE" else pressedKeys.joinToString(" "), onKeysChanged),
-                ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Independent camera rotation", "V · \${if (localFreelookEnabled) "ON" else "OFF"}") { enabled ->
+                ModuleCardData("Freelook", "◎", "MOVEMENT", localFreelookEnabled, "Independent camera rotation", "V · ${if (localFreelookEnabled) "ON" else "OFF"}") { enabled ->
                     localFreelookEnabled = enabled
                     onFreelookChanged(enabled)
                 },
@@ -438,8 +438,8 @@ internal fun CrescentModMenu(
                     text = {
                         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                             Text(selected.details, color = muted)
-                            Text("Current value: \${selected.preview}", color = Color(0xFFDCE8F5), fontSize = 12.sp)
-                            Text("Category: \${selected.group}", color = muted, fontSize = 11.sp)
+                            Text("Current value: ${selected.preview}", color = Color(0xFFDCE8F5), fontSize = 12.sp)
+                            Text("Category: ${selected.group}", color = muted, fontSize = 11.sp)
                         }
                     },
                     confirmButton = {
@@ -586,48 +586,277 @@ private data class ModuleCardData(val name:String,val icon:String,val group:Stri
 }
 
 @Composable
-private fun ModuleTile(m: ModuleCardData) {
-    Column(
-        Modifier.fillMaxWidth().height(132.dp)
-            .background(Color(0xFF151D2A), RoundedCornerShape(8.dp))
-            .border(1.dp, if (m.enabled) Color(0xFF3D75B8) else Color(0xFF29384C), RoundedCornerShape(8.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+private fun CrescentSidebarItem(
+    label: String,
+    icon: String,
+    selected: Boolean,
+    compact: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        Modifier.fillMaxWidth()
+            .background(if (selected) Color(0x80516A82) else Color.Transparent, RoundedCornerShape(8.dp))
+            .then(if (selected) Modifier.border(1.dp, Color(0x667B9EC5), RoundedCornerShape(8.dp)) else Modifier)
+            .clickable(onClick = onClick)
+            .padding(horizontal = if (compact) 8.dp else 11.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(38.dp)
-                    .background(Color(0xFF203650), RoundedCornerShape(7.dp))
-                    .border(1.dp, Color(0xFF345B82), RoundedCornerShape(7.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(m.icon, color = Color(0xFF8CCBFF), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-            }
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text(m.name, color = Color(0xFFF2F6FC), fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Text(m.group, color = Color(0xFF86A8CC), fontSize = 8.sp, fontWeight = FontWeight.Bold)
-            }
-            Switch(checked = m.enabled, onCheckedChange = m.toggle)
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(m.details, color = Color(0xFFACBBD0), fontSize = 9.sp, maxLines = 1)
-        Spacer(Modifier.weight(1f))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(6.dp).background(
-                    if (m.enabled) Color(0xFF65B8FF) else Color(0xFF627084),
-                    RoundedCornerShape(50)
-                )
+        Text(icon, color = if (selected) Color.White else Color(0xFFB7C6D7), fontSize = 18.sp)
+        Spacer(Modifier.width(if (compact) 7.dp else 12.dp))
+        Text(label, color = if (selected) Color.White else Color(0xFFCCD5E0),
+            fontSize = if (compact) 10.sp else 12.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1)
+    }
+}
+
+@Composable
+private fun CrescentSearchBar(value: String, onValueChange: (String) -> Unit, placeholder: String) {
+    Row(
+        Modifier.widthIn(min = 86.dp, max = 210.dp).height(36.dp)
+            .background(Color(0x55202C3B), RoundedCornerShape(7.dp))
+            .border(1.dp, Color(0x665E7186), RoundedCornerShape(7.dp))
+            .padding(horizontal = 9.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text("⌕", color = Color(0xFFB7C5D5), fontSize = 17.sp)
+        Spacer(Modifier.width(7.dp))
+        Box(Modifier.weight(1f)) {
+            if (value.isEmpty()) Text(placeholder, color = Color(0xFF9DAABD), fontSize = 11.sp)
+            androidx.compose.foundation.text.BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 11.sp),
+                modifier = Modifier.fillMaxWidth()
             )
-            Spacer(Modifier.width(6.dp))
+        }
+    }
+}
+
+@Composable
+private fun CrescentSettingsPage(
+    searchText: String,
+    fpsEnabled: Boolean, onFpsChanged: (Boolean) -> Unit,
+    cpsEnabled: Boolean, onCpsChanged: (Boolean) -> Unit,
+    keysEnabled: Boolean, onKeysChanged: (Boolean) -> Unit,
+    boostEnabled: Boolean, onBoostChanged: (Boolean) -> Unit,
+    pingEnabled: Boolean, onPingChanged: (Boolean) -> Unit,
+    clockEnabled: Boolean, onClockChanged: (Boolean) -> Unit,
+    batteryEnabled: Boolean, onBatteryChanged: (Boolean) -> Unit,
+    ramEnabled: Boolean, onRamChanged: (Boolean) -> Unit,
+    freelookEnabled: Boolean, onFreelookChanged: (Boolean) -> Unit
+) {
+    Row(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text("GENERAL", color = Color(0xFF9DAFC3), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+            if ("fps counter".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("FPS Counter", "Show current frame rate", fpsEnabled, onFpsChanged)
+            if ("cps counter".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("CPS Counter", "Show clicks per second", cpsEnabled, onCpsChanged)
+            if ("keystrokes".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("Keystrokes", "Show keyboard and mouse input", keysEnabled, onKeysChanged)
+            if ("freelook".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("Freelook", "Allow independent camera movement", freelookEnabled, onFreelookChanged)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text("PERFORMANCE & STATUS", color = Color(0xFF9DAFC3), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+            if ("fps boost dynamic fps".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("FPS Boost", "Dynamic FPS while idle or unfocused", boostEnabled, onBoostChanged)
+            if ("ping".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("Ping", "Show server latency", pingEnabled, onPingChanged)
+            if ("clock".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("Clock", "Show device time", clockEnabled, onClockChanged)
+            if ("battery".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("Battery", "Show battery percentage", batteryEnabled, onBatteryChanged)
+            if ("ram memory".contains(searchText, true) || searchText.isBlank()) CrescentSettingToggle("RAM", "Show memory usage", ramEnabled, onRamChanged)
+        }
+    }
+}
+
+@Composable
+private fun CrescentSettingToggle(
+    title: String,
+    description: String,
+    enabled: Boolean,
+    onChanged: (Boolean) -> Unit
+) {
+    Row(
+        Modifier.fillMaxWidth().background(Color(0x3A19283A), RoundedCornerShape(7.dp))
+            .border(1.dp, Color(0x333F5874), RoundedCornerShape(7.dp))
+            .padding(horizontal = 9.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f).padding(end = 5.dp)) {
+            Text(title, color = Color(0xFFE4ECF5), fontSize = 12.sp, maxLines = 1)
+            Text(description, color = Color(0xFF9EADBF), fontSize = 8.sp, maxLines = 1)
+        }
+        Switch(checked = enabled, onCheckedChange = onChanged)
+    }
+}
+
+@Composable
+private fun CrescentEmotesPage(
+    slots: List<String>,
+    selectedSlot: Int,
+    onSlotSelected: (Int) -> Unit,
+    searchText: String,
+    onEmoteSelected: (String) -> Unit
+) {
+    val emotes = listOf(
+        "Wave", "Point", "Clap", "Cheer", "Shrug", "Facepalm",
+        "Bow", "Salute", "Dance", "Sit", "Tpose", "Backflip",
+        "Cry", "Here", "Twerk", "Spin", "No", "Floss"
+    )
+    val visibleEmotes = emotes.filter { it.contains(searchText, ignoreCase = true) }
+    Row(Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 5.dp)) {
+        Box(Modifier.weight(0.92f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(258.dp)) {
+                Box(
+                    Modifier.fillMaxSize()
+                        .background(Color(0x241E334B), androidx.compose.foundation.shape.CircleShape)
+                        .border(2.dp, Color(0x665C718A), androidx.compose.foundation.shape.CircleShape)
+                )
+                CrescentEmoteWheelSlot(1, slots[0], selectedSlot == 1, Modifier.align(Alignment.TopCenter)) { onSlotSelected(1) }
+                CrescentEmoteWheelSlot(2, slots[1], selectedSlot == 2, Modifier.align(Alignment.TopEnd).offset(y = 28.dp)) { onSlotSelected(2) }
+                CrescentEmoteWheelSlot(3, slots[2], selectedSlot == 3, Modifier.align(Alignment.CenterEnd)) { onSlotSelected(3) }
+                CrescentEmoteWheelSlot(4, slots[3], selectedSlot == 4, Modifier.align(Alignment.BottomEnd).offset(y = (-28).dp)) { onSlotSelected(4) }
+                CrescentEmoteWheelSlot(5, slots[4], selectedSlot == 5, Modifier.align(Alignment.BottomCenter)) { onSlotSelected(5) }
+                CrescentEmoteWheelSlot(6, slots[5], selectedSlot == 6, Modifier.align(Alignment.BottomStart).offset(y = (-28).dp)) { onSlotSelected(6) }
+                CrescentEmoteWheelSlot(7, slots[6], selectedSlot == 7, Modifier.align(Alignment.CenterStart)) { onSlotSelected(7) }
+                CrescentEmoteWheelSlot(8, slots[7], selectedSlot == 8, Modifier.align(Alignment.TopStart).offset(y = 28.dp)) { onSlotSelected(8) }
+                Column(
+                    Modifier.align(Alignment.Center).size(104.dp)
+                        .background(Color(0xD20C1928), androidx.compose.foundation.shape.CircleShape)
+                        .border(1.dp, Color(0x775F84AD), androidx.compose.foundation.shape.CircleShape)
+                        .padding(8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text("C", color = accent, fontSize = 27.sp, fontWeight = FontWeight.Black)
+                    Text(slots[selectedSlot - 1], color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                }
+            }
+            Text(
+                "SLOT $selectedSlot  ·  ${slots[selectedSlot - 1]}",
+                color = Color(0xFFE3EBF5), fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp)
+            )
+        }
+        Column(Modifier.weight(1.08f).fillMaxHeight().padding(start = 4.dp, top = 8.dp)) {
+            Text("AVAILABLE EMOTES", color = Color(0xFF9EADC0), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
+            Spacer(Modifier.height(8.dp))
+            androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                columns = GridCells.Adaptive(minSize = 92.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                items(visibleEmotes) { emote ->
+                    val slotIndex = slots.indexOf(emote)
+                    Row(
+                        Modifier.fillMaxWidth().height(48.dp)
+                            .background(
+                                if (slotIndex + 1 == selectedSlot) Color(0x88506A84) else Color(0x3A1B2A3B),
+                                RoundedCornerShape(7.dp)
+                            )
+                            .border(
+                                1.dp,
+                                if (slotIndex + 1 == selectedSlot) Color(0x887BA0C7) else Color(0x334F647B),
+                                RoundedCornerShape(7.dp)
+                            )
+                            .clickable { onEmoteSelected(emote) }
+                            .padding(horizontal = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(emote, color = Color(0xFFE1E9F3), fontSize = 10.sp, maxLines = 1)
+                        Spacer(Modifier.weight(1f))
+                        if (slotIndex >= 0) {
+                            Box(
+                                Modifier.size(21.dp).background(Color(0xFFE7EDF4), androidx.compose.foundation.shape.CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("${slotIndex + 1}", color = Color(0xFF172638), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CrescentEmoteWheelSlot(
+    index: Int,
+    emote: String,
+    selected: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit
+) {
+    Column(
+        modifier.size(width = 68.dp, height = 55.dp)
+            .background(if (selected) Color(0xCC536A82) else Color(0x552C3B4E), RoundedCornerShape(9.dp))
+            .border(1.dp, if (selected) Color(0xFFD7E4F3) else Color(0x446E8298), RoundedCornerShape(9.dp))
+            .clickable(onClick = onClick).padding(3.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(index.toString(), color = Color(0xFFBAC8D8), fontSize = 7.sp)
+        Text(emote, color = Color.White, fontSize = 8.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+@Composable
+private fun CosmeticPreviewCard(title: String, icon: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier.height(112.dp)
+            .background(Color(0x4D19283A), RoundedCornerShape(8.dp))
+            .border(1.dp, Color(0x445A718B), RoundedCornerShape(8.dp))
+            .padding(9.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(icon, color = Color(0xFFBBD2EA), fontSize = 30.sp)
+        Text(title, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text("COMING SOON", color = muted, fontSize = 7.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun ModuleTile(m: ModuleCardData, onSettings: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().height(184.dp)
+            .background(Color(0x8E111C2B), RoundedCornerShape(8.dp))
+            .border(1.dp, if (m.enabled) Color(0x776A91BA) else Color(0x555D7188), RoundedCornerShape(8.dp))
+    ) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            Text(
+                "⚙", color = Color(0xFFB3C2D2), fontSize = 19.sp,
+                modifier = Modifier.align(Alignment.TopEnd).clickable(onClick = onSettings).padding(7.dp)
+            )
+            Column(
+                Modifier.align(Alignment.Center).padding(horizontal = 5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(m.icon, color = if (m.enabled) Color(0xFFE5EDF7) else Color(0xFF8293A7),
+                    fontSize = 48.sp, fontWeight = FontWeight.Light)
+                Spacer(Modifier.height(5.dp))
+                Text(m.name, color = Color(0xFFE3EAF3), fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                    maxLines = 1)
+            }
+            Text(
+                m.details, color = Color(0xFF9EADBF), fontSize = 7.sp, maxLines = 1,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 7.dp)
+            )
+        }
+        Box(
+            Modifier.fillMaxWidth().height(30.dp)
+                .background(if (m.enabled) Color(0xFF214D75) else Color(0xFF273342))
+                .clickable { m.toggle(!m.enabled) },
+            contentAlignment = Alignment.Center
+        ) {
             Text(
                 if (m.enabled) "ENABLED" else "DISABLED",
-                color = if (m.enabled) Color(0xFF8CCBFF) else Color(0xFF8795A8),
-                fontSize = 8.sp,
-                fontWeight = FontWeight.Bold
+                color = if (m.enabled) Color(0xFFE6F1FC) else Color(0xFFADB9C8),
+                fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp
             )
-            Spacer(Modifier.weight(1f))
-            Text(m.preview, color = Color(0xFFE2EBF7), fontSize = 9.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
     }
 }
