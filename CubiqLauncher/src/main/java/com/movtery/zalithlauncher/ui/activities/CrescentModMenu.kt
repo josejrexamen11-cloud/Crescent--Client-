@@ -417,7 +417,15 @@ internal fun CrescentModMenu(
 
 @Composable
 private fun HudKeyCap(label: String, pressedKeys: Set<String>) {
-    val isPressed = pressedKeys.any { it.equals(label, ignoreCase = true) }
+    // Map physical input names to the short labels displayed by the HUD.
+    val aliases = when (label) {
+        "LMB" -> setOf("LMB", "MOUSE1", "MOUSE_LEFT", "LEFT_MOUSE")
+        "RMB" -> setOf("RMB", "MOUSE2", "MOUSE_RIGHT", "RIGHT_MOUSE")
+        "LSHIFT" -> setOf("LSHIFT", "SHIFT", "LEFT_SHIFT")
+        "SPACE" -> setOf("SPACE", " ")
+        else -> setOf(label)
+    }
+    val isPressed = pressedKeys.any { key -> aliases.any { it.equals(key, ignoreCase = true) } }
     val isMouse = label == "LMB" || label == "RMB"
     Box(
         Modifier
@@ -510,7 +518,7 @@ private fun BoxScope.HudDraggable(
 private data class ModuleCardData(val name:String,val icon:String,val group:String,val enabled:Boolean,val details:String,val preview:String,val toggle:(Boolean)->Unit)
 
 @Composable private fun MenuCategory(label: String, icon: String, selected: Boolean, onClick: () -> Unit) {
-    Row(Modifier.background(if (selected) Color(0xFF3D3200) else Color(0xFF14243A), RoundedCornerShape(6.dp))
+    Row(Modifier.background(if (selected) Color(0xFF203D64) else Color(0xFF14243A), RoundedCornerShape(6.dp))
         .border(1.dp, if (selected) accent else Color(0xFF35547B), RoundedCornerShape(6.dp))
         .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically) {
